@@ -339,6 +339,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const panelId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const menuScrollRef = useRef<HTMLDivElement>(null);
   const menuWasOpenRef = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey>(() =>
@@ -363,9 +364,26 @@ export function SiteHeader() {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
+
+    const fitMenuScroll = () => {
+      const el = menuScrollRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const available = Math.floor(window.innerHeight - top - 16);
+      el.style.maxHeight = `${Math.max(240, available)}px`;
+    };
+
+    // After paint + GSAP intro so top offset is correct.
+    const raf = window.requestAnimationFrame(fitMenuScroll);
+    const t = window.setTimeout(fitMenuScroll, 50);
+    window.addEventListener("resize", fitMenuScroll);
+
     return () => {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", fitMenuScroll);
+      window.cancelAnimationFrame(raf);
+      window.clearTimeout(t);
     };
   }, [menuOpen]);
 
@@ -448,7 +466,7 @@ export function SiteHeader() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="pointer-events-auto mx-auto w-full max-w-[92rem] px-3 pt-3 sm:px-4 sm:pt-4 lg:px-5">
         <div
-          className={`relative flex h-[6.15rem] items-center justify-between gap-3 rounded-[1.25rem] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[6.75rem] sm:px-6 lg:h-[7.5rem] lg:rounded-[1.5rem] ${
+          className={`relative flex h-[6.85rem] items-center justify-between gap-3 rounded-[1.25rem] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[7.5rem] sm:px-6 lg:h-[8.35rem] lg:rounded-[1.5rem] ${
             menuOpen ? "bg-white" : "bg-white lg:bg-white/90"
           }`}
         >
@@ -555,12 +573,18 @@ export function SiteHeader() {
           <div
             ref={panelRef}
             id={`${panelId}-desktop`}
-            className="mt-3 hidden max-h-[min(82vh,42rem)] overflow-y-auto rounded-[1.75rem] bg-[#f3efe6] shadow-[0_28px_60px_rgba(0,0,0,0.18)] lg:block lg:overflow-hidden"
+            className="mt-3 hidden lg:block"
           >
-            <div className="grid grid-cols-1 lg:h-full lg:max-h-[min(82vh,42rem)] lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-stretch">
+            {/* Scroll lives here — not on the GSAP-animated node (transforms break overflow). */}
+            <div
+              ref={menuScrollRef}
+              data-menu-scroll
+              className="scrollbar-none overflow-y-auto overscroll-contain rounded-[1.75rem] bg-[#f3efe6] shadow-[0_28px_60px_rgba(0,0,0,0.18)]"
+            >
+            <div className="grid grid-cols-1 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:items-start">
               <aside
                 data-menu-aside
-                className="shrink-0 border-b border-black/8 p-3 sm:p-4 lg:border-b-0 lg:overflow-y-auto lg:py-5 lg:pl-5 lg:pr-2"
+                className="border-b border-black/8 p-3 sm:p-4 lg:sticky lg:top-0 lg:border-b-0 lg:py-5 lg:pl-5 lg:pr-2"
               >
                 <ul className="grid gap-1 sm:gap-1.5">
                   {menuSections.map((section) => {
@@ -628,12 +652,12 @@ export function SiteHeader() {
                 </ul>
               </aside>
 
-              <div className="flex min-h-0 min-w-0 flex-col p-2 sm:p-3 lg:h-full lg:min-h-0 lg:pl-2">
+              <div className="min-w-0 p-2 sm:p-3 lg:pl-2">
                 <div
                   data-menu-content
-                  className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.25rem] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)] sm:rounded-[1.35rem] lg:h-full"
+                  className="flex flex-col rounded-[1.25rem] bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)] sm:rounded-[1.35rem]"
                 >
-                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 md:p-8 lg:max-h-none">
+                  <div className="p-4 sm:p-6 md:p-8">
                     <h2 className="flex flex-wrap items-center gap-y-1 font-sans text-[1.45rem] font-bold tracking-tight text-black sm:text-[1.85rem] md:text-[2.15rem]">
                       <span>{activeSection.label}</span>
                       {activeSection.badge ? (
@@ -726,6 +750,7 @@ export function SiteHeader() {
                   </div>
                 </div>
               </div>
+            </div>
             </div>
           </div>
         ) : null}

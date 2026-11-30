@@ -80,7 +80,7 @@ export function FloridaHero({
 
   return (
     <section ref={rootRef} className="relative isolate bg-[#001830]">
-      <div className="relative min-h-[min(98vh,50rem)] overflow-hidden pt-[6.5rem]">
+      <div className="relative min-h-[min(98vh,50rem)] overflow-hidden pt-[7.5rem]">
         <div data-fre-media className="absolute inset-0 will-change-transform">
           <Image
             src="/images/path-earn-home.jpg"
