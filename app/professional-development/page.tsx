@@ -108,7 +108,7 @@ export default function ProfessionalDevelopmentPage() {
       <PathNextCta
         title="Need help picking a course?"
         body="Ask the office about specialty courses, group training, or upcoming dates."
-        href="/contact?interest=course-question&path=professional-development"
+        href="/contact?interest=registration&path=professional-development"
         label="Ask a question"
       />
 

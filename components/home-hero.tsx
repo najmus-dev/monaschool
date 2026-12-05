@@ -1,6 +1,7 @@
 "use client";
 
 import { useGSAP } from "@gsap/react";
+import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import gsap from "gsap";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -8,19 +9,18 @@ import { useEffect, useRef, useState } from "react";
 gsap.registerPlugin(useGSAP);
 
 const SLIDE_MS = 7000;
-const MOBILE_GAP = 12;
 
 const pathCards = [
   {
-    code: "FRE",
-    title: "Florida Licensing & Renewal",
+    index: "01",
+    title: "Explore Real Estate Education",
     href: "/florida-real-estate",
     video: "/videos/5529096-hd_1920_1080_30fps.mp4",
     line: "#C08430",
     lineTrack: "rgba(192, 132, 48, 0.4)",
   },
   {
-    code: "PD",
+    index: "02",
     title: "Professional Development",
     href: "/professional-development",
     video: "/videos/4428751-uhd_3840_2160_25fps.mp4",
@@ -28,7 +28,7 @@ const pathCards = [
     lineTrack: "rgba(0, 36, 72, 0.35)",
   },
   {
-    code: "IB",
+    index: "03",
     title: "International Business",
     href: "/international-business",
     video: "/videos/5252440-uhd_3840_2160_30fps.mp4",
@@ -40,18 +40,11 @@ const pathCards = [
 export function HomeHero() {
   const rootRef = useRef<HTMLElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
-  const copyRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [activeCard, setActiveCard] = useState(0);
-  // Keep previous video painted until the next one has a real frame (avoids poster/old-image flash).
   const [displayedCard, setDisplayedCard] = useState(0);
   const [introDone, setIntroDone] = useState(false);
   const [paused, setPaused] = useState(false);
-
-  function goToCard(index: number) {
-    setActiveCard(index);
-  }
 
   useEffect(() => {
     const next = videoRefs.current[activeCard];
@@ -78,7 +71,6 @@ export function HomeHero() {
       tryPlay();
     };
 
-    // Warm the upcoming neighbor so the next auto-advance is less likely to stall.
     const neighbor = videoRefs.current[(activeCard + 1) % pathCards.length];
     if (neighbor && neighbor.preload !== "auto") {
       neighbor.preload = "auto";
@@ -117,76 +109,19 @@ export function HomeHero() {
       }
 
       gsap.set(content, { autoAlpha: 0, y: 28 });
-      gsap.set(cards, { autoAlpha: 0, y: 56 });
+      gsap.set(cards, { autoAlpha: 0, y: 40 });
 
       const tl = gsap.timeline({
         defaults: { ease: "power3.out" },
         onComplete: () => setIntroDone(true),
       });
-      tl.to(content, { autoAlpha: 1, y: 0, duration: 0.65, stagger: 0.08 }).to(
+      tl.to(content, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.1 }).to(
         cards,
         { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08 },
-        "-=0.15",
+        "-=0.2",
       );
     },
     { scope: rootRef },
-  );
-
-  // Mobile strip: fixed card width, active fully visible on the left, next peeks right.
-  useGSAP(
-    () => {
-      const track = trackRef.current;
-      if (!track) return;
-
-      const mq = window.matchMedia("(min-width: 640px)");
-
-      const layout = () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-hero-card]", track);
-
-        if (mq.matches) {
-          gsap.set(track, { clearProps: "transform,padding" });
-          cards.forEach((card) => gsap.set(card, { clearProps: "width" }));
-          return;
-        }
-
-        const pad = 16;
-        const viewport = window.innerWidth;
-        // Active card fills most of the row; next card peeks ~22% on the right.
-        const cardWidth = Math.min(viewport * 0.74, viewport - pad - 56);
-        cards.forEach((card) => {
-          gsap.set(card, { width: cardWidth });
-        });
-
-        gsap.set(track, { paddingLeft: pad, paddingRight: pad });
-
-        // Ideal: active card flush left. Clamp so the last card never
-        // leaves empty space on the right — it stays right-weighted instead.
-        const trackWidth =
-          pad +
-          cards.length * cardWidth +
-          Math.max(0, cards.length - 1) * MOBILE_GAP +
-          pad;
-        const maxScroll = Math.max(0, trackWidth - viewport);
-        const ideal = activeCard * (cardWidth + MOBILE_GAP);
-        const x = -Math.min(ideal, maxScroll);
-
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduced) {
-          gsap.set(track, { x });
-        } else {
-          gsap.to(track, { x, duration: 0.45, ease: "power2.out", overwrite: true });
-        }
-      };
-
-      layout();
-      mq.addEventListener("change", layout);
-      window.addEventListener("resize", layout);
-      return () => {
-        mq.removeEventListener("change", layout);
-        window.removeEventListener("resize", layout);
-      };
-    },
-    { dependencies: [activeCard, introDone], scope: rootRef },
   );
 
   useGSAP(
@@ -215,9 +150,7 @@ export function HomeHero() {
         },
       );
 
-      if (paused) {
-        tween.pause();
-      }
+      if (paused) tween.pause();
 
       return () => {
         tween.kill();
@@ -233,23 +166,21 @@ export function HomeHero() {
   useEffect(() => {
     const line = progressRef.current;
     if (!line) return;
-    const tweens = gsap.getTweensOf(line);
-    tweens.forEach((tween) => {
+    gsap.getTweensOf(line).forEach((tween) => {
       if (paused) tween.pause();
       else tween.resume();
     });
   }, [paused]);
 
-
   return (
     <section
       ref={rootRef}
-      className="relative isolate min-h-[108svh] overflow-hidden bg-[#111111] text-[#111111]"
+      className="relative isolate min-h-[108svh] overflow-hidden bg-[#111111]"
     >
       <div className="absolute inset-0 bg-[#111111]">
         {pathCards.map((slide, index) => (
           <video
-            key={slide.video + slide.code}
+            key={slide.video + slide.index}
             ref={(node) => {
               videoRefs.current[index] = node;
             }}
@@ -266,7 +197,7 @@ export function HomeHero() {
           </video>
         ))}
         <div
-          className="absolute inset-0 bg-[linear-gradient(105deg,rgba(0,24,48,0.97)_0%,rgba(0,36,72,0.88)_26%,rgba(0,36,72,0.62)_48%,rgba(0,36,72,0.28)_68%,rgba(0,24,48,0.18)_100%)] sm:bg-[linear-gradient(105deg,rgba(0,24,48,0.97)_0%,rgba(0,36,72,0.88)_26%,rgba(0,36,72,0.62)_48%,rgba(0,36,72,0.28)_68%,rgba(0,24,48,0.18)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(105deg,rgba(0,24,48,0.97)_0%,rgba(0,36,72,0.88)_26%,rgba(0,36,72,0.62)_48%,rgba(0,36,72,0.28)_68%,rgba(0,24,48,0.18)_100%)]"
           aria-hidden
         />
         <div
@@ -275,72 +206,68 @@ export function HomeHero() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[108svh] w-full max-w-[92rem] flex-col px-4 pb-5 pt-[10.75rem] sm:justify-between sm:px-6 sm:pb-7 sm:pt-[12.75rem] lg:px-8 lg:pt-[13.75rem]">
-        {/* Mobile: copy lower + wide; desktop keeps top placement */}
-        <div className="flex min-h-0 flex-1 flex-col justify-end sm:flex-none sm:justify-start">
-          <div
-            ref={copyRef}
-            className="w-full max-w-none pb-8 sm:max-w-[56rem] sm:pb-0 sm:pt-14 lg:max-w-[62rem] lg:pt-16"
-            data-hero-copy
-          >
-            <h1 className="w-[92%] max-w-none font-sans text-[2.35rem] font-bold uppercase leading-[1.05] tracking-[-0.03em] text-white sm:w-auto sm:max-w-[34ch] sm:text-[2.45rem] sm:font-semibold sm:leading-[1.08] sm:tracking-[-0.025em] sm:text-[#F3E6C8] md:text-[2.75rem] md:leading-[1.06] lg:max-w-[38ch] lg:text-[3.1rem]">
+      <div className="relative z-10 mx-auto flex min-h-[108svh] w-full max-w-[92rem] flex-col justify-between px-4 pb-5 pt-[11.75rem] sm:px-6 sm:pb-7 sm:pt-[13.85rem] lg:px-8 lg:pt-[15.25rem]">
+        <div className="max-w-[52rem] sm:pt-14 lg:pt-16" data-hero-copy>
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#C08430] sm:text-[0.75rem]">
+            Your success is our business
+          </p>
+          <h1 className="mt-3.5 font-sans font-bold uppercase leading-[1.05] tracking-[-0.035em] text-[#F4F0E8] sm:mt-4">
+            <span className="block whitespace-nowrap text-[clamp(1.2rem,4.1vw,3.15rem)]">
               Florida Real Estate Education.
-              <span className="mt-1 block">Global Business Training.</span>
-            </h1>
-            <p className="mt-4 w-full max-w-none font-sans text-[1.1rem] font-normal leading-[1.55] text-white/90 sm:mt-5 sm:max-w-[62ch] sm:text-[1.12rem] sm:leading-[1.7] sm:text-[#E2EAF1] lg:text-[1.18rem]">
-              Find Florida licensing and renewal courses, or explore
-              international business training — clear paths for every stage.
-            </p>
-            <div className="mt-6 flex w-full max-w-xl flex-col gap-3 sm:mt-5 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center">
-              <Link
-                href="/florida-real-estate"
-                className="inline-flex h-[2.75rem] w-full items-center justify-center rounded-[var(--radius-control)] bg-[#C08430] px-5 text-center text-[0.95rem] font-semibold text-[#001830] transition-colors hover:bg-[#F3E6C8] sm:h-[2.5rem] sm:w-auto sm:text-[0.9rem]"
-              >
-                Find Florida Courses
-              </Link>
-              <Link
-                href="/international-business"
-                className="inline-flex h-[2.75rem] w-full items-center justify-center rounded-[var(--radius-control)] border border-white/70 bg-white/10 px-5 text-center text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#001830] sm:h-[2.5rem] sm:w-auto sm:text-[0.9rem]"
-              >
-                Explore International Business Courses
-              </Link>
-            </div>
-          </div>
+            </span>
+            <span className="block text-[clamp(1.2rem,4.1vw,3.15rem)]">
+              Global Business Training.
+            </span>
+          </h1>
+          <p className="mt-5 max-w-[38rem] font-sans text-[1.08rem] font-normal leading-[1.65] text-white/90 sm:mt-6 sm:text-[1.15rem] sm:leading-[1.7] lg:text-[1.2rem]">
+            Whether you&apos;re starting a real estate career, advancing your
+            profession or expanding into global markets, we equip you with the
+            knowledge, skills and confidence to succeed.
+          </p>
         </div>
 
         <div
-          className="-mx-4 shrink-0 overflow-hidden sm:mx-0 sm:mt-16 sm:overflow-visible lg:mt-[4.5rem]"
+          className="mt-14 sm:mt-16 lg:mt-[4.5rem]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onTouchStart={() => setPaused(true)}
           onTouchEnd={() => setPaused(false)}
         >
-          <ul
-            ref={trackRef}
-            className="flex w-max gap-3 will-change-transform sm:grid sm:w-full sm:grid-cols-3 sm:gap-3.5 sm:px-0 lg:gap-4"
-          >
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-3">
             {pathCards.map((card, index) => {
               const active = activeCard === index;
               return (
-                <li
-                  key={card.code}
-                  data-hero-card
-                  className="min-w-0 shrink-0 sm:w-auto sm:shrink"
-                >
-                  <button
-                    type="button"
-                    onClick={() => goToCard(index)}
-                    aria-pressed={active}
-                    className={`relative flex w-full flex-col overflow-hidden rounded-2xl px-5 pb-4 pt-3.5 text-left transition-all duration-300 sm:px-5 sm:pb-4 sm:pt-3.5 ${
+                <li key={card.index} data-hero-card className="min-w-0">
+                  <Link
+                    href={card.href}
+                    onMouseEnter={() => setActiveCard(index)}
+                    onFocus={() => setActiveCard(index)}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative flex min-h-[7.5rem] flex-col overflow-hidden rounded-2xl px-5 py-4 transition-[background-color,box-shadow] duration-300 sm:min-h-[8rem] sm:px-5 sm:py-[1.15rem] lg:min-h-[8.5rem] lg:px-6 lg:py-5 ${
                       active
                         ? "bg-[#f7f7f7] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
                         : "bg-white/55 backdrop-blur-md hover:bg-white"
                     }`}
                   >
-                    <p className="text-[0.75rem] font-bold uppercase tracking-[0.1em] text-black/70">
-                      {card.code}
-                    </p>
-                    <p className="mt-5 truncate text-[0.98rem] font-semibold leading-none text-black sm:mt-6 sm:whitespace-nowrap sm:text-[1.05rem] lg:text-[1.1rem]">
+                    <div className="flex items-start justify-between">
+                      <span
+                        className={`font-sans text-[1.15rem] font-bold leading-none tracking-[0.04em] sm:text-[1.25rem] ${
+                          active ? "text-[#001830]" : "text-black/70"
+                        }`}
+                      >
+                        {card.index}
+                      </span>
+                      <ArrowUpRightIcon
+                        size={22}
+                        weight="bold"
+                        className={`shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${
+                          active ? "text-[#001830]" : "text-black/70"
+                        }`}
+                        aria-hidden
+                      />
+                    </div>
+
+                    <p className="mt-auto pt-7 text-left font-sans text-[1.2rem] font-semibold leading-[1.2] tracking-[-0.02em] text-black sm:pt-8 sm:text-[1.28rem] lg:text-[1.35rem]">
                       {card.title}
                     </p>
 
@@ -362,7 +289,7 @@ export function HomeHero() {
                         />
                       ) : null}
                     </span>
-                  </button>
+                  </Link>
                 </li>
               );
             })}

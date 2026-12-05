@@ -57,7 +57,7 @@ export function ContactForm({
   useEffect(() => {
     if (lockedInterest) {
       setInterest(lockedInterest);
-      if (lockedInterest === "teaching-partnership") {
+      if (lockedInterest === "instructors" || lockedInterest === "teaching-partnership") {
         setMessage((current) =>
           current.trim()
             ? current
@@ -67,13 +67,21 @@ export function ContactForm({
       return;
     }
 
-    const preset = searchParams.get("interest");
+    const interestAliases: Record<string, string> = {
+      "course-question": "registration",
+      "group-training": "group-lectures",
+      "teaching-partnership": "instructors",
+    };
+    const rawPreset = searchParams.get("interest");
+    const preset = rawPreset
+      ? (interestAliases[rawPreset] ?? rawPreset)
+      : null;
     if (
       preset &&
       copy.interestOptions.some((option) => option.value === preset)
     ) {
       setInterest(preset);
-      if (preset === "teaching-partnership") {
+      if (preset === "instructors") {
         setMessage((current) =>
           current.trim()
             ? current
@@ -104,8 +112,9 @@ export function ContactForm({
     }
   }, [searchParams, copy.interestOptions, lockedInterest]);
 
-  const needsOrg = interest === "group-training";
-  const needsTeaching = interest === "teaching-partnership";
+  const needsOrg = interest === "group-lectures" || interest === "group-training";
+  const needsTeaching =
+    interest === "instructors" || interest === "teaching-partnership";
   const interestLocked = Boolean(lockedInterest);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -153,7 +162,7 @@ export function ContactForm({
       nextErrors.message = copy.messageError;
     }
     if (!agreed) {
-      setSummary("Please confirm you have read the privacy note.");
+      setSummary("Please confirm consent to be contacted.");
       setErrors(nextErrors);
       return;
     }
@@ -540,11 +549,7 @@ export function ContactForm({
             onChange={(event) => setAgreed(event.target.checked)}
             className="mt-0.5 size-5 shrink-0 rounded-[2px] border border-[#d6d0c6] accent-[#222222]"
           />
-          <span>
-            {site.school.email
-              ? "I understand this form prepares an email draft to the school."
-              : "I understand this form prepares my details so I can call the school office."}
-          </span>
+          <span>{copy.consentLabel}</span>
         </label>
         <p className="mt-3 rounded-[var(--radius-control)] border border-[#d6d0c6] bg-transparent px-3.5 py-3 text-[0.85rem] leading-6 text-[#746C66]">
           You agree to our{" "}

@@ -70,7 +70,7 @@ export function HomeQuestions() {
             Call the school
           </a>
           <Link
-            href="/contact?interest=course-question"
+            href="/contact?interest=registration"
             className="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-white/50 bg-transparent px-6 text-[0.9rem] font-bold text-white transition-colors hover:bg-white hover:text-[#002448]"
           >
             Send a message

@@ -58,7 +58,10 @@ export function sideImageForCourse(course: Course) {
     case "reactivation":
       return "/images/fl-card-reactivation.jpg";
     case "broker-post-license-management":
+    case "broker-post-license-investment":
       return "/images/fl-card-office.jpg";
+    case "exam-prep":
+      return "/images/courses-band.jpg";
     default:
       break;
   }

@@ -45,8 +45,8 @@ export function CategoryEmpty({
     (item) => item === "livestream" || item === "classroom",
   );
   const path = encodeURIComponent(category.slug);
-  const askHref = `/contact?interest=course-question&path=${path}`;
-  const groupHref = `/contact?interest=group-training&path=${path}`;
+  const askHref = `/contact?interest=registration&path=${path}`;
+  const groupHref = `/contact?interest=group-lectures&path=${path}`;
 
   return (
     <div ref={rootRef}>

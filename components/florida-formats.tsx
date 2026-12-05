@@ -115,7 +115,7 @@ export function FloridaFormats() {
               </p>
             </div>
             <Link
-              href="/contact?interest=course-question&path=florida-real-estate"
+              href="/contact?interest=registration&path=florida-real-estate"
               className="mt-8 inline-flex items-center gap-2 text-[0.92rem] font-bold text-[#001830]"
             >
               Contact the school

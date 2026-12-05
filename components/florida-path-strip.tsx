@@ -2,19 +2,19 @@ import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 
 const paths = [
   {
-    title: "Get licensed",
-    body: "Sales pre-license education for the Florida sales associate path.",
+    title: "Start & Advance your Career",
+    body: "Get licensed, complete your first renewal, renew with CE, or reactivate.",
     href: "/florida-real-estate#get-licensed",
   },
   {
-    title: "First renewal",
-    body: "Post-license hours required before the initial license expires.",
-    href: "/florida-real-estate#first-renewal",
+    title: "Take The Next Step",
+    body: "Become a broker, then finish both 30-hour post-license modules.",
+    href: "/florida-real-estate#become-broker",
   },
   {
-    title: "Stay current",
-    body: "Continuing education, Core Law, Ethics, reactivation, and broker paths.",
-    href: "/florida-real-estate#renew-ce",
+    title: "We're Here to Help",
+    body: "Not sure which course you need? Talk to us, browse courses, or log in.",
+    href: "/florida-real-estate#help",
   },
 ] as const;
 
@@ -44,7 +44,7 @@ export function FloridaPathStrip() {
                   {body}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[0.86rem] font-bold text-[#002448]">
-                  View courses
+                  View path
                   <ArrowRightIcon
                     size={14}
                     weight="bold"

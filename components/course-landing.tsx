@@ -27,6 +27,25 @@ function SectionMark() {
   );
 }
 
+function carriesFloridaRealEstateCredit(course: Course) {
+  const label = course.creditLabel?.toLowerCase() ?? "";
+  return (
+    course.categoryIds.includes("florida-real-estate") ||
+    label.includes("florida") ||
+    label.includes("frec") ||
+    label.includes("broker post-license") ||
+    label.includes("sales associate") ||
+    label.includes("reactivation")
+  );
+}
+
+function approvalNumbers(course: Course) {
+  const numbers = course.formats
+    .map((item) => item.courseNumber)
+    .filter((value): value is string => Boolean(value));
+  return [...new Set(numbers)];
+}
+
 export function CourseLanding({ course }: { course: Course }) {
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollReveal(rootRef);
@@ -38,6 +57,12 @@ export function CourseLanding({ course }: { course: Course }) {
   const lowest = coursePriceLabel(course);
   const outcomes = course.outcomes.filter((item) => item.trim().length > 0);
   const included = course.included.filter((item) => item.trim().length > 0);
+  const approvals = approvalNumbers(course);
+  const isSpecialtyPath =
+    course.categoryIds.includes("professional-development") ||
+    course.categoryIds.includes("international-business");
+  const showNonFloridaCeNote =
+    isSpecialtyPath && !carriesFloridaRealEstateCredit(course);
 
   const related = courses
     .filter(
@@ -48,28 +73,76 @@ export function CourseLanding({ course }: { course: Course }) {
     )
     .slice(0, 3);
 
-  const facts = [
-    { label: "Hours", value: course.hoursLabel },
-    { label: "Formats", value: formatLabels },
-    { label: "Tuition", value: lowest },
-    ...(course.creditLabel
-      ? [{ label: "Credit", value: course.creditLabel }]
-      : []),
+  const infoRows: { label: string; value: string }[] = [
+    { label: "Course title", value: course.seoTitle },
+    { label: "Course description", value: course.benefit },
+    {
+      label: "Learning objectives",
+      value:
+        outcomes.length > 0
+          ? outcomes.join(" ")
+          : "Learning objectives are listed with the course materials at enrollment.",
+    },
+    {
+      label: "Intended audience",
+      value:
+        course.audience ||
+        "Review eligibility with the school before you enroll.",
+    },
+    { label: "Course duration", value: course.hoursLabel },
+    {
+      label: "Delivery format",
+      value: formatLabels || "Confirm available formats below.",
+    },
+    {
+      label: "Course access",
+      value:
+        "Access period is confirmed at enrollment on the partner platform. Complete the course before access expires.",
+    },
+    {
+      label: "Prerequisites",
+      value:
+        course.prerequisites ||
+        "No additional prerequisites are listed. Confirm eligibility against the intended audience before enrolling.",
+    },
+    {
+      label: "Tuition",
+      value: `${lowest}. ${course.priceNote}`,
+    },
+    {
+      label: "Regulatory approval",
+      value:
+        approvals.length > 0
+          ? `Course approval number(s): ${approvals.join(", ")}. Confirm the number for your selected format at checkout.`
+          : carriesFloridaRealEstateCredit(course)
+            ? "Florida hour course. Confirm the current DBPR/FREC approval number for your selected format with the school or at checkout."
+            : "No Florida real estate regulatory approval number is listed for this course.",
+    },
+    {
+      label: "Completion requirements",
+      value:
+        outcomes.length > 0
+          ? `Complete the disclosed requirements for your format, including: ${outcomes.join("; ")}.`
+          : "Complete required lessons, assessments, and any end-of-course examination disclosed for your selected format.",
+    },
+    {
+      label: "Certificate / credit",
+      value: [
+        course.creditLabel,
+        course.certificateNote,
+        showNonFloridaCeNote
+          ? "This course does not award Florida real estate continuing education (CE) credit unless expressly stated on this page."
+          : null,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    },
+    {
+      label: "Refund policy",
+      value:
+        "All sales are final. Course purchases are non-refundable except where required by applicable law or expressly stated in the enrollment agreement. See the Refund Policy linked under each enrollment button.",
+    },
   ];
-
-  const aboutMeta = [
-    course.creditLabel
-      ? { label: "Credit path", body: course.creditLabel }
-      : null,
-    course.prerequisites
-      ? { label: "Prerequisites", body: course.prerequisites }
-      : null,
-  ].filter(Boolean) as { label: string; body: string }[];
-
-  const hasAbout =
-    Boolean(course.audience) ||
-    aboutMeta.length > 0 ||
-    Boolean(course.certificateNote);
 
   return (
     <div ref={rootRef}>
@@ -89,7 +162,7 @@ export function CourseLanding({ course }: { course: Course }) {
             aria-hidden
           />
 
-          <div className="relative mx-auto flex min-h-[25rem] w-full max-w-[90rem] items-end px-4 pb-12 pt-[calc(7rem+4.25rem)] sm:min-h-[27rem] sm:px-6 sm:pb-14 sm:pt-[calc(7.5rem+4.75rem)] md:min-h-[30rem] lg:min-h-[33rem] lg:px-8 lg:pb-16">
+          <div className="relative mx-auto flex min-h-[25rem] w-full max-w-[90rem] items-end px-4 pb-12 pt-[calc(8.25rem+4.25rem)] sm:min-h-[27rem] sm:px-6 sm:pb-14 sm:pt-[calc(9rem+4.75rem)] md:min-h-[30rem] lg:min-h-[33rem] lg:px-8 lg:pb-16">
             <div className="max-w-[42rem]">
               <nav
                 data-reveal
@@ -132,6 +205,15 @@ export function CourseLanding({ course }: { course: Course }) {
               >
                 {course.benefit}
               </p>
+              {showNonFloridaCeNote ? (
+                <p
+                  data-reveal
+                  className="mt-4 max-w-[36rem] rounded-[var(--radius-control)] border border-white/25 bg-black/20 px-3.5 py-3 text-[0.88rem] leading-6 text-white/90"
+                >
+                  This course does not award Florida real estate continuing
+                  education (CE) credit unless expressly stated below.
+                </p>
+              ) : null}
               <a
                 data-reveal
                 href="#formats"
@@ -145,30 +227,80 @@ export function CourseLanding({ course }: { course: Course }) {
         </div>
       </section>
 
-      {/* 2. Quick facts */}
-      <section data-reveal-section className="border-b border-black/8 bg-white">
-        <div className="mx-auto w-full max-w-[90rem] px-4 py-10 sm:px-6 md:py-12 lg:px-8">
+      {/* 2. Standard course information — before purchase */}
+      <section
+        data-reveal-section
+        id="course-information"
+        className="scroll-mt-28 border-b border-black/8 bg-white"
+      >
+        <div className="mx-auto w-full max-w-[90rem] px-4 py-12 sm:px-6 md:py-14 lg:px-8">
+          <div data-reveal className="flex items-center gap-2.5">
+            <SectionMark />
+            <p className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-[#001830]">
+              Before you enroll
+            </p>
+          </div>
+          <h2
+            data-reveal
+            className="mt-3 font-sans text-[1.65rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[1.85rem]"
+          >
+            Course information
+          </h2>
+          <p
+            data-reveal
+            className="mt-3 max-w-[42rem] text-[0.98rem] leading-7 text-[#5A6B7A]"
+          >
+            Review these details before you purchase. Enrollment opens by format
+            below.
+          </p>
+
           <dl
             data-reveal
-            className={`grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] border border-[#d5dde6] bg-[#d5dde6] sm:grid-cols-2 ${
-              facts.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-            }`}
+            className="mt-8 overflow-hidden rounded-[var(--radius-panel)] border border-[#d5dde6]"
           >
-            {facts.map((fact) => (
-              <div key={fact.label} className="bg-white px-5 py-5 sm:px-6">
-                <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#5A6B7A]">
-                  {fact.label}
+            {infoRows.map((row, index) => (
+              <div
+                key={row.label}
+                className={`grid gap-2 px-5 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-6 sm:px-6 ${
+                  index > 0 ? "border-t border-[#d5dde6]" : ""
+                }`}
+              >
+                <dt className="text-[0.72rem] font-bold uppercase tracking-[0.12em] text-[#5A6B7A]">
+                  {row.label}
                 </dt>
-                <dd className="mt-2 text-[1.05rem] font-semibold leading-snug text-[#001830]">
-                  {fact.value}
+                <dd className="text-[0.98rem] leading-7 text-[#001830]">
+                  {row.value}
                 </dd>
               </div>
             ))}
           </dl>
+
+          {outcomes.length > 1 ? (
+            <div data-reveal className="mt-10">
+              <h3 className="font-sans text-[1.2rem] font-bold tracking-[-0.015em] text-[#001830]">
+                Learning objectives
+              </h3>
+              <ol className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                {outcomes.map((item, index) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 rounded-[var(--radius-panel)] border border-[#d5dde6] bg-[#F7FAFC] px-4 py-4"
+                  >
+                    <span className="font-sans text-[0.75rem] font-bold tabular-nums text-[#C08430]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[0.95rem] leading-7 text-[#001830]">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {/* 3. Formats early — enrollment options visible without hunting */}
+      {/* 3. Formats & enrollment */}
       <section
         data-reveal-section
         id="formats"
@@ -198,7 +330,8 @@ export function CourseLanding({ course }: { course: Course }) {
             </strong>{" "}
             for livestream or in person, and{" "}
             <strong className="font-semibold text-[#2A3340]">Get Notified</strong>{" "}
-            when a format is not open yet.
+            when a format is not open yet. Each button includes the required
+            refund disclosure.
           </p>
 
           <div data-reveal className="mt-10">
@@ -219,9 +352,7 @@ export function CourseLanding({ course }: { course: Course }) {
 
               <ul
                 className={`mt-6 grid grid-cols-1 gap-3 ${
-                  included.length === 1
-                    ? "max-w-2xl"
-                    : "sm:grid-cols-2"
+                  included.length === 1 ? "max-w-2xl" : "sm:grid-cols-2"
                 }`}
               >
                 {included.map((item) => (
@@ -243,122 +374,9 @@ export function CourseLanding({ course }: { course: Course }) {
         </div>
       </section>
 
-      {/* 4. About */}
-      <section data-reveal-section className="border-b border-black/8 bg-white">
-        <div className="mx-auto w-full max-w-[90rem] px-4 py-10 sm:px-6 md:py-12 lg:px-8">
-          <div data-reveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <h2 className="font-sans text-[1.45rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[1.6rem]">
-                About this course
-              </h2>
-              <a
-                href="#formats"
-                className="inline-flex items-center gap-1.5 text-[0.88rem] font-bold text-[#002448] hover:text-[#C08430]"
-              >
-                {site.ui.chooseFormat}
-                <ArrowRightIcon size={14} weight="bold" aria-hidden />
-              </a>
-            </div>
-
-            {hasAbout ? (
-              <div className="mt-6 overflow-hidden rounded-[var(--radius-panel)] border border-[#d5dde6]">
-                {course.audience ? (
-                  <div className="bg-[#F7FAFC] px-5 py-5 sm:px-6 sm:py-6">
-                    <p className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#5A6B7A]">
-                      Who it is for
-                    </p>
-                    <p className="mt-2.5 max-w-[52rem] text-[1rem] leading-7 text-[#001830]">
-                      {course.audience}
-                    </p>
-                  </div>
-                ) : null}
-
-                {aboutMeta.length > 0 ? (
-                  <dl
-                    className={`grid grid-cols-1 gap-px border-t border-[#d5dde6] bg-[#d5dde6] ${
-                      aboutMeta.length > 1 ? "sm:grid-cols-2" : ""
-                    }`}
-                  >
-                    {aboutMeta.map((item) => (
-                      <div
-                        key={item.label}
-                        className="bg-white px-5 py-5 sm:px-6"
-                      >
-                        <dt className="text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#5A6B7A]">
-                          {item.label}
-                        </dt>
-                        <dd className="mt-2 text-[0.98rem] font-medium leading-7 text-[#001830]">
-                          {item.body}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-
-                {course.certificateNote ? (
-                  <p className="border-t border-[#d5dde6] bg-white px-5 py-4 text-[0.9rem] leading-7 text-[#5A6B7A] sm:px-6">
-                    {course.certificateNote}
-                  </p>
-                ) : null}
-              </div>
-            ) : (
-              <p className="mt-5 max-w-2xl text-[1.02rem] leading-8 text-[#526578]">
-                {course.benefit}
-              </p>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Outcomes — compact numbered grid */}
-      {outcomes.length > 0 ? (
-        <section data-reveal-section className="border-b border-black/8 bg-[#F4F7FA]">
-          <div className="mx-auto w-full max-w-[90rem] px-4 py-12 sm:px-6 md:py-14 lg:px-8">
-            <div data-reveal className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <SectionMark />
-                  <p className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-[#001830]">
-                    Outcomes
-                  </p>
-                </div>
-                <h2 className="mt-3 font-sans text-[1.65rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[1.85rem]">
-                  What you complete
-                </h2>
-              </div>
-            </div>
-
-            <ol
-              data-reveal
-              className={`mt-8 grid grid-cols-1 gap-4 ${
-                outcomes.length === 1
-                  ? "max-w-xl"
-                  : outcomes.length === 2
-                    ? "md:grid-cols-2"
-                    : "md:grid-cols-2 xl:grid-cols-3"
-              }`}
-            >
-              {outcomes.map((item, index) => (
-                <li
-                  key={item}
-                  className="flex gap-4 rounded-[var(--radius-panel)] border border-[#d5dde6] bg-white px-5 py-5"
-                >
-                  <span className="font-sans text-[0.78rem] font-bold tabular-nums tracking-[0.06em] text-[#C08430]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-[1rem] leading-7 text-[#001830]">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
-
-      {/* 5. Related */}
+      {/* 4. Related */}
       {related.length > 0 ? (
-        <section data-reveal-section className="bg-[#F7F3EE]">
+        <section data-reveal-section className="bg-white">
           <div className="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-6 md:py-16 lg:px-8">
             <h2
               data-reveal
@@ -371,7 +389,7 @@ export function CourseLanding({ course }: { course: Course }) {
                 <li key={item.slug} data-reveal>
                   <Link
                     href={`/courses/${item.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-panel)] bg-white transition-shadow hover:shadow-[0_10px_28px_rgba(0,0,0,0.06)]"
+                    className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-panel)] border border-[#d5dde6] bg-white transition-shadow hover:shadow-[0_10px_28px_rgba(0,0,0,0.06)]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[#E8E2DA]">
                       <Image

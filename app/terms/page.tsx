@@ -25,11 +25,18 @@ export default function TermsPage() {
       <section className="bg-white">
         <div className="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-6 md:py-20 lg:px-8">
           <article className="mx-auto max-w-[46rem]">
+            {site.terms.note ? (
+              <p className="mb-8 text-[1rem] leading-7 text-[#5A6B7A]">
+                {site.terms.note}
+              </p>
+            ) : null}
             <PolicySections sections={site.terms.sections} />
             <PolicyFooterLinks
               links={[
-                { href: "/privacy", label: "Read privacy" },
-                { href: "/contact", label: "Contact the school" },
+                { href: "/refund", label: "Refund & Cancellation" },
+                { href: "/privacy", label: "Privacy Policy" },
+                { href: "/student-policies", label: "Student Policies" },
+                { href: "/contact", label: "Contact Us" },
               ]}
             />
           </article>

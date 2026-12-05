@@ -6,6 +6,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { useState } from "react";
 import type { Course, CourseFormatOption } from "@/content/site";
+import { CoursePurchaseNotice } from "@/components/course-purchase-notice";
 import { nextSessionForFormat, site } from "@/content/site";
 
 function isImmediatePurchase(option: CourseFormatOption) {
@@ -23,7 +24,7 @@ function isScheduledFormat(option: CourseFormatOption) {
 }
 
 function notifyHref(course: Course, option: CourseFormatOption) {
-  return `/contact?interest=course-question&course=${encodeURIComponent(course.slug)}&format=${encodeURIComponent(option.formatLabel)}`;
+  return `/contact?interest=registration&course=${encodeURIComponent(course.slug)}&format=${encodeURIComponent(option.formatLabel)}`;
 }
 
 function enrollMeta(
@@ -196,6 +197,7 @@ export function CourseFormatCards({ course }: { course: Course }) {
                     {site.ui.getNotified}
                   </a>
                 )}
+                <CoursePurchaseNotice />
               </div>
             </article>
           </li>

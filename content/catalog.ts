@@ -17,7 +17,8 @@ export type FloridaTopicId =
   | "become-broker"
   | "broker-post-license"
   | "continuing-education"
-  | "reactivation";
+  | "reactivation"
+  | "exam-prep";
 
 export type DeliveryFormat =
   | "self-paced"
@@ -94,8 +95,13 @@ const enrollReactivation = partnerShop(
 const enrollCoreLaw = partnerShop("3-hour-core-law-course");
 const enrollEthics = partnerShop("3-hour-ethics-business-practices-course");
 const enrollBrokerPostMgmt = partnerShop("broker-post-licensing-course");
+/** Investment module — partner shop slug pending school confirmation. */
+const enrollBrokerPostInvest = partnerShop(
+  "broker-post-licensing-investment-course",
+);
 /** Placeholder enroll URL — PD specialty courses use Request Next Dates until CME/live. */
-const enrollPendingContact = "/contact?interest=course-question";
+const enrollPendingContact = "/contact?interest=registration";
+const enrollExamPrep = "/contact?interest=registration&course=exam-prep";
 
 const pdPriceNote =
   "Tuition will be published when the school confirms fees.";
@@ -139,20 +145,21 @@ export const learningCategories: LearningCategory[] = [
   {
     id: "florida-real-estate",
     slug: "florida-real-estate",
-    label: "Florida Licensing & Renewal",
-    shortLabel: "Florida Licensing",
+    label: "Florida Real Estate Courses",
+    shortLabel: "Florida Real Estate",
     cardBody: "Earn, renew or advance your Florida license.",
-    pageTitle: "Florida Licensing & Renewal",
+    pageTitle: "Florida Real Estate Courses",
     pageLede:
-      "Licensing, post-license, broker education, continuing education, and reactivation. Choose a topic, then pick self-paced, livestream, or in person.",
+      "Whether you're entering the real estate profession, renewing your license or ready to become a broker, we're here to support your success at every stage of your career.",
     allowedFormats: ["self-paced", "livestream", "classroom", "correspondence"],
     topics: [
-      { id: "get-license", label: "Get Your License" },
-      { id: "sales-post-license", label: "Sales Post-License" },
-      { id: "become-broker", label: "Become a Broker" },
-      { id: "broker-post-license", label: "Broker Post-License" },
-      { id: "continuing-education", label: "Continuing Education" },
-      { id: "reactivation", label: "Reactivation" },
+      { id: "get-license", label: "Get My Real Estate License" },
+      { id: "sales-post-license", label: "Complete My First Renewal" },
+      { id: "exam-prep", label: "Exam Prep" },
+      { id: "become-broker", label: "Become a Real Estate Broker" },
+      { id: "broker-post-license", label: "Broker First Renewal" },
+      { id: "continuing-education", label: "Renew My License (CE)" },
+      { id: "reactivation", label: "Reactivate My License" },
     ],
   },
   {
@@ -399,12 +406,13 @@ export const courses: Course[] = [
     floridaTopic: "broker-post-license",
     creditLabel: "Broker post-license Management module",
     certificateNote:
-      "Priced as a standalone 30-hour Management module. Not the full 60-hour broker post-license package. Confirm hours on the school’s approval letter.",
+      "Priced as a standalone 30-hour Management module. DBPR requires 60 hours of broker post-license education, split into two 30-hour courses (Management and Investment). Confirm hours on the school’s approval letter.",
     audience:
-      "For brokers who need the Management post-license module — not the full 60-hour package.",
+      "For brokers who need the Management post-license module — one half of the required 60-hour broker post-license path.",
     outcomes: ["Complete the standalone Management module"],
     included: [
       "Standalone 30-hour Management module",
+      "Pair with the Investment module to complete the 60-hour broker post-license requirement",
       "Confirm hours against the school’s approval letter before you enroll",
     ],
     priceNote,
@@ -437,6 +445,87 @@ export const courses: Course[] = [
         enrollBrokerPostMgmt,
         false,
       ),
+    ],
+    published: true,
+  },
+  {
+    slug: "broker-post-license-investment",
+    title: "Broker Post-License Investment",
+    seoTitle: "30-Hour Florida Broker Post-License Investment Course",
+    benefit:
+      "Complete the standalone 30-hour Investment module for broker post-license education.",
+    hoursLabel: "30 hours",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "broker-post-license",
+    creditLabel: "Broker post-license Investment module",
+    certificateNote:
+      "Priced as a standalone 30-hour Investment module. DBPR requires 60 hours of broker post-license education, split into two 30-hour courses (Management and Investment). Confirm hours on the school’s approval letter.",
+    audience:
+      "For brokers who need the Investment post-license module — one half of the required 60-hour broker post-license path.",
+    outcomes: ["Complete the standalone Investment module"],
+    included: [
+      "Standalone 30-hour Investment module",
+      "Pair with the Management module to complete the 60-hour broker post-license requirement",
+      "Confirm hours against the school’s approval letter before you enroll",
+    ],
+    priceNote,
+    formats: [
+      fmt(
+        "sp",
+        "self-paced",
+        "Self-paced",
+        undefined,
+        0,
+        enrollBrokerPostInvest,
+        false,
+      ),
+      fmt(
+        "live",
+        "livestream",
+        "Livestream",
+        undefined,
+        0,
+        enrollBrokerPostInvest,
+        false,
+      ),
+      fmt(
+        "class",
+        "classroom",
+        "In person",
+        undefined,
+        0,
+        enrollBrokerPostInvest,
+        false,
+      ),
+    ],
+    published: true,
+  },
+  {
+    slug: "exam-prep",
+    title: "Exam Prep",
+    seoTitle: "Florida Real Estate Exam Prep",
+    benefit:
+      "Optional exam prep and study tools to help you prepare for the state exam.",
+    hoursLabel: "Study aid",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "exam-prep",
+    creditLabel: "Exam prep (optional)",
+    certificateNote:
+      "Optional study aid. Does not replace required pre-license hour courses. Confirm availability and pricing with the school.",
+    audience:
+      "For students preparing for the Florida real estate state exam after completing required pre-license education.",
+    outcomes: [
+      "Practice with exam-style questions and review tools",
+      "Focus study time on areas that need more work",
+    ],
+    included: [
+      "Optional exam prep and study tools",
+      "Does not replace required hour courses",
+      "Availability and pricing confirmed by the school",
+    ],
+    priceNote,
+    formats: [
+      fmt("sp", "self-paced", "Self-paced", undefined, 0, enrollExamPrep, false),
     ],
     published: true,
   },

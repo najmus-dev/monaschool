@@ -34,7 +34,7 @@ export function HomeLearn() {
             />
           </div>
           <Link
-            href="/contact?interest=group-training"
+            href="/contact?interest=group-lectures"
             className="absolute bottom-6 left-6 inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-semibold text-accent-ink shadow-[0_12px_28px_rgb(201_133_42/0.4)] transition-colors hover:bg-accent-hover"
           >
             {site.home.orgCta}

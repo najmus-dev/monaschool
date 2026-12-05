@@ -21,6 +21,7 @@ type MenuKey =
   | "florida-real-estate"
   | "professional-development"
   | "international-business"
+  | "faculty"
   | "about"
   | "contact";
 
@@ -51,60 +52,67 @@ const menuSections: {
 }[] = [
   {
     key: "florida-real-estate",
-    label: "Florida Licensing & Renewal",
+    label: "Florida Real Estate Courses",
     href: "/florida-real-estate",
-    lede: "Find the right Florida license or renewal course — then compare formats and tuition on the course page.",
+    lede: "Whether you're entering the real estate profession, renewing your license or ready to become a broker, we're here to support your success at every stage of your career.",
     hasPanel: true,
     tone: "#dce6ef",
     columns: [
       {
-        heading: "Licensing & renewal",
+        heading: "Start & Advance your Career",
         links: [
-          { label: "Get Licensed", href: "/courses/sales-pre-license" },
+          {
+            label: "Get My Real Estate License",
+            href: "/florida-real-estate#get-licensed",
+          },
           {
             label: "Complete My First Renewal",
-            href: "/courses/sales-post-license",
+            href: "/florida-real-estate#first-renewal",
           },
           {
-            label: "Renew With CE",
-            href: "/courses/continuing-education",
-          },
-        ],
-      },
-      {
-        heading: "Broker path",
-        links: [
-          { label: "Become a Broker", href: "/courses/broker-pre-license" },
-          {
-            label: "Broker First Renewal",
-            href: "/courses/broker-post-license-management",
+            label: "Renew My License (CE)",
+            href: "/florida-real-estate#renew-ce",
           },
           {
             label: "Reactivate My License",
-            href: "/courses/reactivation",
+            href: "/florida-real-estate#reactivate",
           },
         ],
       },
       {
-        heading: "Helpful links",
+        heading: "Take The Next Step",
         links: [
-          { label: "Student login", href: site.ui.studentLoginHref },
-          { label: "Browse all courses", href: "/florida-real-estate" },
-          { label: "Core Law", href: "/courses/core-law" },
-          { label: "Ethics", href: "/courses/ethics-business-practices" },
-          { label: "Ask a question", href: "/contact" },
+          {
+            label: "Become a Real Estate Broker",
+            href: "/florida-real-estate#become-broker",
+          },
+          {
+            label: "Complete My Broker First Renewal",
+            href: "/florida-real-estate#broker-first-renewal",
+          },
+        ],
+      },
+      {
+        heading: "We're Here to Help",
+        links: [
+          {
+            label: "Not Sure Which Course You Need? Talk to Us.",
+            href: "/florida-real-estate#help",
+          },
+          { label: "Browse all Courses", href: "/florida-real-estate#courses" },
+          { label: "Student Log in", href: site.ui.studentLoginHref },
         ],
       },
     ],
     cta: {
       label: "Browse Florida courses",
       href: "/florida-real-estate",
-      body: "See licensing and renewal courses, then open a class for formats and tuition.",
+      body: "Your education is more than a requirement. It's an investment in your future.",
     },
   },
   {
     key: "professional-development",
-    label: "Professional Development",
+    label: "Specialty Education",
     href: "/professional-development",
     lede: "Specialty skills for real estate practice—sales, communication, and commercial brokerage. Enrollment opens as schedules are published.",
     hasPanel: true,
@@ -159,13 +167,13 @@ const menuSections: {
           },
           {
             label: "Request group training",
-            href: "/contact?interest=group-training&path=professional-development",
+            href: "/contact?interest=group-lectures&path=professional-development",
           },
         ],
       },
     ],
     cta: {
-      label: "Preview PD courses",
+      label: "Preview specialty courses",
       href: "/professional-development#courses",
       body: "Browse specialty courses now. Enrollment and tuition open as the school publishes schedules.",
     },
@@ -241,7 +249,7 @@ const menuSections: {
           },
           {
             label: "Request group training",
-            href: "/contact?interest=group-training&path=international-business",
+            href: "/contact?interest=group-lectures&path=international-business",
           },
           { label: "Ask a question", href: "/contact" },
         ],
@@ -251,6 +259,20 @@ const menuSections: {
       label: "Browse IB courses",
       href: "/international-business#courses",
       body: "Open a focus area for course cards. Tuition and schedules publish as the school confirms them.",
+    },
+  },
+  {
+    key: "faculty",
+    label: "Join our faculty",
+    href: "/instructors/apply",
+    lede: "Apply to teach with REIB Institute.",
+    hasPanel: false,
+    tone: "#ebe4d4",
+    columns: [],
+    cta: {
+      label: "Apply to teach",
+      href: "/instructors/apply",
+      body: "",
     },
   },
   {
@@ -274,20 +296,20 @@ const menuSections: {
         heading: "Ways to learn",
         links: [
           {
-            label: "Florida Licensing & Renewal",
+            label: "Florida Real Estate Courses",
             href: "/florida-real-estate",
           },
-          { label: "Professional Development", href: "/professional-development" },
+          { label: "Specialty Education", href: "/professional-development" },
           { label: "International Business", href: "/international-business" },
         ],
       },
       {
         heading: "Connect",
         links: [
-          { label: "Contact", href: "/contact" },
+          { label: "Contact us", href: "/contact" },
           { label: "Student login", href: site.ui.studentLoginHref },
           {
-            label: "Become an instructor",
+            label: "Join our faculty",
             href: "/instructors/apply",
           },
         ],
@@ -301,9 +323,9 @@ const menuSections: {
   },
   {
     key: "contact",
-    label: "Contact",
+    label: "Contact us",
     href: "/contact",
-    lede: "Ask about a course, group training, or partnership.",
+    lede: "Ask about registration, schedules, group lectures, or partnerships.",
     hasPanel: false,
     tone: "#e2eaf1",
     columns: [],
@@ -323,6 +345,7 @@ function menuKeyFromPath(pathname: string): MenuKey {
   if (pathname.startsWith("/international-business")) {
     return "international-business";
   }
+  if (pathname.startsWith("/instructors")) return "faculty";
   if (
     pathname.startsWith("/about") ||
     pathname.startsWith("/faq") ||
@@ -466,7 +489,7 @@ export function SiteHeader() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="pointer-events-auto mx-auto w-full max-w-[92rem] px-3 pt-3 sm:px-4 sm:pt-4 lg:px-5">
         <div
-          className={`relative flex h-[6.85rem] items-center justify-between gap-3 rounded-[1.25rem] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[7.5rem] sm:px-6 lg:h-[8.35rem] lg:rounded-[1.5rem] ${
+          className={`relative flex h-[7.6rem] items-center justify-between gap-3 rounded-[1.25rem] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[8.35rem] sm:px-6 lg:h-[9.4rem] lg:rounded-[1.5rem] ${
             menuOpen ? "bg-white" : "bg-white lg:bg-white/90"
           }`}
         >
@@ -502,11 +525,11 @@ export function SiteHeader() {
             <Image
               src={site.school.logoSrc}
               alt={site.school.logoAlt}
-              width={333}
-              height={203}
+              width={400}
+              height={244}
               priority
               unoptimized
-              className="h-[4.85rem] w-auto max-w-[16.5rem] object-contain object-left sm:h-[5.4rem] sm:max-w-[19.5rem] lg:h-[6.15rem] lg:max-w-[23.5rem] lg:object-center"
+              className="h-[5.65rem] w-auto max-w-[19.5rem] object-contain object-left sm:h-[6.4rem] sm:max-w-[23.5rem] lg:h-[7.35rem] lg:max-w-[28.5rem] lg:object-center"
             />
           </Link>
 
@@ -531,11 +554,11 @@ export function SiteHeader() {
             </a>
             <Link
               href="/contact"
-              aria-label="Contact"
+              aria-label="Contact us"
               className="hidden h-10 items-center gap-2 rounded-full bg-[#002448] px-4 text-[0.9rem] font-medium text-white transition-colors hover:bg-black lg:inline-flex lg:px-5"
             >
               <EnvelopeSimpleIcon size={17} weight="bold" aria-hidden />
-              <span>Contact</span>
+              <span>Contact us</span>
             </Link>
             {/* Mobile: menu/close icon on the right */}
             <button

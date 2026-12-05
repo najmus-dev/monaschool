@@ -11,7 +11,7 @@ function SectionMark() {
 export function PolicySections({
   sections,
 }: {
-  sections: { heading: string; body: string }[];
+  sections: { heading: string; body: string; items?: string[] }[];
 }) {
   return (
     <div className="border-t border-black/10">
@@ -33,6 +33,13 @@ export function PolicySections({
             <p className="mt-3 max-w-[54ch] text-[1rem] leading-7 text-[#746C66] sm:leading-8">
               {section.body}
             </p>
+            {section.items?.length ? (
+              <ul className="mt-4 max-w-[54ch] list-disc space-y-2 pl-5 text-[1rem] leading-7 text-[#746C66]">
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
           </div>
         </section>
       ))}
@@ -46,7 +53,7 @@ export function PolicyFooterLinks({
   links: { href: string; label: string }[];
 }) {
   return (
-    <div className="mt-12 flex flex-wrap items-center gap-3 border-t border-black/10 pt-8">
+    <div className="mt-10 flex flex-wrap items-center gap-3 pt-2">
       {links.map((link) => (
         <Link
           key={link.href}

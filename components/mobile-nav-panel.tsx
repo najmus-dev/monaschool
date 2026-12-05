@@ -18,6 +18,7 @@ export type MobileMenuKey =
   | "florida-real-estate"
   | "professional-development"
   | "international-business"
+  | "faculty"
   | "about"
   | "contact";
 

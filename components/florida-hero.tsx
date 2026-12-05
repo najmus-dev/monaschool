@@ -25,7 +25,7 @@ const quickLinks = [
   },
   {
     label: "Talk to the school",
-    href: "/contact?interest=course-question&path=florida-real-estate",
+    href: "/contact?interest=registration&path=florida-real-estate",
   },
 ] as const;
 
@@ -80,7 +80,7 @@ export function FloridaHero({
 
   return (
     <section ref={rootRef} className="relative isolate bg-[#001830]">
-      <div className="relative min-h-[min(98vh,50rem)] overflow-hidden pt-[7.5rem]">
+      <div className="relative min-h-[min(98vh,50rem)] overflow-hidden pt-[9rem]">
         <div data-fre-media className="absolute inset-0 will-change-transform">
           <Image
             src="/images/path-earn-home.jpg"
@@ -151,7 +151,7 @@ export function FloridaHero({
               <ArrowRightIcon size={16} weight="bold" aria-hidden />
             </a>
             <Link
-              href="/contact?interest=course-question&path=florida-real-estate"
+              href="/contact?interest=registration&path=florida-real-estate"
               className="inline-flex h-12 items-center rounded-[var(--radius-control)] border border-white/35 bg-white/5 px-6 text-[0.92rem] font-bold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-[#001830]"
             >
               Ask the school

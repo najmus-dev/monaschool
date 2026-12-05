@@ -125,7 +125,7 @@ export default function InternationalBusinessPage() {
       <PathNextCta
         title="Need help picking a course?"
         body="Ask the office about international courses, group training, or upcoming dates."
-        href="/contact?interest=course-question&path=international-business"
+        href="/contact?interest=registration&path=international-business"
         label="Ask a question"
       />
 

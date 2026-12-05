@@ -62,8 +62,10 @@ const city = "Orlando";
 const logoSrc = "/institute-logos/REIB_Formal_Institutional_Logo.png";
 const logoAlt = "REIB Institute — Real Estate & International Business Institute";
 const tagline = "Where Education Opens Markets.";
-const credentialsLine =
-  "A Florida licensed school. Accredited international business institute.";
+const dbprLicenseNumber = "ZH1003211";
+const operatingEntity =
+  "Operated by LMJ International Consulting Group LLC, DBA Real Estate & International Business Institute.";
+const credentialsLine = `Florida Licensed Real Estate School. School License No. ${dbprLicenseNumber}.`;
 const equalOpportunityLine = "Equal opportunity employer.";
 
 export const site = {
@@ -77,11 +79,13 @@ export const site = {
     email,
     logoSrc,
     logoAlt,
-    address: `${city}, FL`,
+    address: `${city}, Florida, USA`,
     hours: "Mon–Fri, 9:00 a.m.–5:00 p.m. ET",
     credentialsLine,
     equalOpportunityLine,
-    licenseLine: `${credentialsLine} ${equalOpportunityLine}`,
+    dbprLicenseNumber,
+    operatingEntity,
+    licenseLine: `${credentialsLine} ${operatingEntity}`,
     description:
       "Real estate education, professional development, and international business learning. Florida licensing courses plus specialty business development programs.",
   },
@@ -89,19 +93,23 @@ export const site = {
   learningCategories,
   upcomingSessions,
   headerCta: {
-    label: "Florida Licensing & Renewal",
+    label: "Florida Real Estate Courses",
     href: "/florida-real-estate",
   },
   nav: [
-    { label: "Florida Licensing & Renewal", href: "/florida-real-estate" },
-    { label: "Professional Development", href: "/professional-development" },
+    { label: "Florida Real Estate Courses", href: "/florida-real-estate" },
+    { label: "Specialty Education", href: "/professional-development" },
     { label: "International Business", href: "/international-business" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Join our faculty", href: "/instructors/apply" },
+    { label: "About us", href: "/about" },
+    { label: "Contact us", href: "/contact" },
   ] satisfies NavItem[],
   legalNav: [
-    { label: "Privacy", href: "/privacy" },
-    { label: "Terms", href: "/terms" },
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Refund & Cancellation Policy", href: "/refund" },
+    { label: "Privacy Policy", href: "/privacy" },
+    { label: "Student Policies", href: "/student-policies" },
+    { label: "Accessibility", href: "/student-policies#accessibility" },
   ] satisfies NavItem[],
   ui: {
     skipToContent: "Skip to content",
@@ -203,16 +211,17 @@ export const site = {
       interestHint: "Pick the closest option so the school can route your note.",
       interestError: "Choose an interest.",
       interestOptions: [
-        { value: "course-question", label: "Course Question" },
-        { value: "group-training", label: "Group Training" },
-        {
-          value: "teaching-partnership",
-          label: "Instructor application / teaching",
-        },
-        { value: "other", label: "Other" },
+        { value: "registration", label: "Registration" },
+        { value: "course-schedule", label: "Course schedule" },
+        { value: "technical", label: "Technical" },
+        { value: "group-lectures", label: "Group lectures" },
+        { value: "partnerships", label: "Partnerships" },
+        { value: "instructors", label: "Instructors" },
       ],
+      consentLabel:
+        "By clicking here, I am giving REIB Institute consent to contact me via email and/or telephone.",
       organization: "Organization name",
-      organizationHint: "Required for group training requests.",
+      organizationHint: "Required for group lecture requests.",
       organizationError: "Enter the organization name.",
       groupSize: "Approximate group size",
       groupSizeHint: "Optional. A range is fine.",
@@ -241,12 +250,12 @@ export const site = {
   home: {
     metaTitle: "Where Education Opens Markets",
     heroBadge: schoolShortName,
-    heroEyebrow: tagline,
-    heroTitle: "Build your career. Expand your business.",
+    heroEyebrow: "Your success is our business",
+    heroTitle: "Florida Real Estate Education. Global Business Training.",
     heroBody:
-      "Real estate education, professional development and international business learning.",
-    heroPrimary: "Explore Florida Real Estate",
-    heroSecondary: "About us",
+      "Whether you're starting a real estate career, advancing your profession or expanding into global markets, we equip you with the knowledge, skills and confidence to succeed.",
+    heroPrimary: "Explore Real Estate Education",
+    heroSecondary: "International Business",
     heroImage: "/images/hero-banner.jpg",
     heroImageAlt:
       "Adult learners in a classroom taking notes and working on laptops.",
@@ -280,7 +289,7 @@ export const site = {
       "Sales associate 63-hour and broker 72-hour pre-license courses in classroom, livestream, or self-paced formats.",
     renewTitle: "Renew or reactivate",
     renewLede:
-      "Sales post-license, continuing education, reactivation, Core Law, Ethics, and broker post-license Management.",
+      "Sales post-license, continuing education, reactivation, Core Law, Ethics, and broker post-license Management and Investment (two 30-hour modules).",
     prepTitle: "Exam prep and study aids",
     prepLede:
       "Optional exam prep and study tools. These do not replace required hour courses.",
@@ -538,48 +547,144 @@ export const site = {
     breadcrumb: "Become an instructor",
   },
   privacy: {
-    title: "Privacy policy",
-    lede: "How this marketing site handles information while you browse courses and contact the school.",
-    note: "Placeholder policy for layout. Replace this page with text the school's counsel has reviewed before launch.",
+    title: "Privacy Policy",
+    lede: "REIB Institute respects the privacy of its students, website visitors, clients and business partners.",
+    note: operatingEntity,
     sections: [
       {
-        heading: "What this site is",
-        body: "These pages describe courses and link out for enrollment. There are no student accounts, no video player, and no checkout on this website.",
+        heading: "Information Collection",
+        body: "We may collect personal, professional, enrollment, educational, billing and technical information necessary to provide our services. On this website that may include contact-form details you choose to share, basic technical data from your browser, and cookie preference choices. Course accounts, video progress, exams and payment details are handled on authorized educational technology providers such as Class Made Easy.",
       },
       {
-        heading: "What this site does not collect",
-        body: "This site does not ask you to create a password, does not take card numbers, and does not store course progress.",
+        heading: "Use of Information",
+        body: "Information may be used to process enrollments, deliver educational services, verify student identity, maintain educational records, issue certificates, fulfill regulatory reporting requirements, provide student support and communicate relevant educational opportunities.",
       },
       {
-        heading: "Contact messages",
-        body: "The contact form does not submit to a server here. Use it to organize your details, then call the school office. A public email address will be added when the school provides one.",
+        heading: "Information Sharing",
+        body: "Information may be shared with authorized educational technology providers, payment processors, instructors, regulatory authorities and other service providers when necessary to deliver services or comply with legal obligations. Enrollment and student-login links open Class Made Easy, which has its own privacy practices for accounts, video, exams and payment.",
       },
       {
-        heading: "Partner site",
-        body: "Enroll and student login open Class Made Easy pages for this school. That site has its own privacy policy for video, exams, accounts, and payment.",
+        heading: "Technology & Tracking",
+        body: "This marketing site is hosted on infrastructure that may process technical logs needed to operate the site. We do not currently load third-party advertising trackers on this marketing site. Class Made Easy and payment processors may use their own cookies and tracking when you leave this site to enroll or log in.",
+      },
+      {
+        heading: "Information Security",
+        body: "We use reasonable administrative, technical and organizational safeguards designed to protect personal information. However, no electronic system can guarantee absolute security.",
+      },
+      {
+        heading: "Data Retention",
+        body: "Information is retained as necessary to fulfill educational, contractual, operational and regulatory obligations.",
+      },
+      {
+        heading: "Marketing Communications",
+        body: "Individuals may unsubscribe from promotional communications at any time. Essential enrollment, regulatory and course-related communications may continue.",
+      },
+      {
+        heading: "Privacy Rights",
+        body: "Individuals may request access, correction or deletion of personal information, subject to applicable laws and mandatory recordkeeping requirements.",
+      },
+      {
+        heading: "Contact",
+        body: "Privacy-related inquiries may be submitted through our Contact Us page.",
       },
     ],
   },
   terms: {
-    title: "Terms of use",
-    lede: "Rules for using this informational website and the enrollment links that leave it.",
-    note: "Placeholder terms for layout. Replace this page with text the school's counsel has reviewed before launch.",
+    title: "Terms of Use & Conditions of Enrollment",
+    lede: "These Terms and Conditions govern your use of the REIB Institute website, educational programs, course materials and related services.",
+    note: `${operatingEntity} By accessing our services or enrolling in our programs, you agree to the applicable terms outlined below.`,
     sections: [
       {
-        heading: "Informational pages",
-        body: "This website describes Florida sales associate courses. It does not sell the course. The enrollment agreement, if you buy one, is formed on the partner site.",
+        heading: "Agreement to these terms",
+        body: "By browsing this website, requesting information, or enrolling in REIB Institute programs, you agree to these Terms of Use & Conditions of Enrollment and to related policies linked from this site, including the Refund & Cancellation Policy, Privacy Policy and Student Policies.",
       },
       {
-        heading: "Prices and links",
-        body: "Enroll links open Class Made Easy with this school's partner id. Listed prices mirror that checkout and can change; confirm the total before you pay.",
+        heading: "Programs and services",
+        body: "REIB Institute offers Florida real estate education, specialty education, international business training and related educational services. Course pages describe formats, hours, requirements and tuition. Completing a course does not guarantee examination success, professional licensing, employment or financial results. Licensing decisions belong to DBPR and other applicable authorities.",
+      },
+      {
+        heading: "Enrollment and partner platform",
+        body: "Enrollment, video access, exams, student accounts and payment may be completed through authorized educational technology providers such as Class Made Easy. When you enroll through a partner platform, that platform’s terms, privacy practices and checkout acknowledgments also apply.",
+      },
+      {
+        heading: "Tuition, fees and refunds",
+        body: "Listed tuition and fees should be confirmed at checkout. All sales are final except where required by applicable law or expressly stated in a written enrollment agreement. See the Refund & Cancellation Policy for details.",
+      },
+      {
+        heading: "Student conduct and academic integrity",
+        body: "Students must complete coursework honestly, respect instructors and classmates, and follow applicable laws and school policies. Misconduct may result in removal from a course without refund where permitted by law.",
+      },
+      {
+        heading: "Intellectual property",
+        body: "Course materials, branding and website content are protected by intellectual property laws. Students receive a limited license for personal educational use and may not copy, share, resell or publicly distribute materials without written permission.",
       },
       {
         heading: "School standing",
-        body: `${credentialsLine} Course descriptions follow public Florida hour requirements. Completing a course does not guarantee a license; licensing decisions belong to DBPR.`,
+        body: `${credentialsLine} ${operatingEntity}`,
+      },
+    ],
+  },
+  refund: {
+    title: "Refund & Cancellation Policy",
+    lede: "All Sales Are Final",
+    note: "All course purchases, registration fees, digital educational materials and training program fees are non-refundable, except where required by applicable law or expressly stated in a written enrollment agreement. Students are responsible for reviewing course descriptions, eligibility requirements, instructional formats, schedules and access periods before completing their purchase.",
+    sections: [
+      {
+        heading: "Non-Refundable Purchases",
+        body: "Subject to applicable law, refunds will not be issued due to:",
+        items: [
+          "Incorrect course selection.",
+          "Change of mind or personal circumstances.",
+          "Scheduling conflicts.",
+          "Failure to attend or complete a course.",
+          "Failure to pass an examination.",
+          "Expiration of course access.",
+          "Missed licensing or renewal deadlines.",
+          "Withdrawal from a program.",
+          "Failure to meet disclosed technical requirements.",
+        ],
       },
       {
-        heading: "No exam or license promise",
-        body: "Finishing a course does not guarantee that you will pass the state exam or receive a license. Licensing decisions belong to DBPR.",
+        heading: "Transfers and Rescheduling",
+        body: "Course transfers, extensions and rescheduling are subject to written approval, availability, applicable regulations and administrative fees disclosed to the student. Enrollment is personal and may not be transferred to another individual without prior written authorization.",
+      },
+      {
+        heading: "Institute Cancellations",
+        body: "If REIB Institute cancels a program, students may be offered an alternative session, equivalent course or refund, as appropriate and required by applicable law.",
+      },
+      {
+        heading: "Consumer Rights",
+        body: "Nothing in this policy limits mandatory consumer protection, refund or cancellation rights established by applicable law.",
+      },
+    ],
+  },
+  studentPolicies: {
+    title: "Student Policies",
+    lede: "Everything you need to know about your educational experience at REIB Institute.",
+    sections: [
+      {
+        heading: "Academic Integrity & Student Conduct",
+        body: "Students are expected to complete all coursework, assessments and examinations honestly and independently unless collaboration is expressly allowed. Cheating, plagiarism, unauthorized sharing of exam content, harassment and disruptive conduct are prohibited. REIB Institute may investigate suspected violations and apply remedies allowed by law and the enrollment agreement, including removal from a course.",
+      },
+      {
+        heading: "Attendance & Course Completion",
+        body: "Students must meet attendance, participation and completion requirements disclosed for each course and delivery format. Live sessions may have attendance rules required for credit. Certificates or completion records are issued only after disclosed requirements are met.",
+      },
+      {
+        heading: "Course Access & Expiration",
+        body: "Digital course access is available for the period disclosed at enrollment or in the course materials. Access may expire automatically. Extensions, if offered, require written approval and may involve administrative fees. Failure to complete a course before access expires does not create a refund right except where required by law.",
+      },
+      {
+        heading: "Intellectual Property & Copyright",
+        body: "All REIB Institute course content, media, assessments and branding remain the property of REIB Institute or its licensors. Students may use materials only for personal educational purposes during the access period and may not reproduce, distribute, record, upload or commercialize materials without prior written authorization.",
+      },
+      {
+        heading: "Student Complaints & Appeals",
+        body: "Students who have a concern about instruction, grading, access or school services should contact the school through the Contact Us page with relevant details. REIB Institute will review complaints in good faith and respond within a reasonable time. Regulatory complaints related to Florida real estate education may also be directed to the appropriate state authority where applicable.",
+      },
+      {
+        heading: "Accessibility & Accommodations",
+        body: "REIB Institute aims to provide accessible educational experiences. Students who need reasonable accommodations should contact the school before or as early as possible during enrollment, describe the requested accommodation and provide supporting documentation when appropriate. Accommodation decisions follow applicable law and the practical limits of each course format.",
       },
     ],
   },

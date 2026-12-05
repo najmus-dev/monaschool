@@ -7,26 +7,40 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-const companyLinks = [
-  { label: "About us", href: "/about" },
-  { label: "Contact", href: "/contact" },
-  { label: "FAQ", href: "/faq" },
-  { label: "Student login", href: site.ui.studentLoginHref, external: true },
+const exploreLinks = [
+  { label: "Florida Real Estate Education", href: "/florida-real-estate" },
+  { label: "Professional Development", href: "/professional-development" },
+  { label: "International Business", href: "/international-business" },
   {
-    label: "Become an instructor",
-    href: "/instructors/apply",
+    label: "Corporate Training",
+    href: "/contact?interest=group-lectures",
   },
 ] as const;
 
-const learnLinks = [
-  { label: "Florida Licensing & Renewal", href: "/florida-real-estate" },
-  { label: "Professional Development", href: "/professional-development" },
-  { label: "International Business", href: "/international-business" },
+const studentLinks = [
+  {
+    label: "Student Login",
+    href: site.ui.studentLoginHref,
+    external: true,
+  },
+  { label: "Student Policies", href: "/student-policies" },
+  { label: "Frequently Asked Questions", href: "/faq" },
+  { label: "Student Support", href: "/contact?interest=technical" },
 ] as const;
 
-const policyLinks = [
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
+const aboutLinks = [
+  { label: "Our Mission", href: "/about" },
+  { label: "Our Faculty", href: "/instructors/apply" },
+  { label: "Become an Instructor", href: "/instructors/apply" },
+  { label: "Partner With Us", href: "/contact?interest=partnerships" },
+  { label: "Contact Us", href: "/contact" },
+] as const;
+
+const legalLinks = [
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Refund & Cancellation Policy", href: "/refund" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Accessibility", href: "/student-policies#accessibility" },
 ] as const;
 
 function FooterLink({
@@ -70,7 +84,6 @@ function LinkColumn({
     label: string;
     href: string;
     external?: boolean;
-    badge?: string;
   }[];
 }) {
   return (
@@ -82,14 +95,7 @@ function LinkColumn({
         {links.map((link) => (
           <li key={link.label}>
             <FooterLink href={link.href} external={link.external}>
-              <span className="inline-flex flex-wrap items-center">
-                <span>{link.label}</span>
-                {link.badge ? (
-                  <span className="ml-2 inline-flex shrink-0 items-center rounded-full border border-[#C08430]/40 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#8A6A2F]">
-                    {link.badge}
-                  </span>
-                ) : null}
-              </span>
+              {link.label}
             </FooterLink>
           </li>
         ))}
@@ -106,8 +112,8 @@ export function SiteFooter() {
     <footer ref={rootRef} className="relative mt-auto bg-[#001830]">
       <div className="relative mx-auto max-w-[92rem] px-3 py-3 sm:px-4 lg:px-5">
         <div className="rounded-[1.75rem] bg-white px-6 pb-8 pt-10 sm:rounded-[2rem] sm:px-10 sm:pb-9 sm:pt-11 md:px-14 md:pb-10 md:pt-12">
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-12 lg:gap-16">
-            <div data-reveal className="shrink-0 md:max-w-[16rem]">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-14">
+            <div data-reveal className="shrink-0 lg:max-w-[17rem]">
               <Link
                 href="/"
                 className="inline-flex"
@@ -116,14 +122,19 @@ export function SiteFooter() {
                 <Image
                   src={site.school.logoSrc}
                   alt={site.school.logoAlt}
-                  width={333}
-                  height={203}
+                  width={400}
+                  height={244}
                   unoptimized
-                  className="h-auto w-full max-w-[10.5rem] object-contain object-left sm:max-w-[12rem] md:max-w-[13rem]"
+                  className="h-auto w-full max-w-[12.5rem] object-contain object-left sm:max-w-[14.5rem] md:max-w-[16rem]"
                 />
               </Link>
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 md:mt-5">
+              <p className="mt-4 text-[0.95rem] font-semibold text-[#001830]">
+                {site.school.shortName}
+              </p>
+              <p className="mt-1 text-[0.88rem] leading-6 text-black/60">
+                {site.school.tagline}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
                 <a
                   href={`tel:${site.school.phoneTel}`}
                   className="inline-flex items-center gap-2 text-[0.88rem] font-medium text-black/65 transition-colors hover:text-black"
@@ -134,11 +145,21 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:gap-x-10 md:grid-cols-3 md:gap-x-12 lg:gap-x-16">
-              <LinkColumn title="Company" links={companyLinks} />
-              <LinkColumn title="Policies" links={policyLinks} />
-              <div className="col-span-2 md:col-span-1">
-                <LinkColumn title="Learn" links={learnLinks} />
+            <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 md:grid-cols-4 md:gap-x-8 lg:gap-x-10">
+              <LinkColumn title="Explore Our Programs" links={exploreLinks} />
+              <LinkColumn title="Student Resources" links={studentLinks} />
+              <LinkColumn title="About REIB" links={aboutLinks} />
+              <div data-reveal>
+                <h2 className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-black/40">
+                  Legal &amp; Policies
+                </h2>
+                <ul className="mt-2.5 grid gap-1 md:mt-3 md:gap-1.5">
+                  {legalLinks.map((link) => (
+                    <li key={link.label}>
+                      <FooterLink href={link.href}>{link.label}</FooterLink>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -147,12 +168,18 @@ export function SiteFooter() {
             data-reveal
             className="mt-8 border-t border-black/10 pt-5 text-[0.78rem] leading-5 text-black/50 sm:mt-9 md:mt-10 md:pt-6"
           >
-            <p>© 2026 {site.school.name}. All rights reserved.</p>
-            <p className="mt-1.5">{site.school.credentialsLine}</p>
-            <p className="mt-1">{site.school.equalOpportunityLine}</p>
-            <p className="mt-3 max-w-3xl">
-              {site.school.tagline} Based in {site.school.city}, Florida.{" "}
-              {site.school.hours}.
+            <p className="font-semibold text-black/65">
+              Florida Licensed Real Estate School
+            </p>
+            <p className="mt-1.5">
+              School License No. {site.school.dbprLicenseNumber}
+            </p>
+            <p className="mt-1.5 max-w-3xl">{site.school.operatingEntity}</p>
+            <p className="mt-1.5">
+              {site.school.city}, Florida, USA
+            </p>
+            <p className="mt-3">
+              © 2026 {site.school.shortName}. All rights reserved.
             </p>
           </div>
         </div>
