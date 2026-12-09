@@ -7,17 +7,15 @@ import { HomeConnect } from "@/components/home-connect";
 import { HomeQuestions } from "@/components/home-questions";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.about.title,
   description: site.about.lede,
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: site.about.title,
-    description: site.about.lede,
-    url: "/about",
-    images: [{ url: site.about.heroImage, alt: site.about.heroImageAlt }],
-  },
-};
+  path: "/about",
+  image: site.about.heroImage,
+  imageAlt: site.about.heroImageAlt,
+});
 
 export default function AboutPage() {
   return (

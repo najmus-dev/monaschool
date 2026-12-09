@@ -7,6 +7,7 @@ import { HomeQuestions } from "@/components/home-questions";
 import { OnDemandBanner } from "@/components/on-demand-banner";
 import { PathNextCta } from "@/components/path-next-cta";
 import { PdPathStrip } from "@/components/pd-path-strip";
+import { pageMetadata } from "@/lib/seo";
 
 const category = getLearningCategory("professional-development");
 
@@ -35,22 +36,15 @@ const pdGroups = [
   },
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: category?.pageTitle ?? "Professional Development",
-  description: category?.pageLede,
-  alternates: { canonical: "/professional-development" },
-  openGraph: {
-    title: category?.pageTitle ?? "Professional Development",
-    description: category?.pageLede,
-    url: "/professional-development",
-    images: [
-      {
-        url: "/images/pd-category-hero.jpg",
-        alt: "Professional development and workplace learning",
-      },
-    ],
-  },
-};
+  description:
+    category?.pageLede ??
+    "Professional development training available on demand for individuals and teams.",
+  path: "/professional-development",
+  image: "/images/pd-category-hero.jpg",
+  imageAlt: "Professional development and workplace learning",
+});
 
 function resolveGroupCourses(slugs: readonly string[]): Course[] {
   return slugs

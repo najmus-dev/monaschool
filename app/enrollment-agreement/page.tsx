@@ -7,10 +7,13 @@ import {
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.enrollmentAgreement.title,
   description: site.enrollmentAgreement.lede,
-};
+  path: "/enrollment-agreement",
+});
 
 export default function EnrollmentAgreementPage() {
   return (

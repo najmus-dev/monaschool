@@ -4,9 +4,15 @@ import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { ReviewList } from "@/components/review-list";
 
+import { pageMetadata } from "@/lib/seo";
+
 export const metadata: Metadata = {
-  title: site.reviews.title,
-  description: site.reviews.lede,
+  ...pageMetadata({
+    title: site.reviews.title,
+    description: site.reviews.lede,
+    path: "/reviews",
+  }),
+  robots: { index: false, follow: false },
 };
 
 export default function ReviewsPage() {

@@ -2,23 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FaqList } from "@/components/faq-list";
 import { HomeQuestions } from "@/components/home-questions";
+import { JsonLd } from "@/components/json-ld";
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { site } from "@/content/site";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: site.faq.title,
   description: site.faq.lede,
-  alternates: { canonical: "/faq" },
-  openGraph: {
-    title: site.faq.title,
-    description: site.faq.lede,
-    url: "/faq",
-  },
-};
+  path: "/faq",
+});
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(site.faq.items)} />
       <SimplePageHero
         breadcrumb="FAQ"
         label="Help"

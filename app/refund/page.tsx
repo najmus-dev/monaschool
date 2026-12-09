@@ -7,10 +7,13 @@ import {
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.refund.title,
   description: site.refund.lede,
-};
+  path: "/refund",
+});
 
 export default function RefundPage() {
   return (

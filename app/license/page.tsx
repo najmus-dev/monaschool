@@ -6,10 +6,15 @@ import { PageHeader } from "@/components/page-header";
 import { PathSplit } from "@/components/path-split";
 import { TextLink } from "@/components/text-link";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.license.title,
   description: site.license.lede,
-};
+  path: "/license",
+  image: "/images/florida-skyline.jpg",
+  imageAlt: "Florida licensing guidance",
+});
 
 export default function LicensePage() {
   return (

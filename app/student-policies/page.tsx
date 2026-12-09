@@ -4,10 +4,13 @@ import { PolicyFooterLinks } from "@/components/policy-sections";
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.studentPolicies.title,
   description: site.studentPolicies.lede,
-};
+  path: "/student-policies",
+});
 
 function sectionId(heading: string) {
   if (/accessibility/i.test(heading)) return "accessibility";

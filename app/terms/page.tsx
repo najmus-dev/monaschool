@@ -7,10 +7,13 @@ import {
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.terms.title,
   description: site.terms.lede,
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

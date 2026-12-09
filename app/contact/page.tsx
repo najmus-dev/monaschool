@@ -6,16 +6,13 @@ import { ContactMethods } from "@/components/contact-methods";
 import { HomeQuestions } from "@/components/home-questions";
 import { site } from "@/content/site";
 
-export const metadata: Metadata = {
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
   title: site.contact.title,
   description: site.contact.lede,
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: site.contact.title,
-    description: site.contact.lede,
-    url: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 function SectionMark() {
   return (

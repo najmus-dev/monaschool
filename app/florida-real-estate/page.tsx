@@ -6,6 +6,7 @@ import { CategoryCourseGroups } from "@/components/category-course-groups";
 import { CategoryMediaHero } from "@/components/category-media-hero";
 import { FloridaPathStrip } from "@/components/florida-path-strip";
 import { HomeQuestions } from "@/components/home-questions";
+import { pageMetadata } from "@/lib/seo";
 
 const category = getLearningCategory("florida-real-estate");
 
@@ -85,22 +86,15 @@ const floridaGroups = [
   },
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: category?.pageTitle ?? "Florida Real Estate",
-  description: category?.pageLede,
-  alternates: { canonical: "/florida-real-estate" },
-  openGraph: {
-    title: category?.pageTitle ?? "Florida Real Estate",
-    description: category?.pageLede,
-    url: "/florida-real-estate",
-    images: [
-      {
-        url: "/images/florida-skyline.jpg",
-        alt: "Florida skyline representing real estate careers",
-      },
-    ],
-  },
-};
+  description:
+    category?.pageLede ??
+    "Florida real estate licensing, renewal, and exam preparation courses.",
+  path: "/florida-real-estate",
+  image: "/images/florida-skyline.jpg",
+  imageAlt: "Florida skyline representing real estate careers",
+});
 
 function resolveGroupCourses(slugs: readonly string[]): Course[] {
   return slugs

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
-import { site } from "@/content/site";
+import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { absoluteUrl, getSiteUrl } from "@/lib/site-url";
+import { site } from "@/content/site";
+import {
+  organizationJsonLd,
+  shouldIndexSite,
+  websiteJsonLd,
+} from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const sourceSans = Source_Sans_3({
@@ -21,11 +27,12 @@ const sourceSerif = Source_Serif_4({
 });
 
 const siteUrl = getSiteUrl();
+const indexable = shouldIndexSite();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: site.home.metaTitle,
+    default: `${site.home.metaTitle} | ${site.school.name}`,
     template: `%s | ${site.school.name}`,
   },
   description: site.school.description,
@@ -33,9 +40,11 @@ export const metadata: Metadata = {
   keywords: [
     "Florida real estate school",
     "REIB Institute",
+    "Florida real estate license",
     "FREC courses",
-    "real estate pre-license",
+    "real estate pre-license Florida",
     "continuing education Florida",
+    "broker post-license",
     "professional development",
     "international business education",
     site.school.city,
@@ -43,9 +52,6 @@ export const metadata: Metadata = {
   authors: [{ name: site.school.name }],
   creator: site.school.name,
   publisher: site.school.name,
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -66,28 +72,9 @@ export const metadata: Metadata = {
     description: site.school.description,
     images: [site.home.heroImage],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  name: site.school.name,
-  alternateName: site.school.shortName,
-  url: siteUrl,
-  description: site.school.description,
-  ...(site.school.email ? { email: site.school.email } : {}),
-  telephone: site.school.phoneDisplay,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: site.school.city,
-    addressRegion: "FL",
-    addressCountry: "US",
-  },
-  logo: absoluteUrl(site.school.logoSrc),
+  robots: indexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -97,12 +84,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sourceSans.variable} ${sourceSerif.variable} h-full`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-base text-ink antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <a
           href="#content"
           className="absolute left-4 top-4 z-50 -translate-y-24 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-accent-ink focus:translate-y-0"

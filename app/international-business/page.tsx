@@ -7,6 +7,7 @@ import { HomeQuestions } from "@/components/home-questions";
 import { IbPathStrip } from "@/components/ib-path-strip";
 import { OnDemandBanner } from "@/components/on-demand-banner";
 import { PathNextCta } from "@/components/path-next-cta";
+import { pageMetadata } from "@/lib/seo";
 
 const category = getLearningCategory("international-business");
 
@@ -52,22 +53,15 @@ const ibGroups = [
   },
 ] as const;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: category?.pageTitle ?? "International Business",
-  description: category?.pageLede,
-  alternates: { canonical: "/international-business" },
-  openGraph: {
-    title: category?.pageTitle ?? "International Business",
-    description: category?.pageLede,
-    url: "/international-business",
-    images: [
-      {
-        url: "/images/florida-skyline.jpg",
-        alt: "City skyline representing international business markets",
-      },
-    ],
-  },
-};
+  description:
+    category?.pageLede ??
+    "International business and cross-cultural training available on demand.",
+  path: "/international-business",
+  image: "/images/florida-skyline.jpg",
+  imageAlt: "City skyline representing international business markets",
+});
 
 function resolveGroupCourses(slugs: readonly string[]): Course[] {
   return slugs

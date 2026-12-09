@@ -5,18 +5,16 @@ import { HomeHero } from "@/components/home-hero";
 import { HomeQuestions } from "@/components/home-questions";
 import { HomeUpcoming } from "@/components/home-upcoming";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: `${site.home.metaTitle} | ${site.school.name}` },
+export const metadata: Metadata = pageMetadata({
+  title: site.home.metaTitle,
+  absoluteTitle: `${site.home.metaTitle} | ${site.school.name}`,
   description: site.school.description,
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: site.home.metaTitle,
-    description: site.school.description,
-    url: "/",
-    images: [{ url: site.home.heroImage, alt: site.home.heroImageAlt }],
-  },
-};
+  path: "/",
+  image: site.home.heroImage,
+  imageAlt: site.home.heroImageAlt,
+});
 
 export default function HomePage() {
   return (
