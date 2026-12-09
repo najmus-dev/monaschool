@@ -20,9 +20,11 @@ export default function ReviewsPage() {
 
       <section className="bg-paper">
         <Container className="py-14 md:py-20">
-          <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-6 text-muted md:mb-12">
-            {site.reviews.note}
-          </p>
+          {site.reviews.note ? (
+            <p className="mx-auto mb-10 max-w-2xl text-center text-sm leading-6 text-muted md:mb-12">
+              {site.reviews.note}
+            </p>
+          ) : null}
           <ReviewList items={site.reviews.items} />
         </Container>
       </section>

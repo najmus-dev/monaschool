@@ -118,6 +118,10 @@ export function HomeTestimonials() {
     el.scrollBy({ left: dir * step, behavior: "smooth" });
   }
 
+  if (reviews.length === 0) {
+    return null;
+  }
+
   const progress = ((index + 1) / reviews.length) * 100;
 
   return (

@@ -21,8 +21,8 @@ type MenuKey =
   | "florida-real-estate"
   | "professional-development"
   | "international-business"
-  | "faculty"
   | "about"
+  | "student-resources"
   | "contact";
 
 type MenuLink = {
@@ -90,6 +90,18 @@ const menuSections: {
             label: "Complete My Broker First Renewal",
             href: "/florida-real-estate#broker-first-renewal",
           },
+          {
+            label: "Prepare for My Exam",
+            href: "/florida-real-estate#exam-prep",
+          },
+          {
+            label: "Mutual Recognition",
+            href: "/florida-real-estate#mutual-recognition",
+          },
+          {
+            label: "Bookstore",
+            href: "/florida-real-estate#bookstore",
+          },
         ],
       },
       {
@@ -112,9 +124,9 @@ const menuSections: {
   },
   {
     key: "professional-development",
-    label: "Specialty Education",
+    label: "Professional Development",
     href: "/professional-development",
-    lede: "Specialty skills for real estate practice—sales, communication, and commercial brokerage. Enrollment opens as schedules are published.",
+    lede: "Strengthen your sales, negotiation, communication, leadership and business development skills with practical education designed for working professionals.",
     hasPanel: true,
     tone: "#ebe4d4",
     columns: [
@@ -124,12 +136,10 @@ const menuSections: {
           {
             label: "The Voice That Sells",
             href: "/courses/the-voice-that-sells",
-            badge: "Coming soon",
           },
           {
             label: "The 5 W's of Selling",
             href: "/courses/the-5-ws-of-selling",
-            badge: "Coming soon",
           },
         ],
       },
@@ -139,12 +149,10 @@ const menuSections: {
           {
             label: "Introduction to Commercial Real Estate",
             href: "/courses/introduction-to-commercial-real-estate",
-            badge: "Coming soon",
           },
           {
             label: "Introduction to Business Brokerage",
             href: "/courses/introduction-to-business-brokerage",
-            badge: "Coming soon",
           },
         ],
       },
@@ -154,35 +162,33 @@ const menuSections: {
           {
             label: "Short Sales & Distressed Properties",
             href: "/courses/short-sales-distressed-properties",
-            badge: "Coming soon",
           },
           {
             label: "REO & Default Real Estate",
             href: "/courses/reo-default-real-estate",
-            badge: "Coming soon",
           },
           {
-            label: "Browse Specialty Courses",
+            label: "Browse Professional Development",
             href: "/professional-development#courses",
           },
           {
-            label: "Request group training",
-            href: "/contact?interest=group-lectures&path=professional-development",
+            label: "Request Information",
+            href: "/contact?interest=registration&path=professional-development",
           },
         ],
       },
     ],
     cta: {
-      label: "Preview specialty courses",
-      href: "/professional-development#courses",
-      body: "Browse specialty courses now. Enrollment and tuition open as the school publishes schedules.",
+      label: "Explore Professional Development",
+      href: "/professional-development",
+      body: "Training is available on demand for individuals, teams and organizations. Contact us to discuss your goals.",
     },
   },
   {
     key: "international-business",
     label: "International Business",
     href: "/international-business",
-    lede: "Cross-cultural communication, international selling, market entry, and global clients.",
+    lede: "Expand your business beyond borders. Develop the cultural intelligence, market knowledge and negotiation skills to build relationships in unfamiliar markets.",
     hasPanel: true,
     tone: "#d4e3ee",
     columns: [
@@ -221,22 +227,18 @@ const menuSections: {
           {
             label: "Presenting Across Cultures",
             href: "/courses/presenting-across-cultures",
-            badge: "Coming soon",
           },
           {
             label: "Negotiating Across Cultures",
             href: "/courses/negotiating-across-cultures",
-            badge: "Coming soon",
           },
           {
             label: "Global Clients, Local Business",
             href: "/courses/global-clients-local-business",
-            badge: "Coming soon",
           },
           {
             label: "When Businesses Cross Borders",
             href: "/courses/when-businesses-cross-borders",
-            badge: "Coming soon",
           },
         ],
       },
@@ -256,28 +258,14 @@ const menuSections: {
       },
     ],
     cta: {
-      label: "Browse IB courses",
-      href: "/international-business#courses",
-      body: "Open a focus area for course cards. Tuition and schedules publish as the school confirms them.",
-    },
-  },
-  {
-    key: "faculty",
-    label: "Join our faculty",
-    href: "/instructors/apply",
-    lede: "Apply to teach with REIB Institute.",
-    hasPanel: false,
-    tone: "#ebe4d4",
-    columns: [],
-    cta: {
-      label: "Apply to teach",
-      href: "/instructors/apply",
-      body: "",
+      label: "Explore International Business",
+      href: "/international-business",
+      body: "Training is available on demand. Contact us to discuss goals, availability and customized options.",
     },
   },
   {
     key: "about",
-    label: "About us",
+    label: "About",
     href: "/about",
     lede: "Where education opens markets.",
     hasPanel: true,
@@ -286,44 +274,80 @@ const menuSections: {
       {
         heading: "The institute",
         links: [
-          { label: "About us", href: "/about" },
-          { label: "FAQ", href: "/faq" },
-          { label: "Privacy", href: "/privacy" },
-          { label: "Terms", href: "/terms" },
+          { label: "About REIB", href: "/about" },
+          { label: "Become an Instructor", href: "/instructors/apply" },
+          { label: "Partner With Us", href: "/contact?interest=partnerships" },
         ],
       },
       {
         heading: "Ways to learn",
         links: [
+          { label: "Real Estate Courses", href: "/florida-real-estate" },
           {
-            label: "Florida Real Estate Courses",
-            href: "/florida-real-estate",
+            label: "Professional Development",
+            href: "/professional-development",
           },
-          { label: "Specialty Education", href: "/professional-development" },
           { label: "International Business", href: "/international-business" },
         ],
       },
       {
         heading: "Connect",
         links: [
-          { label: "Contact us", href: "/contact" },
-          { label: "Student login", href: site.ui.studentLoginHref },
-          {
-            label: "Join our faculty",
-            href: "/instructors/apply",
-          },
+          { label: "Contact Us", href: "/contact" },
+          { label: "Student Login", href: site.ui.studentLoginHref },
         ],
       },
     ],
     cta: {
-      label: "About us",
+      label: "About REIB",
       href: "/about",
       body: "Learn how REIB Institute supports licensing, advancement, and specialty business education.",
     },
   },
   {
+    key: "student-resources",
+    label: "Student Resources",
+    href: "/faq",
+    lede: "Licensing guidance, policies, FAQs and student support.",
+    hasPanel: true,
+    tone: "#e8efe6",
+    columns: [
+      {
+        heading: "Guides & help",
+        links: [
+          { label: "Licensing Guide", href: "/license" },
+          { label: "Frequently Asked Questions", href: "/faq" },
+          { label: "Student Support", href: "/contact?interest=technical" },
+        ],
+      },
+      {
+        heading: "Policies",
+        links: [
+          { label: "Student Policies", href: "/student-policies" },
+          { label: "Student Enrollment Agreement", href: "/enrollment-agreement" },
+          { label: "Refund & Cancellation", href: "/refund" },
+          { label: "Terms & Conditions", href: "/terms" },
+          { label: "Privacy Policy", href: "/privacy" },
+          { label: "Cookie Policy", href: "/cookies" },
+        ],
+      },
+      {
+        heading: "Access",
+        links: [
+          { label: "Student Login", href: site.ui.studentLoginHref },
+          { label: "Contact Us", href: "/contact" },
+        ],
+      },
+    ],
+    cta: {
+      label: "Student Login",
+      href: site.ui.studentLoginHref,
+      body: "Access your course materials on the student portal.",
+    },
+  },
+  {
     key: "contact",
-    label: "Contact us",
+    label: "Contact Us",
     href: "/contact",
     lede: "Ask about registration, schedules, group lectures, or partnerships.",
     hasPanel: false,
@@ -345,10 +369,19 @@ function menuKeyFromPath(pathname: string): MenuKey {
   if (pathname.startsWith("/international-business")) {
     return "international-business";
   }
-  if (pathname.startsWith("/instructors")) return "faculty";
+  if (
+    pathname.startsWith("/faq") ||
+    pathname.startsWith("/license") ||
+    pathname.startsWith("/student-policies") ||
+    pathname.startsWith("/enrollment-agreement") ||
+    pathname.startsWith("/refund") ||
+    pathname.startsWith("/cookies")
+  ) {
+    return "student-resources";
+  }
   if (
     pathname.startsWith("/about") ||
-    pathname.startsWith("/faq") ||
+    pathname.startsWith("/instructors") ||
     pathname.startsWith("/privacy") ||
     pathname.startsWith("/terms")
   ) {
@@ -413,8 +446,8 @@ export function SiteHeader() {
   useGSAP(
     () => {
       if (!menuOpen || !panelRef.current) return;
-      // Desktop megamenu only — mobile uses MobileNavPanel.
-      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      // Desktop megamenu only — smaller breakpoints use MobileNavPanel.
+      if (!window.matchMedia("(min-width: 1280px)").matches) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
 
@@ -464,7 +497,7 @@ export function SiteHeader() {
         menuWasOpenRef.current = false;
         return;
       }
-      if (!window.matchMedia("(min-width: 1024px)").matches) return;
+      if (!window.matchMedia("(min-width: 1280px)").matches) return;
       // Skip content crossfade on the same open that runs the panel intro.
       if (!menuWasOpenRef.current) {
         menuWasOpenRef.current = true;
@@ -485,41 +518,19 @@ export function SiteHeader() {
     { dependencies: [activeMenu, menuOpen] },
   );
 
+  const desktopNav = site.nav.filter((item) => item.href !== "/contact");
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="pointer-events-auto mx-auto w-full max-w-[92rem] px-3 pt-3 sm:px-4 sm:pt-4 lg:px-5">
+      <div className="pointer-events-auto mx-auto w-full max-w-[92rem] px-3 pt-2.5 sm:px-4 sm:pt-3 lg:px-5">
         <div
-          className={`relative flex h-[7.6rem] items-center justify-between gap-3 rounded-[1.25rem] px-4 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[8.35rem] sm:px-6 lg:h-[9.4rem] lg:rounded-[1.5rem] ${
+          className={`relative flex h-[5.5rem] items-center justify-between gap-3 rounded-[1.1rem] px-3 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[6rem] sm:px-5 lg:h-[6.5rem] lg:rounded-[1.25rem] lg:px-6 ${
             menuOpen ? "bg-white" : "bg-white lg:bg-white/90"
           }`}
         >
-          {/* Desktop: Menu left */}
-          <button
-            type="button"
-            className="hidden h-11 shrink-0 items-center gap-3 bg-transparent px-0 text-[1rem] font-medium text-black lg:inline-flex"
-            aria-expanded={menuOpen}
-            aria-controls={`${panelId}-desktop`}
-            onClick={() => setMenuOpen((value) => !value)}
-          >
-            <span className="relative block h-3.5 w-5" aria-hidden>
-              <span
-                className={`absolute left-0 top-0 block h-[2px] w-5 origin-center bg-black transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  menuOpen ? "translate-y-[6px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute left-0 top-[6px] block h-[2px] w-3.5 origin-center bg-black transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  menuOpen ? "w-5 -translate-y-[6px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-            <span>{menuOpen ? "Close" : "Menu"}</span>
-          </button>
-
-          {/* Mobile: logo left · Desktop: logo centered — formal institute mark */}
           <Link
             href="/"
-            className="relative z-10 shrink-0 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2"
+            className="relative z-10 shrink-0"
             aria-label={`${site.school.name}, home`}
           >
             <Image
@@ -529,9 +540,58 @@ export function SiteHeader() {
               height={244}
               priority
               unoptimized
-              className="h-[5.65rem] w-auto max-w-[19.5rem] object-contain object-left sm:h-[6.4rem] sm:max-w-[23.5rem] lg:h-[7.35rem] lg:max-w-[28.5rem] lg:object-center"
+              className="h-[4.1rem] w-auto max-w-[15.5rem] object-contain object-left sm:h-[4.55rem] sm:max-w-[17.5rem] lg:h-[5rem] lg:max-w-[20rem]"
             />
           </Link>
+
+          <nav
+            aria-label="Primary"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex xl:gap-1.5"
+          >
+            {desktopNav.map((item) => {
+              const section = menuSections.find(
+                (entry) =>
+                  entry.href === item.href ||
+                  (item.href === "/faq" && entry.key === "student-resources"),
+              );
+              const opensPanel = Boolean(section?.hasPanel);
+              if (opensPanel && section) {
+                return (
+                  <button
+                    key={item.href}
+                    type="button"
+                    className={`rounded-full px-3 py-2 text-[0.82rem] font-semibold transition-colors hover:bg-[#002448]/8 hover:text-[#002448] ${
+                      menuOpen && activeMenu === section.key
+                        ? "bg-[#002448]/10 text-[#002448]"
+                        : "text-[#111111]"
+                    }`}
+                    aria-expanded={menuOpen && activeMenu === section.key}
+                    aria-controls={`${panelId}-desktop`}
+                    onClick={() => {
+                      if (menuOpen && activeMenu === section.key) {
+                        setMenuOpen(false);
+                        return;
+                      }
+                      setActiveMenu(section.key);
+                      setMenuOpen(true);
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              }
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full px-3 py-2 text-[0.82rem] font-semibold text-[#111111] transition-colors hover:bg-[#002448]/8 hover:text-[#002448]"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
           <div className="flex items-center gap-1 sm:gap-2">
             <a
@@ -547,23 +607,22 @@ export function SiteHeader() {
               href={site.ui.studentLoginHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-10 items-center gap-2 rounded-full px-3 text-[0.9rem] font-semibold text-[#C08430] transition-colors hover:bg-[#C08430]/12 hover:text-[#9a6a20] lg:inline-flex lg:px-4"
+              className="hidden h-10 items-center gap-2 rounded-full px-3 text-[0.88rem] font-semibold text-[#C08430] transition-colors hover:bg-[#C08430]/12 hover:text-[#9a6a20] lg:inline-flex"
             >
               <StudentIcon size={18} weight="bold" aria-hidden />
-              <span>{site.ui.studentLogin}</span>
+              <span>Student Login</span>
             </a>
             <Link
               href="/contact"
-              aria-label="Contact us"
-              className="hidden h-10 items-center gap-2 rounded-full bg-[#002448] px-4 text-[0.9rem] font-medium text-white transition-colors hover:bg-black lg:inline-flex lg:px-5"
+              aria-label="Contact Us"
+              className="hidden h-10 items-center gap-2 rounded-full bg-[#002448] px-4 text-[0.88rem] font-medium text-white transition-colors hover:bg-black lg:inline-flex"
             >
               <EnvelopeSimpleIcon size={17} weight="bold" aria-hidden />
-              <span>Contact us</span>
+              <span>Contact Us</span>
             </Link>
-            {/* Mobile: menu/close icon on the right */}
             <button
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-full text-black lg:hidden"
+              className="inline-flex size-10 items-center justify-center rounded-full text-black xl:hidden"
               aria-expanded={menuOpen}
               aria-controls={panelId}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -596,7 +655,7 @@ export function SiteHeader() {
           <div
             ref={panelRef}
             id={`${panelId}-desktop`}
-            className="mt-3 hidden lg:block"
+            className="mt-3 hidden xl:block"
           >
             {/* Scroll lives here — not on the GSAP-animated node (transforms break overflow). */}
             <div

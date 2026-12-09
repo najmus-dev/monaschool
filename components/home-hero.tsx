@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
 import gsap from "gsap";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/content/site";
 
 gsap.registerPlugin(useGSAP);
 
@@ -13,7 +14,7 @@ const SLIDE_MS = 7000;
 const pathCards = [
   {
     index: "01",
-    title: "Explore Real Estate Education",
+    title: "Florida Real Estate Education",
     href: "/florida-real-estate",
     video: "/videos/5529096-hd_1920_1080_30fps.mp4",
     line: "#C08430",
@@ -206,10 +207,10 @@ export function HomeHero() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[108svh] w-full max-w-[92rem] flex-col justify-between px-4 pb-5 pt-[11.75rem] sm:px-6 sm:pb-7 sm:pt-[13.85rem] lg:px-8 lg:pt-[15.25rem]">
-        <div className="max-w-[52rem] sm:pt-14 lg:pt-16" data-hero-copy>
+      <div className="relative z-10 mx-auto flex min-h-[108svh] w-full max-w-[92rem] flex-col justify-between px-4 pb-5 pt-[8.5rem] sm:px-6 sm:pb-7 sm:pt-[9.5rem] lg:px-8 lg:pt-[10.25rem]">
+        <div className="max-w-[52rem] sm:pt-6 lg:pt-8" data-hero-copy>
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#C08430] sm:text-[0.75rem]">
-            Your success is our business
+            {site.home.heroEyebrow}
           </p>
           <h1 className="mt-3.5 font-sans font-bold uppercase leading-[1.05] tracking-[-0.035em] text-[#F4F0E8] sm:mt-4">
             <span className="block whitespace-nowrap text-[clamp(1.2rem,4.1vw,3.15rem)]">
@@ -220,10 +221,22 @@ export function HomeHero() {
             </span>
           </h1>
           <p className="mt-5 max-w-[38rem] font-sans text-[1.08rem] font-normal leading-[1.65] text-white/90 sm:mt-6 sm:text-[1.15rem] sm:leading-[1.7] lg:text-[1.2rem]">
-            Whether you&apos;re starting a real estate career, advancing your
-            profession or expanding into global markets, we equip you with the
-            knowledge, skills and confidence to succeed.
+            {site.home.heroBody}
           </p>
+          <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
+            <Link
+              href={site.home.heroPrimaryHref}
+              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-white px-5 text-[0.9rem] font-bold text-[#002448] transition-colors hover:bg-[#C08430] hover:text-[#001830]"
+            >
+              {site.home.heroPrimary}
+            </Link>
+            <Link
+              href={site.home.heroSecondaryHref}
+              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-white/55 bg-white/10 px-5 text-[0.9rem] font-bold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/20"
+            >
+              {site.home.heroSecondary}
+            </Link>
+          </div>
         </div>
 
         <div

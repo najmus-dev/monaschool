@@ -11,6 +11,13 @@ export function CoursePurchaseNotice() {
       </p>
       <p className="mt-2">
         <Link
+          href="/enrollment-agreement"
+          className="font-semibold text-[#002448] underline underline-offset-2"
+        >
+          Enrollment Agreement
+        </Link>
+        <span className="mx-1.5 text-[#b0a89e]">|</span>
+        <Link
           href="/refund"
           className="font-semibold text-[#002448] underline underline-offset-2"
         >

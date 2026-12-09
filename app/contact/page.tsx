@@ -29,7 +29,7 @@ export default function ContactPage() {
   return (
     <>
       <section className="bg-[#F7F3EE]">
-        <div className="mx-auto w-full max-w-[90rem] px-4 pb-16 pt-[calc(8.25rem+2rem)] sm:px-6 md:pb-20 md:pt-[calc(9rem+2.5rem)] lg:px-8">
+        <div className="mx-auto w-full max-w-[90rem] px-4 pb-16 pt-[calc(5.5rem+2rem)] sm:px-6 md:pb-20 md:pt-[calc(6.25rem+2.5rem)] lg:px-8">
           <nav aria-label="Breadcrumb" className="text-[0.8rem] text-[#746C66]">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
@@ -55,7 +55,7 @@ export default function ContactPage() {
                   {site.contact.label}
                 </p>
               </div>
-              <h1 className="mt-4 font-sans text-[2.2rem] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[#222222] sm:text-[2.75rem] md:text-[3.1rem]">
+              <h1 className="mt-4 font-sans text-[2.2rem] font-bold leading-[1.08] tracking-[-0.02em] text-[#222222] sm:text-[2.75rem] md:text-[3.1rem]">
                 {site.contact.heading}
               </h1>
               <p className="mt-4 text-[0.98rem] leading-7 text-[#746C66] sm:text-[1.05rem]">

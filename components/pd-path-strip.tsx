@@ -13,7 +13,7 @@ const paths = [
   },
   {
     title: "Short Sales, REO & Default",
-    body: "Short sales and REO listings—get notified when registration opens.",
+    body: "Short sales, distressed properties, and REO & default practice.",
     href: "/professional-development#short-sales-reo",
   },
 ] as const;
@@ -44,7 +44,7 @@ export function PdPathStrip() {
                   {body}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[0.86rem] font-bold text-[#002448]">
-                  View courses
+                  Request information
                   <ArrowRightIcon
                     size={14}
                     weight="bold"

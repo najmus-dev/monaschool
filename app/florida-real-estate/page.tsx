@@ -9,13 +9,13 @@ import { HomeQuestions } from "@/components/home-questions";
 
 const category = getLearningCategory("florida-real-estate");
 
-/** Florida paths aligned with Mona’s Licensing & Renewal map */
+/** Florida paths aligned with Master Brief career navigation (item 05). */
 const floridaGroups = [
   {
     id: "get-licensed",
     section: "Start & Advance your Career",
     title: "Get My Real Estate License",
-    slugs: ["sales-pre-license", "exam-prep"],
+    slugs: ["sales-pre-license"],
   },
   {
     id: "first-renewal",
@@ -52,6 +52,35 @@ const floridaGroups = [
     slugs: [
       "broker-post-license-management",
       "broker-post-license-investment",
+    ],
+  },
+  {
+    id: "exam-prep",
+    section: "Study Tools & Materials",
+    title: "Prepare for My Exam",
+    slugs: [
+      "ultimate-real-estate-exam-prep",
+      "smart-pill-real-estate-exam-prep",
+      "real-estate-flashcards",
+    ],
+  },
+  {
+    id: "mutual-recognition",
+    section: "Study Tools & Materials",
+    title: "Mutual Recognition",
+    slugs: ["mutual-recognition-exam-prep"],
+  },
+  {
+    id: "bookstore",
+    section: "Study Tools & Materials",
+    title: "Bookstore",
+    slugs: [
+      "sales-associate-pre-license-textbook",
+      "sales-associate-post-license-textbook",
+      "continuing-education-textbook",
+      "mutual-recognition-textbook",
+      "reactivation-textbook",
+      "sales-associate-exam-prep-manual",
     ],
   },
 ] as const;
@@ -117,8 +146,10 @@ export default function FloridaRealEstatePage() {
               Florida Licensing Courses
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
-              Browse by path. Most licensing tracks include both pre-license and
-              post-license. Open a class for formats, tuition, and enrollment.
+              Browse by path — licensing, renewal, broker education, exam prep,
+              mutual recognition, and bookstore materials. Open an item for
+              formats, tuition, and next steps. Exam prep is optional and does
+              not replace required licensing education.
             </p>
           </div>
 

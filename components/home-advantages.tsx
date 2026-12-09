@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef } from "react";
+import { site } from "@/content/site";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -112,28 +113,7 @@ function SectionMark() {
   );
 }
 
-const advantages = [
-  {
-    title: "Real world training",
-    body: "Build practical skills through real estate scenarios that reflect the realities of Florida licensing and practice.",
-    Icon: BriefcaseIcon,
-  },
-  {
-    title: "Personalised support",
-    body: "Get clear guidance from the school when you need help choosing a course, format, or next step in your path.",
-    Icon: PeopleIcon,
-  },
-  {
-    title: "Flexible learning",
-    body: "Develop capability through flexible formats designed to fit around modern work and life commitments.",
-    Icon: LearningIcon,
-  },
-  {
-    title: "Professional growth",
-    body: "Build knowledge that supports your growth — from licensing through professional and international learning.",
-    Icon: GrowthIcon,
-  },
-] as const;
+const icons = [BriefcaseIcon, PeopleIcon, LearningIcon, GrowthIcon] as const;
 
 export function HomeAdvantages() {
   const rootRef = useRef<HTMLElement>(null);
@@ -143,13 +123,26 @@ export function HomeAdvantages() {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
 
-      const heading = gsap.utils.toArray<HTMLElement>("[data-adv-heading]", rootRef.current);
-      const cards = gsap.utils.toArray<HTMLElement>("[data-adv-card]", rootRef.current);
-      const icons = gsap.utils.toArray<HTMLElement>("[data-adv-icon]", rootRef.current);
+      const heading = gsap.utils.toArray<HTMLElement>(
+        "[data-adv-heading]",
+        rootRef.current,
+      );
+      const cards = gsap.utils.toArray<HTMLElement>(
+        "[data-adv-card]",
+        rootRef.current,
+      );
+      const iconEls = gsap.utils.toArray<HTMLElement>(
+        "[data-adv-icon]",
+        rootRef.current,
+      );
 
       gsap.set(heading, { autoAlpha: 0, y: 28 });
       gsap.set(cards, { autoAlpha: 0, y: 40 });
-      gsap.set(icons, { autoAlpha: 0, scale: 0.55, transformOrigin: "left center" });
+      gsap.set(iconEls, {
+        autoAlpha: 0,
+        scale: 0.55,
+        transformOrigin: "left center",
+      });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -178,7 +171,7 @@ export function HomeAdvantages() {
           "-=0.2",
         )
         .to(
-          icons,
+          iconEls,
           {
             autoAlpha: 1,
             scale: 1,
@@ -198,35 +191,44 @@ export function HomeAdvantages() {
         <div data-adv-heading className="flex items-center gap-2.5">
           <SectionMark />
           <p className="text-[0.8rem] font-bold uppercase tracking-[0.12em] text-black">
-            Choose REIB Institute
+            {site.home.whyEyebrow}
           </p>
         </div>
 
         <h2
           data-adv-heading
-          className="mt-5 font-sans text-[2.15rem] font-semibold leading-[1.15] tracking-[-0.02em] text-black sm:text-[2.6rem] md:text-[2.9rem]"
+          className="mt-5 max-w-[22rem] font-sans text-[2.15rem] font-semibold leading-[1.15] tracking-[-0.02em] text-black sm:max-w-[34rem] sm:text-[2.6rem] md:max-w-[42rem] md:text-[2.9rem]"
         >
-          A career long advantage
+          {site.home.whyTitle}
         </h2>
+        <p
+          data-adv-heading
+          className="mt-5 max-w-[42rem] text-[1.02rem] leading-7 text-[#555555] sm:text-[1.08rem] sm:leading-8"
+        >
+          {site.home.whyLede}
+        </p>
 
         <ul className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          {advantages.map(({ title, body, Icon }) => (
-            <li
-              key={title}
-              data-adv-card
-              className="rounded-[1.5rem] bg-white px-7 pb-10 pt-8 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
-            >
-              <span data-adv-icon className="inline-flex scale-90 sm:scale-100">
-                <Icon />
-              </span>
-              <h3 className="mt-6 font-sans text-[1.125rem] font-bold leading-snug text-black sm:mt-8">
-                {title}
-              </h3>
-              <p className="mt-3 max-w-none text-[0.9375rem] font-normal leading-[1.55] text-[#555555] sm:max-w-[16.5rem]">
-                {body}
-              </p>
-            </li>
-          ))}
+          {site.home.benefits.map(({ title, body }, index) => {
+            const Icon = icons[index] ?? BriefcaseIcon;
+            return (
+              <li
+                key={title}
+                data-adv-card
+                className="rounded-[1.5rem] bg-white px-7 pb-10 pt-8 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+              >
+                <span data-adv-icon className="inline-flex scale-90 sm:scale-100">
+                  <Icon />
+                </span>
+                <h3 className="mt-6 font-sans text-[1.125rem] font-bold leading-snug text-black sm:mt-8">
+                  {title}
+                </h3>
+                <p className="mt-3 max-w-none text-[0.9375rem] font-normal leading-[1.55] text-[#555555] sm:max-w-[16.5rem]">
+                  {body}
+                </p>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

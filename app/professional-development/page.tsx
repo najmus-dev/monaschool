@@ -4,6 +4,7 @@ import type { Course } from "@/content/site";
 import { CategoryCourseGroups } from "@/components/category-course-groups";
 import { CategoryMediaHero } from "@/components/category-media-hero";
 import { HomeQuestions } from "@/components/home-questions";
+import { OnDemandBanner } from "@/components/on-demand-banner";
 import { PathNextCta } from "@/components/path-next-cta";
 import { PdPathStrip } from "@/components/pd-path-strip";
 
@@ -69,6 +70,9 @@ export default function ProfessionalDevelopmentPage() {
     }))
     .filter((group) => group.courses.length > 0);
 
+  const requestHref =
+    "/contact?interest=registration&path=professional-development";
+
   return (
     <>
       <CategoryMediaHero
@@ -79,9 +83,11 @@ export default function ProfessionalDevelopmentPage() {
         image="/images/pd-category-hero.jpg"
         imageAlt="Professionals collaborating in a modern office meeting"
         imagePosition="center 35%"
-        ctaHref="#courses"
-        ctaLabel="Browse courses"
+        ctaHref={requestHref}
+        ctaLabel="Request Information"
       />
+
+      <OnDemandBanner requestHref={requestHref} />
 
       <PdPathStrip />
 
@@ -89,15 +95,15 @@ export default function ProfessionalDevelopmentPage() {
         <div className="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-6 md:py-16 lg:px-8 lg:py-20">
           <div className="mb-9 max-w-2xl">
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#C08430]">
-              Course catalog
+              On-demand catalog
             </p>
             <h2 className="mt-2 font-sans text-[1.75rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[2rem]">
-              Specialty Courses
+              Specialty &amp; Professional Development
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
-              Specialty courses from school submissions. Tuition and schedules
-              update when the school confirms them—open a class for formats and
-              details.
+              Browse topics below, then request information. These programs are
+              available on demand — no fixed tuition or immediate checkout on
+              this site.
             </p>
           </div>
 
@@ -106,10 +112,10 @@ export default function ProfessionalDevelopmentPage() {
       </section>
 
       <PathNextCta
-        title="Need help picking a course?"
-        body="Ask the office about specialty courses, group training, or upcoming dates."
-        href="/contact?interest=registration&path=professional-development"
-        label="Ask a question"
+        title="Ready to plan your training?"
+        body="Tell us your goals, team size, and preferred format. We’ll help you schedule professional development that fits."
+        href={requestHref}
+        label="Request Information"
       />
 
       <HomeQuestions />

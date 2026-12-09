@@ -5,6 +5,7 @@ import { CategoryCourseGroups } from "@/components/category-course-groups";
 import { CategoryMediaHero } from "@/components/category-media-hero";
 import { HomeQuestions } from "@/components/home-questions";
 import { IbPathStrip } from "@/components/ib-path-strip";
+import { OnDemandBanner } from "@/components/on-demand-banner";
 import { PathNextCta } from "@/components/path-next-cta";
 
 const category = getLearningCategory("international-business");
@@ -86,6 +87,9 @@ export default function InternationalBusinessPage() {
     }))
     .filter((group) => group.courses.length > 0);
 
+  const requestHref =
+    "/contact?interest=registration&path=international-business";
+
   return (
     <>
       <CategoryMediaHero
@@ -96,9 +100,11 @@ export default function InternationalBusinessPage() {
         image="/images/florida-skyline.jpg"
         imageAlt="City skyline representing international markets and business"
         imagePosition="center 62%"
-        ctaHref="#courses"
-        ctaLabel="Browse courses"
+        ctaHref={requestHref}
+        ctaLabel="Request Information"
       />
+
+      <OnDemandBanner requestHref={requestHref} />
 
       <IbPathStrip />
 
@@ -106,15 +112,15 @@ export default function InternationalBusinessPage() {
         <div className="mx-auto w-full max-w-[90rem] px-4 py-14 sm:px-6 md:py-16 lg:px-8 lg:py-20">
           <div className="mb-9 max-w-2xl">
             <p className="text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#C08430]">
-              Course catalog
+              On-demand catalog
             </p>
             <h2 className="mt-2 font-sans text-[1.75rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[2rem]">
               International Business Courses
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
-              Courses mapped to each focus area. Shared titles open the same
-              course page wherever they appear. Tuition and schedules update
-              when the school confirms them.
+              Browse focus areas below, then request information. These programs
+              are available on demand — no fixed tuition or immediate checkout
+              on this site.
             </p>
           </div>
 
@@ -123,10 +129,10 @@ export default function InternationalBusinessPage() {
       </section>
 
       <PathNextCta
-        title="Need help picking a course?"
-        body="Ask the office about international courses, group training, or upcoming dates."
-        href="/contact?interest=registration&path=international-business"
-        label="Ask a question"
+        title="Ready to plan cross-border training?"
+        body="Tell us your goals, markets, and preferred format. We’ll help you schedule international business education that fits."
+        href={requestHref}
+        label="Request Information"
       />
 
       <HomeQuestions />

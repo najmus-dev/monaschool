@@ -72,6 +72,17 @@ body {
   overflow-x: clip;
 }
 
+/* Native <select> text sits low on Windows when height + default padding fight. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #fff;
+}
+
+select:not([multiple]):not([size]) {
+  padding-block: 0;
+}
+
 .font-display {
   font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }

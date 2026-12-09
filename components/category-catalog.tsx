@@ -73,7 +73,7 @@ export function CategoryCatalog({
   useScrollReveal(rootRef, { y: 20, stagger: 0.08 });
 
   const selectClass =
-    "h-10 w-full min-w-0 appearance-none rounded-[var(--radius-control)] border border-[#c5d0dc] bg-white px-3 pr-9 text-[0.86rem] text-[#001830] outline-none focus:border-[#002448] sm:h-11 sm:px-3.5 sm:pr-10 sm:text-[0.9rem] sm:min-w-[12rem]";
+    "box-border h-10 w-full min-w-0 appearance-none rounded-[var(--radius-control)] border border-[#c5d0dc] bg-white py-0 pl-3 pr-9 text-[0.86rem] leading-10 text-[#001830] outline-none focus:border-[#002448] sm:h-11 sm:pl-3.5 sm:pr-10 sm:text-[0.9rem] sm:leading-[2.75rem] sm:min-w-[12rem]";
 
   return (
     <div ref={rootRef}>

@@ -1,9 +1,8 @@
 /**
- * Course catalog shaped to the Nov 10, 2026 REIB developer brief:
- * category → course → format. Florida Real Estate tuition from the fee schedule.
- * Professional Development specialty courses are listed from school submissions
- * (tuition and schedules publish as confirmed). International Business topics remain
- * listed for IA until confirmed titles move there.
+ * Course catalog shaped to the REIB Master Website Implementation Brief:
+ * category → course → format. Florida Real Estate tuition from the
+ * December 2026 pricing schedule. Professional Development and International
+ * Business remain on-demand until the school confirms tuition and schedules.
  */
 
 export type LearningCategoryId =
@@ -18,7 +17,9 @@ export type FloridaTopicId =
   | "broker-post-license"
   | "continuing-education"
   | "reactivation"
-  | "exam-prep";
+  | "exam-prep"
+  | "mutual-recognition"
+  | "bookstore";
 
 export type DeliveryFormat =
   | "self-paced"
@@ -99,23 +100,54 @@ const enrollBrokerPostMgmt = partnerShop("broker-post-licensing-course");
 const enrollBrokerPostInvest = partnerShop(
   "broker-post-licensing-investment-course",
 );
-/** Placeholder enroll URL — PD specialty courses use Request Next Dates until CME/live. */
+/** PD/IB specialty courses route to contact until partner checkout is live. */
 const enrollPendingContact = "/contact?interest=registration";
 const enrollExamPrep = "/contact?interest=registration&course=exam-prep";
+const enrollBookstore = "/contact?interest=registration&course=bookstore";
 
 const pdPriceNote =
-  "Tuition will be published when the school confirms fees.";
+  "Available on demand. Contact us to discuss goals, availability, customized options and tuition — no fixed checkout on this marketing site.";
+const productPriceNote =
+  "December 2026 school price. Shipping and applicable sales tax are additional. Confirm availability at checkout or with the school.";
 
 function money(cents: number) {
   if (cents === 0) return "Contact for pricing";
-  return `$${Math.round(cents / 100)} USD`;
+  const dollars = cents / 100;
+  if (Number.isInteger(dollars)) {
+    return `$${dollars} USD`;
+  }
+  return `$${dollars.toFixed(2)} USD`;
 }
 
 function pendingPdFormats(): CourseFormatOption[] {
   return [
-    fmt("sp", "self-paced", "Self-paced", undefined, 0, enrollPendingContact, false),
-    fmt("live", "livestream", "Livestream", undefined, 0, enrollPendingContact, false),
-    fmt("class", "classroom", "In person", undefined, 0, enrollPendingContact, false),
+    fmt(
+      "sp",
+      "self-paced",
+      "Self-paced Online",
+      undefined,
+      0,
+      enrollPendingContact,
+      false,
+    ),
+    fmt(
+      "live",
+      "livestream",
+      "Live Online (Livestream)",
+      undefined,
+      0,
+      enrollPendingContact,
+      false,
+    ),
+    fmt(
+      "class",
+      "classroom",
+      "In-person Classroom",
+      undefined,
+      0,
+      enrollPendingContact,
+      false,
+    ),
   ];
 }
 
@@ -128,7 +160,7 @@ function fmt(
   enrollUrl: string,
   enrollReady = true,
 ): CourseFormatOption {
-  const priceCents = dollars * 100;
+  const priceCents = Math.round(dollars * 100);
   return {
     id,
     format,
@@ -155,11 +187,13 @@ export const learningCategories: LearningCategory[] = [
     topics: [
       { id: "get-license", label: "Get My Real Estate License" },
       { id: "sales-post-license", label: "Complete My First Renewal" },
-      { id: "exam-prep", label: "Exam Prep" },
-      { id: "become-broker", label: "Become a Real Estate Broker" },
-      { id: "broker-post-license", label: "Broker First Renewal" },
       { id: "continuing-education", label: "Renew My License (CE)" },
       { id: "reactivation", label: "Reactivate My License" },
+      { id: "become-broker", label: "Become a Real Estate Broker" },
+      { id: "broker-post-license", label: "Complete My Broker First Renewal" },
+      { id: "exam-prep", label: "Prepare for My Exam" },
+      { id: "mutual-recognition", label: "Mutual Recognition" },
+      { id: "bookstore", label: "Bookstore" },
     ],
   },
   {
@@ -168,10 +202,10 @@ export const learningCategories: LearningCategory[] = [
     label: "Professional Development",
     shortLabel: "Professional Development",
     cardBody:
-      "Build practical skills in AI, sales, communication and leadership.",
+      "Strengthen your sales, negotiation, communication and leadership skills.",
     pageTitle: "Professional Development",
     pageLede:
-      "Specialty courses for real estate practice—sales and communication, commercial foundations, business brokerage, and distressed-property topics. Formats include self-paced, livestream, and in person. Tuition and schedules publish as the school confirms them.",
+      "Strengthen your sales, negotiation, communication, leadership and business development skills with practical education designed for working professionals. Training is available on demand for individuals, teams and organizations.",
     allowedFormats: ["self-paced", "livestream", "classroom"],
     topics: [
       { id: "sales-communication", label: "Sales & Communication" },
@@ -185,10 +219,10 @@ export const learningCategories: LearningCategory[] = [
     label: "International Business",
     shortLabel: "International Business",
     cardBody:
-      "Learn to work, sell and negotiate across cultures and markets.",
+      "Build the cultural intelligence and practical knowledge to work across borders.",
     pageTitle: "International Business",
     pageLede:
-      "Cross-cultural communication, international selling and negotiation, market entry, and working with international clients. Formats include livestream and in person. Tuition and schedules publish as the school confirms them.",
+      "Expand your business beyond borders. Develop the cultural intelligence, market knowledge and negotiation skills to build relationships and pursue opportunities in unfamiliar markets. Training is available on demand for individuals, teams and organizations.",
     allowedFormats: ["livestream", "classroom"],
     topics: [
       { id: "cross-cultural", label: "Cross-Cultural Communication" },
@@ -225,9 +259,9 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033527", 179, enroll63Hour),
-      fmt("live", "livestream", "Livestream", "0033534", 349, enroll63Hour),
-      fmt("class", "classroom", "In person", "0033539", 449, enroll63Hour),
+      fmt("sp", "self-paced", "Self-paced", "0033527", 184, enroll63Hour),
+      fmt("live", "livestream", "Livestream", "0033534", 390, enroll63Hour),
+      fmt("class", "classroom", "In person", "0033539", 420, enroll63Hour),
     ],
     published: true,
     featured: true,
@@ -254,9 +288,9 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033532", 299, enrollBroker72),
-      fmt("live", "livestream", "Livestream", "0033536", 329, enrollBroker72),
-      fmt("class", "classroom", "In person", "0033541", 349, enrollBroker72),
+      fmt("sp", "self-paced", "Self-paced", "0033532", 330, enrollBroker72),
+      fmt("live", "livestream", "Livestream", "0033536", 344, enrollBroker72),
+      fmt("class", "classroom", "In person", "0033541", 490, enrollBroker72),
     ],
     published: true,
     featured: true,
@@ -283,9 +317,9 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033528", 119, enroll45Hour),
-      fmt("live", "livestream", "Livestream", "0033535", 179, enroll45Hour),
-      fmt("class", "classroom", "In person", "0033540", 189, enroll45Hour),
+      fmt("sp", "self-paced", "Self-paced", "0033528", 124.99, enroll45Hour),
+      fmt("live", "livestream", "Livestream", "0033535", 214, enroll45Hour),
+      fmt("class", "classroom", "In person", "0033540", 225, enroll45Hour),
     ],
     published: true,
     featured: true,
@@ -314,15 +348,16 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033533", 25, enroll14Hour),
+      fmt("live", "livestream", "Livestream", "0033533", 114, enroll14Hour),
       fmt(
         "corr",
         "correspondence",
         "Correspondence",
         "0033537",
-        25,
+        29.95,
         enroll14Hour,
       ),
-      fmt("class", "classroom", "In person", "0033538", 99, enroll14Hour),
+      fmt("class", "classroom", "In person", "0033538", 134, enroll14Hour),
     ],
     published: true,
     featured: true,
@@ -345,7 +380,9 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033530", 15, enrollCoreLaw),
+      fmt("sp", "self-paced", "Self-paced", "0033530", 14.95, enrollCoreLaw),
+      fmt("live", "livestream", "Livestream", "0033530", 29, enrollCoreLaw),
+      fmt("class", "classroom", "In person", "0033530", 39, enrollCoreLaw),
     ],
     published: true,
   },
@@ -368,7 +405,9 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033529", 15, enrollEthics),
+      fmt("sp", "self-paced", "Self-paced", "0033529", 14.95, enrollEthics),
+      fmt("live", "livestream", "Livestream", "0033529", 29, enrollEthics),
+      fmt("class", "classroom", "In person", "0033529", 39, enrollEthics),
     ],
     published: true,
   },
@@ -391,7 +430,7 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", "0033531", 69, enrollReactivation),
+      fmt("sp", "self-paced", "Self-paced", "0033531", 90, enrollReactivation),
     ],
     published: true,
   },
@@ -423,7 +462,7 @@ export const courses: Course[] = [
         "self-paced",
         "Self-paced",
         "0033542",
-        99,
+        114,
         enrollBrokerPostMgmt,
         false,
       ),
@@ -432,7 +471,7 @@ export const courses: Course[] = [
         "livestream",
         "Livestream",
         "0033543",
-        179,
+        214,
         enrollBrokerPostMgmt,
         false,
       ),
@@ -441,7 +480,7 @@ export const courses: Course[] = [
         "classroom",
         "In person",
         "0033544",
-        199,
+        214,
         enrollBrokerPostMgmt,
         false,
       ),
@@ -470,12 +509,13 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
+      // Same Dec 2026 module pricing as Management until Investment is listed separately.
       fmt(
         "sp",
         "self-paced",
         "Self-paced",
         undefined,
-        0,
+        114,
         enrollBrokerPostInvest,
         false,
       ),
@@ -484,7 +524,7 @@ export const courses: Course[] = [
         "livestream",
         "Livestream",
         undefined,
-        0,
+        214,
         enrollBrokerPostInvest,
         false,
       ),
@@ -493,7 +533,7 @@ export const courses: Course[] = [
         "classroom",
         "In person",
         undefined,
-        0,
+        214,
         enrollBrokerPostInvest,
         false,
       ),
@@ -501,17 +541,17 @@ export const courses: Course[] = [
     published: true,
   },
   {
-    slug: "exam-prep",
-    title: "Exam Prep",
-    seoTitle: "Florida Real Estate Exam Prep",
+    slug: "ultimate-real-estate-exam-prep",
+    title: "Ultimate Real Estate Exam Prep",
+    seoTitle: "Ultimate Florida Real Estate Exam Prep",
     benefit:
-      "Optional exam prep and study tools to help you prepare for the state exam.",
-    hoursLabel: "Study aid",
+      "Optional exam prep practice to help you prepare for the Florida real estate state exam.",
+    hoursLabel: "Study product",
     categoryIds: ["florida-real-estate"],
     floridaTopic: "exam-prep",
     creditLabel: "Exam prep (optional)",
     certificateNote:
-      "Optional study aid. Does not replace required pre-license hour courses. Confirm availability and pricing with the school.",
+      "Optional study aid. Does not replace required licensing education.",
     audience:
       "For students preparing for the Florida real estate state exam after completing required pre-license education.",
     outcomes: [
@@ -519,13 +559,218 @@ export const courses: Course[] = [
       "Focus study time on areas that need more work",
     ],
     included: [
-      "Optional exam prep and study tools",
+      "Ultimate Real Estate Exam Prep study product",
       "Does not replace required hour courses",
-      "Availability and pricing confirmed by the school",
     ],
-    priceNote,
+    priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced", undefined, 0, enrollExamPrep, false),
+      fmt("sp", "self-paced", "Self-paced Online", undefined, 44, enrollExamPrep, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "smart-pill-real-estate-exam-prep",
+    title: "Smart Pill Real Estate Exam Prep",
+    seoTitle: "Smart Pill Florida Real Estate Exam Prep",
+    benefit:
+      "Optional Smart Pill exam prep to support focused state-exam study.",
+    hoursLabel: "Study product",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "exam-prep",
+    creditLabel: "Exam prep (optional)",
+    certificateNote:
+      "Optional study aid. Does not replace required licensing education.",
+    audience:
+      "For students preparing for the Florida real estate state exam after completing required pre-license education.",
+    outcomes: [
+      "Practice with exam-style questions and review tools",
+      "Strengthen weak topic areas before the state exam",
+    ],
+    included: [
+      "Smart Pill Real Estate Exam Prep study product",
+      "Does not replace required hour courses",
+    ],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Self-paced Online", undefined, 64, enrollExamPrep, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "real-estate-flashcards",
+    title: "Real Estate Flashcards",
+    seoTitle: "Florida Real Estate Exam Flashcards",
+    benefit:
+      "Optional flashcards for quick review while preparing for the state exam.",
+    hoursLabel: "Study product",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "exam-prep",
+    creditLabel: "Exam prep (optional)",
+    certificateNote:
+      "Optional study aid. Does not replace required licensing education.",
+    audience:
+      "For students who want portable review tools while preparing for the Florida real estate exam.",
+    outcomes: [
+      "Review key terms and concepts between study sessions",
+      "Reinforce memory for the state exam",
+    ],
+    included: [
+      "Real Estate Flashcards study product",
+      "Does not replace required hour courses",
+    ],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Self-paced Online", undefined, 28, enrollExamPrep, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "mutual-recognition-exam-prep",
+    title: "Mutual Recognition Exam Preparation",
+    seoTitle: "Florida Mutual Recognition Exam Preparation",
+    benefit:
+      "Exam preparation support for mutual recognition candidates seeking Florida licensure.",
+    hoursLabel: "Exam preparation",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "mutual-recognition",
+    creditLabel: "Mutual recognition exam prep",
+    certificateNote:
+      "Optional exam preparation. Confirm mutual recognition eligibility with DBPR before you enroll.",
+    audience:
+      "For licensed professionals pursuing Florida mutual recognition who need exam preparation support.",
+    outcomes: [
+      "Prepare for the Florida mutual recognition exam path",
+      "Review Florida-specific content needed for exam readiness",
+    ],
+    included: [
+      "Mutual recognition exam preparation product",
+      "Confirm eligibility and requirements with DBPR",
+    ],
+    priceNote: productPriceNote,
+    formats: [
+      fmt(
+        "sp",
+        "self-paced",
+        "Self-paced Online",
+        undefined,
+        49.95,
+        "/contact?interest=registration&course=mutual-recognition",
+        false,
+      ),
+    ],
+    published: true,
+  },
+  {
+    slug: "sales-associate-pre-license-textbook",
+    title: "Sales Associate Pre-License Textbook",
+    seoTitle: "Sales Associate Pre-License Textbook",
+    benefit: "Textbook support for the Florida sales associate pre-license course.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Textbook purchase only. Shipping and tax may apply.",
+    audience: "Students enrolled in or preparing for the 63-hour sales associate pre-license course.",
+    outcomes: ["Use the textbook alongside your pre-license coursework"],
+    included: ["Sales Associate Pre-License Textbook"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 59, enrollBookstore, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "sales-associate-post-license-textbook",
+    title: "Sales Associate Post-License Textbook",
+    seoTitle: "Sales Associate Post-License Textbook",
+    benefit: "Textbook support for the Florida sales associate post-license course.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Textbook purchase only. Shipping and tax may apply.",
+    audience: "Students completing the 45-hour sales associate post-license course.",
+    outcomes: ["Use the textbook alongside your post-license coursework"],
+    included: ["Sales Associate Post-License Textbook"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 49, enrollBookstore, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "continuing-education-textbook",
+    title: "Continuing Education Textbook",
+    seoTitle: "Florida Continuing Education Textbook",
+    benefit: "Textbook support for Florida real estate continuing education.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Textbook purchase only. Shipping and tax may apply.",
+    audience: "Licensees completing continuing education renewals.",
+    outcomes: ["Use the textbook alongside your CE coursework"],
+    included: ["Continuing Education Textbook"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 25, enrollBookstore, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "mutual-recognition-textbook",
+    title: "Mutual Recognition Textbook",
+    seoTitle: "Florida Mutual Recognition Textbook",
+    benefit: "Textbook support for Florida mutual recognition exam preparation.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Textbook purchase only. Shipping and tax may apply.",
+    audience: "Mutual recognition candidates preparing for Florida requirements.",
+    outcomes: ["Use the textbook alongside mutual recognition exam prep"],
+    included: ["Mutual Recognition Textbook"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 45, enrollBookstore, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "reactivation-textbook",
+    title: "28-Hour Reactivation Textbook",
+    seoTitle: "28-Hour Florida Reactivation Textbook",
+    benefit: "Textbook support for the Florida 28-hour reactivation course.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Textbook purchase only. Shipping and tax may apply.",
+    audience: "Licensees completing reactivation education.",
+    outcomes: ["Use the textbook alongside your reactivation coursework"],
+    included: ["28-Hour Reactivation Textbook"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 45, enrollBookstore, false),
+    ],
+    published: true,
+  },
+  {
+    slug: "sales-associate-exam-prep-manual",
+    title: "Sales Associate Exam Prep Manual",
+    seoTitle: "Sales Associate Exam Prep Manual",
+    benefit: "Manual support for Florida sales associate exam preparation.",
+    hoursLabel: "Bookstore",
+    categoryIds: ["florida-real-estate"],
+    floridaTopic: "bookstore",
+    creditLabel: "Bookstore item",
+    certificateNote: "Bookstore purchase only. Shipping and tax may apply.",
+    audience: "Students preparing for the Florida sales associate state exam.",
+    outcomes: ["Use the manual as an optional exam study resource"],
+    included: ["Sales Associate Exam Prep Manual"],
+    priceNote: productPriceNote,
+    formats: [
+      fmt("sp", "self-paced", "Bookstore", undefined, 35, enrollBookstore, false),
     ],
     published: true,
   },
@@ -888,20 +1133,25 @@ export const courses: Course[] = [
     title: "Short Sales & Distressed Properties",
     seoTitle: "Short Sales & Distressed Properties — Real Estate Specialty Course",
     benefit:
-      "Specialty course on short sales and distressed properties. Full description, hours, and registration open when the school publishes them—get notified to stay on the list.",
-    hoursLabel: "Hours TBA",
+      "Work short-sale and distressed listings with a clearer process—from lender communication and hardship documentation to realistic pricing and closing risks.",
+    hoursLabel: "3 hours",
     categoryIds: ["professional-development"],
     topicTags: ["short-sales-reo"],
     creditLabel: "Specialty CE",
     audience:
-      "Florida real estate licensees interested in short sales and distressed-property practice. Full audience details publish with the course outline.",
+      "Florida sales associates, broker associates, and brokers who want practical frameworks for short sales and distressed-property transactions.",
     outcomes: [
-      "Course outcomes will appear here when REIB supplies the approved outline",
+      "Identify when a short sale or distressed path is appropriate and what documentation lenders typically expect",
+      "Explain hardship, valuation, and timeline factors to sellers in clear, compliant language",
+      "Coordinate listing strategy, offer presentation, and lender negotiation steps without overstating outcomes",
+      "Flag common closing risks in short-sale and distressed deals and plan client communication around them",
     ],
     included: [
-      "Course materials and registration details publish when the school opens enrollment",
+      "Process overview for short sales and distressed listings",
+      "Sample communication and documentation checklists",
+      "Knowledge check with answer explanations",
     ],
-    prerequisites: "To be confirmed with the course outline.",
+    prerequisites: "Active or pending Florida real estate license recommended.",
     priceNote: pdPriceNote,
     formats: pendingPdFormats(),
     published: true,
@@ -911,20 +1161,25 @@ export const courses: Course[] = [
     title: "REO & Default Real Estate",
     seoTitle: "REO & Default Real Estate — Specialty Course",
     benefit:
-      "Specialty course on REO and default real estate. Full description, hours, and registration open when the school publishes them—get notified to stay on the list.",
-    hoursLabel: "Hours TBA",
+      "Navigate REO and default properties with a clearer view of bank-owned inventory, occupancy issues, and buyer expectations.",
+    hoursLabel: "3 hours",
     categoryIds: ["professional-development"],
     topicTags: ["short-sales-reo"],
     creditLabel: "Specialty CE",
     audience:
-      "Florida real estate licensees interested in REO and default practice. Full audience details publish with the course outline.",
+      "Florida sales associates, broker associates, and brokers working with REO inventory, default timelines, or bank-owned property sales.",
     outcomes: [
-      "Course outcomes will appear here when REIB supplies the approved outline",
+      "Describe the REO and default pathway and how it differs from a conventional listing",
+      "Prepare buyers and sellers for inspection, occupancy, and title issues common in REO sales",
+      "Use a structured offer and addendum approach suited to bank-owned transactions",
+      "Coordinate timelines and communication with asset managers and other parties without promising lender decisions",
     ],
     included: [
-      "Course materials and registration details publish when the school opens enrollment",
+      "REO and default transaction overview",
+      "Buyer and listing checklists for bank-owned property",
+      "Knowledge check with answer explanations",
     ],
-    prerequisites: "To be confirmed with the course outline.",
+    prerequisites: "Active or pending Florida real estate license recommended.",
     priceNote: pdPriceNote,
     formats: pendingPdFormats(),
     published: true,

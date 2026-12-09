@@ -19,7 +19,10 @@ const signupOptions = [
 ] as const;
 
 const fieldClass =
-  "h-11 w-full rounded-[var(--radius-control)] border border-[#d8d2c8] bg-white px-3 text-[0.95rem] text-black outline-none transition-[border-color,box-shadow] placeholder:text-black/35 focus:border-black focus:shadow-[0_0_0_1px_#000]";
+  "box-border h-11 w-full rounded-[var(--radius-control)] border border-[#d8d2c8] bg-white px-3 text-[0.95rem] leading-none text-black outline-none transition-[border-color,box-shadow] placeholder:text-black/35 focus:border-black focus:shadow-[0_0_0_1px_#000]";
+
+const selectClass =
+  "box-border h-11 w-full appearance-none rounded-[var(--radius-control)] border border-[#d8d2c8] bg-white py-0 pl-3 pr-10 text-[0.95rem] leading-[2.75rem] text-black outline-none transition-[border-color,box-shadow] focus:border-black focus:shadow-[0_0_0_1px_#000]";
 
 const labelClass =
   "mb-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.1em] text-[#6b6358]";
@@ -30,6 +33,7 @@ export function HomeConnect() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [interest, setInterest] = useState("");
+  const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
   const [draftReady, setDraftReady] = useState(false);
   const [mailto, setMailto] = useState("");
@@ -90,6 +94,11 @@ export function HomeConnect() {
       return;
     }
 
+    if (!consent) {
+      setError("Please confirm consent to be contacted.");
+      return;
+    }
+
     const interestLabel =
       signupOptions.find((option) => option.value === interest)?.label ??
       interest;
@@ -122,11 +131,11 @@ export function HomeConnect() {
           className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-media)] lg:block lg:aspect-auto lg:h-full lg:min-h-0"
         >
           <Image
-            src="/images/leo-cussen-stay-connected-laptop-website-926x1024.jpg"
-            alt="Learner reviewing the school website on a laptop"
+            src="/images/bright-office.jpg"
+            alt="Professionals collaborating in a bright office"
             fill
             sizes="(min-width: 1024px) 40vw, 90vw"
-            className="object-cover object-[center_20%]"
+            className="object-cover object-[center_28%]"
           />
         </div>
 
@@ -150,16 +159,16 @@ export function HomeConnect() {
             data-connect-copy
             className="mt-5 font-sans text-[2.35rem] font-bold leading-[1.08] tracking-[-0.02em] text-black sm:text-[2.75rem] md:text-[3rem]"
           >
-            Stay connected
+            Keep Growing With Us
           </h2>
 
           <p
             data-connect-copy
             className="mt-5 text-[1.05rem] leading-[1.65] text-black/75 sm:text-[1.125rem] sm:leading-[1.7]"
           >
-            Be first to hear about upcoming courses, industry insights, new
-            programs and opportunities to support your real estate and business
-            career at every stage.
+            Get practical industry insights, upcoming course dates and
+            educational opportunities to help you take your next professional
+            step.
           </p>
 
           <div className="mt-8 border-t border-black/10" aria-hidden />
@@ -229,11 +238,11 @@ export function HomeConnect() {
                   name="interest"
                   value={interest}
                   onChange={(event) => setInterest(event.target.value)}
-                  className={`${fieldClass} appearance-none pr-10`}
+                  className={`${selectClass}${interest ? "" : " text-black/40"}`}
                   required
                 >
                   <option value="" disabled>
-                    Please select
+                    Select an option
                   </option>
                   {signupOptions.map((option) => (
                     <option key={option.value} value={option.value}>
@@ -257,6 +266,17 @@ export function HomeConnect() {
                 </span>
               </div>
             </div>
+
+            <label className="mt-5 flex cursor-pointer items-start gap-3 text-[0.88rem] leading-6 text-black/75">
+              <input
+                type="checkbox"
+                checked={consent}
+                onChange={(event) => setConsent(event.target.checked)}
+                className="mt-1 size-4 shrink-0 rounded border-[#d8d2c8] text-[#002448]"
+                required
+              />
+              <span>{site.ui.form.consentLabel}</span>
+            </label>
 
             {error ? (
               <p className="mt-3 text-sm text-red-700" role="alert">

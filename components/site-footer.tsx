@@ -23,14 +23,15 @@ const studentLinks = [
     href: site.ui.studentLoginHref,
     external: true,
   },
-  { label: "Student Policies", href: "/student-policies" },
+  { label: "Licensing Guide", href: "/license" },
   { label: "Frequently Asked Questions", href: "/faq" },
+  { label: "Student Policies", href: "/student-policies" },
   { label: "Student Support", href: "/contact?interest=technical" },
 ] as const;
 
 const aboutLinks = [
   { label: "Our Mission", href: "/about" },
-  { label: "Our Faculty", href: "/instructors/apply" },
+  { label: "Founder", href: "/about#founder" },
   { label: "Become an Instructor", href: "/instructors/apply" },
   { label: "Partner With Us", href: "/contact?interest=partnerships" },
   { label: "Contact Us", href: "/contact" },
@@ -40,6 +41,8 @@ const legalLinks = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Refund & Cancellation Policy", href: "/refund" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Student Enrollment Agreement", href: "/enrollment-agreement" },
+  { label: "Cookie Policy", href: "/cookies" },
   { label: "Accessibility", href: "/student-policies#accessibility" },
 ] as const;
 

@@ -57,29 +57,35 @@ export function AboutIntro() {
             {copy.introBody}
           </p>
 
-          <ul className="mt-10 space-y-0">
+          <ul className="mt-10 grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8">
             {copy.highlights.map((item) => (
               <li
                 key={item.label}
                 data-reveal
-                className="flex items-baseline gap-5 border-t border-black/10 py-5 first:border-t-0 first:pt-0 last:pb-0"
+                className="flex items-baseline gap-4 border-t border-black/10 py-5 first:border-t-0 first:pt-0 sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(-n+2)]:pt-0"
               >
-                <span className="w-[4.5rem] shrink-0 font-sans text-[2.35rem] font-bold leading-none tracking-[-0.03em] text-black sm:w-[5rem] sm:text-[2.75rem]">
+                <span className="w-[4.25rem] shrink-0 font-sans text-[2rem] font-bold leading-none tracking-[-0.03em] text-black sm:text-[2.25rem]">
                   {item.value}
                 </span>
-                <span className="text-[1rem] leading-snug text-black/65 sm:text-[1.05rem]">
+                <span className="text-[0.95rem] leading-snug text-black/65 sm:text-[1rem]">
                   {item.label}
                 </span>
               </li>
             ))}
           </ul>
 
-          <div data-reveal className="mt-10">
+          <div data-reveal className="mt-10 flex flex-wrap gap-3">
             <Link
               href="/florida-real-estate"
               className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
             >
-              Explore Florida Real Estate
+              Explore Our Programs
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-[#001830]/20 bg-white px-5 text-[0.88rem] font-bold text-[#001830] transition-colors hover:border-[#001830] hover:bg-white"
+            >
+              Talk to Our Team
             </Link>
           </div>
         </div>

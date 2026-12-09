@@ -30,7 +30,7 @@ export function IbPathStrip() {
             >
               <a
                 href={href}
-                className="group flex h-full flex-col py-7 outline-none transition-colors focus-visi`ble:ring-2 focus-visible:ring-[#002448]/30 md:py-1"
+                className="group flex h-full flex-col py-7 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#002448]/30 md:py-1"
               >
                 <div className="flex items-baseline gap-3">
                   <span className="font-sans text-[0.78rem] font-bold tabular-nums tracking-[0.08em] text-[#C08430]">
@@ -44,7 +44,7 @@ export function IbPathStrip() {
                   {body}
                 </p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[0.86rem] font-bold text-[#002448]">
-                  View courses
+                  Request information
                   <ArrowRightIcon
                     size={14}
                     weight="bold"

@@ -19,7 +19,11 @@ type Errors = {
 };
 
 const fieldClass =
-  "h-11 w-full rounded-[var(--radius-control)] border border-[#d6d0c6] bg-white px-3.5 text-[0.95rem] font-normal text-[#222222] outline-none transition-[border-color] placeholder:text-[#222222]/40 focus:border-[#222222]";
+  "box-border h-11 w-full rounded-[var(--radius-control)] border border-[#d6d0c6] bg-white px-3.5 text-[0.95rem] font-normal leading-none text-[#222222] outline-none transition-[border-color] placeholder:text-[#222222]/40 focus:border-[#222222]";
+
+/** Fixed-height selects need py-0 + matching line-height or Windows clips/shifts the label. */
+const selectClass =
+  "box-border h-11 w-full appearance-none rounded-[var(--radius-control)] border border-[#d6d0c6] bg-white py-0 pl-3.5 pr-10 text-[0.95rem] font-normal leading-[2.75rem] text-[#222222] outline-none transition-[border-color] focus:border-[#222222]";
 
 const labelClass =
   "mb-2 block text-[0.7rem] font-bold uppercase tracking-[0.08em] text-[#746C66]";
@@ -284,9 +288,11 @@ export function ContactForm({
               value={interest}
               onChange={(event) => setInterest(event.target.value)}
               aria-invalid={errors.interest ? true : undefined}
-              className={`${fieldClass} appearance-none pr-10`}
+              className={`${selectClass}${interest ? "" : " text-[#222222]/45"}`}
             >
-              <option value="">Please select</option>
+              <option value="" disabled>
+                Select an interest
+              </option>
               {copy.interestOptions.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
@@ -429,9 +435,11 @@ export function ContactForm({
                 value={teachingFocus}
                 onChange={(event) => setTeachingFocus(event.target.value)}
                 aria-invalid={errors.teachingFocus ? true : undefined}
-                className={`${fieldClass} appearance-none pr-10`}
+                className={`${selectClass}${teachingFocus ? "" : " text-[#222222]/45"}`}
               >
-                <option value="">Please select</option>
+                <option value="" disabled>
+                  Select a teaching focus
+                </option>
                 {copy.teachingFocusOptions.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}

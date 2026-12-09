@@ -76,7 +76,7 @@ export function CategoryEmpty({
               data-reveal
               className="mt-4 font-sans text-[2rem] font-bold tracking-[-0.02em] text-black sm:text-[2.35rem]"
             >
-              Courses publish when the school confirms them
+              Ask about courses in this path
             </h2>
             <p
               data-reveal

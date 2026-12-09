@@ -34,7 +34,7 @@ export function AboutHero() {
           aria-hidden
         />
 
-        <div className="relative mx-auto flex min-h-[23rem] w-full max-w-[90rem] items-end px-4 pb-12 pt-[calc(8.25rem+4.25rem)] sm:min-h-[25rem] sm:px-6 sm:pb-14 sm:pt-[calc(9rem+4.75rem)] md:min-h-[28rem] lg:min-h-[31rem] lg:px-8 lg:pb-16">
+        <div className="relative mx-auto flex min-h-[23rem] w-full max-w-[90rem] items-end px-4 pb-12 pt-[calc(5.5rem+4.25rem)] sm:min-h-[25rem] sm:px-6 sm:pb-14 sm:pt-[calc(6.25rem+4.75rem)] md:min-h-[28rem] lg:min-h-[31rem] lg:px-8 lg:pb-16">
           <div className="max-w-[40rem]">
             <div data-reveal className="flex items-center gap-2.5">
               <SectionMark />
@@ -45,7 +45,7 @@ export function AboutHero() {
 
             <h1
               data-reveal
-              className="mt-5 max-w-[16ch] font-sans text-[2rem] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-white sm:text-[2.55rem] md:text-[3rem]"
+              className="mt-5 max-w-[20rem] font-sans text-[2rem] font-bold uppercase leading-[1.05] tracking-[-0.025em] text-white sm:max-w-[28rem] sm:text-[2.55rem] md:max-w-[34rem] md:text-[3rem]"
             >
               {copy.heroTitle}
             </h1>

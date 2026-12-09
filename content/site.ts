@@ -93,22 +93,24 @@ export const site = {
   learningCategories,
   upcomingSessions,
   headerCta: {
-    label: "Florida Real Estate Courses",
+    label: "Real Estate Courses",
     href: "/florida-real-estate",
   },
   nav: [
-    { label: "Florida Real Estate Courses", href: "/florida-real-estate" },
-    { label: "Specialty Education", href: "/professional-development" },
+    { label: "Real Estate Courses", href: "/florida-real-estate" },
+    { label: "Professional Development", href: "/professional-development" },
     { label: "International Business", href: "/international-business" },
-    { label: "Join our faculty", href: "/instructors/apply" },
-    { label: "About us", href: "/about" },
-    { label: "Contact us", href: "/contact" },
+    { label: "About", href: "/about" },
+    { label: "Student Resources", href: "/faq" },
+    { label: "Contact Us", href: "/contact" },
   ] satisfies NavItem[],
   legalNav: [
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Refund & Cancellation Policy", href: "/refund" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Student Policies", href: "/student-policies" },
+    { label: "Student Enrollment Agreement", href: "/enrollment-agreement" },
+    { label: "Cookie Policy", href: "/cookies" },
     { label: "Accessibility", href: "/student-policies#accessibility" },
   ] satisfies NavItem[],
   ui: {
@@ -124,7 +126,7 @@ export const site = {
     allCourses: "Browse Florida courses",
     sessionsTitle: "Upcoming live classes",
     sessionsNote:
-      "Live dates appear here when the school publishes them. No Coming soon labels.",
+      "Live class dates appear here when the school publishes a schedule.",
     studentLogin: "Student Login",
     studentLoginHref: partnerAccount,
     formatLabel: "Format",
@@ -136,7 +138,7 @@ export const site = {
     orgTrainingBody:
       "Brokerages, companies, and professional groups can request tailored sessions.",
     emptyCategoryCourses:
-      "No course pages are listed here yet. REIB Institute will publish classes once descriptions, instructors, dates, and fees are confirmed—without placeholder or Coming soon listings.",
+      "No courses are listed in this category yet. Check back when REIB Institute publishes the next schedule, or contact the school for upcoming options.",
     topicsLabel: "Topics",
     filterAll: "All topics",
     filterFormatAll: "All formats",
@@ -179,7 +181,8 @@ export const site = {
 
     emptyCourses: "No courses are listed yet.",
     emptyFilterCourses: "No courses match these filters. Clear a filter and try again.",
-    emptyReviews: "No sample reviews are listed yet.",
+    emptyReviews:
+      "Student reviews will appear here once REIB Institute has permission to publish them.",
     emptyFaq: "No questions are listed yet.",
     notFoundTitle: "That page is not on this site.",
     notFoundBody: "Try the course list or go back to the home page.",
@@ -254,11 +257,55 @@ export const site = {
     heroTitle: "Florida Real Estate Education. Global Business Training.",
     heroBody:
       "Whether you're starting a real estate career, advancing your profession or expanding into global markets, we equip you with the knowledge, skills and confidence to succeed.",
-    heroPrimary: "Explore Real Estate Education",
-    heroSecondary: "International Business",
+    heroPrimary: "Explore Real Estate Courses",
+    heroPrimaryHref: "/florida-real-estate",
+    heroSecondary: "Explore Professional Training",
+    heroSecondaryHref: "/professional-development",
     heroImage: "/images/hero-banner.jpg",
     heroImageAlt:
       "Adult learners in a classroom taking notes and working on laptops.",
+    whyEyebrow: "Why choose REIB",
+    whyTitle: "Your Growth. Your Ambition. Our Commitment.",
+    whyLede:
+      "Your education should support more than your next exam. We want to help you build a career you can be proud of, with practical knowledge and guidance at every stage.",
+    benefits: [
+      {
+        title: "Real-World Learning",
+        body: "Build knowledge you can apply beyond the classroom.",
+      },
+      {
+        title: "Personalized Support",
+        body: "Get help choosing the course and learning format that fit your goals.",
+      },
+      {
+        title: "Flexible Learning",
+        body: "Choose from self-paced, livestream and classroom options where available.",
+      },
+      {
+        title: "Career-Long Growth",
+        body: "Return for your next renewal, broker education or professional training as your ambitions evolve.",
+      },
+    ],
+    pathways: [
+      {
+        title: "Florida Real Estate Education",
+        body: "Start your career, renew your license or take the next step toward becoming a broker.",
+        cta: "View Courses",
+        href: "/florida-real-estate",
+      },
+      {
+        title: "Professional Development",
+        body: "Strengthen your sales, negotiation, communication and leadership skills.",
+        cta: "Request Information",
+        href: "/contact?interest=registration&path=professional-development",
+      },
+      {
+        title: "International Business",
+        body: "Build the cultural intelligence and practical knowledge to work across borders.",
+        cta: "Request Information",
+        href: "/contact?interest=registration&path=international-business",
+      },
+    ],
     categoriesEyebrow: "Three clear ways to learn",
     categoriesTitle: "Choose your path",
     categoriesLede:
@@ -296,75 +343,65 @@ export const site = {
   },
   reviews: {
     title: "What students say",
-    lede: "Sample quotes for page layout only. They are not feedback from real REIB Institute students.",
-    note: "These quotes are placeholders for design. Replace them when the school has reviews it is allowed to publish.",
-    homeCount: 4,
-    items: [
-      {
-        id: "sample-online",
-        name: "Alex",
-        quote:
-          "I could pause the video and replay a section after work. The chapter order was easy to follow.",
-        detail: "63-hour online",
-        avatarSrc: "/images/classroom.jpg",
-      },
-      {
-        id: "sample-classroom",
-        name: "Jordan",
-        quote:
-          "A set classroom week was what I needed. Hearing the lesson again in the livestream section helped it stick.",
-        detail: "63-hour classroom",
-        avatarSrc: "/images/hero-study.jpg",
-      },
-      {
-        id: "sample-post",
-        name: "Sam",
-        quote:
-          "I finished the 45-hour course in the evenings, before my first renewal date.",
-        detail: "45-hour post-license",
-        avatarSrc: "/images/notebook.jpg",
-      },
-      {
-        id: "sample-ce",
-        name: "Riley",
-        quote:
-          "The 14-hour course listed the Core Law hours and the ethics hours up front.",
-        detail: "14-hour continuing education",
-        avatarSrc: "/images/bright-office.jpg",
-      },
-    ] satisfies Review[],
+    lede: "Authorized student feedback will be published here as it becomes available.",
+    note: "REIB Institute only posts reviews that students have authorized for public use.",
+    homeCount: 0,
+    items: [] as Review[],
   },
   about: {
-    title: "About us",
-    heroTitle: "Where education opens markets",
-    lede: `Florida real estate education in ${city}—with paths for licensing, renewal, and specialty learning.`,
+    title: "About REIB",
+    heroTitle: "Where Education Opens Markets",
+    lede: "Education that connects knowledge with opportunity — Florida real estate licensing and continuing education, with professional development and international business training available on demand.",
     heroImage: "/images/classroom.jpg",
     heroImageAlt: "Adult learners in a classroom session",
-    note: "Placeholder school story. Replace this page with the school's own description. Do not add a founding story, instructor names, or student results until the school provides them.",
+    note: "",
     paragraphs: [
-      `${schoolName} offers Florida sales associate and broker education for students in ${city}, along with specialty professional development and international business learning. The catalog follows the school fee schedule for pre-license, post-license, continuing education, reactivation, and broker Management.`,
-      "Formats include classroom, livestream, correspondence, and self-paced. REIB Institute is a Florida licensed school and an accredited international business institute.",
+      "REIB Institute was created to help professionals build meaningful careers through education that connects knowledge with opportunity. We offer Florida real estate licensing and continuing education, alongside professional development and international business training available on demand.",
+      "Our goal is to help you learn with confidence, grow with purpose and recognize opportunities beyond your familiar market.",
     ],
-    introLabel: "The institute",
-    introTitle: "Clear paths for every stage",
+    introLabel: "About REIB",
+    introTitle: "Education that connects knowledge with opportunity",
     introBody:
-      "REIB Institute focuses on practical Florida real estate education—published hour courses, flexible formats, and enrollment that opens on the partner site when you are ready.",
+      "REIB Institute was created to help professionals build meaningful careers through education that connects knowledge with opportunity. We offer Florida real estate licensing and continuing education, alongside professional development and international business training available on demand. Our goal is to help you learn with confidence, grow with purpose and recognize opportunities beyond your familiar market.",
     introImage: "/images/bright-office.jpg",
     introImageAlt: "Professionals collaborating in a bright office",
     highlights: [
       {
-        value: "63",
-        label: "Hour sales associate pre-license course",
+        value: "20+",
+        label: "Years of founder real estate industry experience",
       },
       {
-        value: "45",
-        label: "Hour post-license path after licensing",
+        value: "130+",
+        label: "Nationalities served through the founder’s career",
       },
       {
-        value: "14",
-        label: "Hour continuing education for renewals",
+        value: "3",
+        label: "Educational divisions supporting your next step",
+      },
+      {
+        value: "FL",
+        label: `DBPR licensed real estate school · ${dbprLicenseNumber}`,
       },
     ],
+    founder: {
+      label: "Founder",
+      title: "Why I Founded REIB Institute",
+      name: "Mona L. Cherkaoui",
+      role: "Founder, REIB Institute",
+      credentials:
+        "Florida Licensed Real Estate Broker & Instructor · Certified Cross-Cultural Trainer & International Business Strategist",
+      image: "/images/mona.png",
+      imageAlt: "Mona L. Cherkaoui, Founder of REIB Institute",
+      paragraphs: [
+        "After more than two decades in real estate and working with clients from over 130 nationalities, I’ve learned that talent and ambition alone are not always enough. Access to the right knowledge, skills and opportunities can make all the difference.",
+        "I have seen professionals obtain licenses without being adequately prepared to build a business. I’ve seen talented entrepreneurs struggle to enter new markets because they lacked cultural understanding. And I’ve seen capable individuals underestimate what they could achieve simply because no one showed them what was possible.",
+        "REIB Institute was created to help bridge those gaps — an educational institution that goes beyond teaching people what they need to know to pass an examination and prepares them for what comes afterward.",
+      ],
+      closing:
+        "Whatever your next professional ambition may be, we want to help you approach it with knowledge, confidence and a broader perspective.",
+      ctaLabel: "Become an Instructor",
+      ctaHref: "/instructors/apply",
+    },
     whyTitle: "Why students choose REIB Institute",
     whyLede:
       "Clear Florida hour paths, multiple study formats, and enrollment that opens on the partner course site.",
@@ -372,35 +409,35 @@ export const site = {
     valuesTitle: "Education that supports every stage",
     why: [
       {
-        title: "Flexible formats",
-        body: "Take the 63-hour course in a classroom, on livestream, or as self-paced study when work hours vary. Correspondence is also available for 14-hour CE.",
+        title: "Learn Your Way",
+        body: "Choose a format that fits your schedule — self-paced, livestream, classroom, or correspondence where available.",
       },
       {
-        title: "License and renewal paths",
-        body: "Pre-license, 45-hour post-license, 14-hour continuing education, reactivation, and broker courses — open a course page to see tuition by format.",
+        title: "Find Your Next Step",
+        body: "From your first license to broker education and renewal, we help you see the clear next course.",
       },
       {
-        title: "Transparent enrollment",
-        body: "This site explains courses and prices. Video, exams, and payment stay on the partner site after you choose Enroll.",
+        title: "Know Before You Enroll",
+        body: "See tuition, course requirements and available formats before you purchase.",
       },
       {
-        title: "Straight licensing guide",
-        body: "A plain walkthrough of DBPR steps—application, fingerprints, state exam, and broker activation—without legal advice claims.",
+        title: "Licensing Guidance",
+        body: "Understand the steps toward Florida licensure with a plain walkthrough of public DBPR requirements.",
       },
       {
-        title: "Local contact in Orlando",
-        body: `Call the office at ${phoneDisplay} before you pick a format or renewal course.`,
+        title: "Local Support",
+        body: `Connect with our Orlando-based school at ${phoneDisplay} when you need help choosing a path.`,
       },
       {
-        title: "Licensed and accredited",
-        body: "A Florida licensed school and an accredited international business institute—with equal opportunity employment.",
+        title: "Florida Licensed School",
+        body: `Florida real estate education from a licensed school. School License No. ${dbprLicenseNumber}.`,
       },
     ],
     facts: [
       { label: "City", value: city },
       { label: "Office phone", value: phoneDisplay },
       { label: "School", value: "Florida licensed" },
-      { label: "Institute", value: "Accredited international business" },
+      { label: "License", value: dbprLicenseNumber },
     ],
   },
   license: {
@@ -531,8 +568,8 @@ export const site = {
   contact: {
     title: "Contact",
     label: "Contact us",
-    heading: "General enquiry",
-    lede: "To help us direct your enquiry, please select a type below and share a few details.",
+    heading: "Send a message",
+    lede: "Choose a topic, share a few details, and we’ll help you find the right next step.",
     reachTitle: "Reach us",
     reachLede: "Call the office for course questions, formats, and next steps.",
     accessTitle: "Course access",
@@ -592,35 +629,95 @@ export const site = {
   terms: {
     title: "Terms of Use & Conditions of Enrollment",
     lede: "These Terms and Conditions govern your use of the REIB Institute website, educational programs, course materials and related services.",
-    note: `${operatingEntity} By accessing our services or enrolling in our programs, you agree to the applicable terms outlined below.`,
+    note: `${operatingEntity} By accessing our website or affirmatively accepting the applicable enrollment terms, you agree to the terms governing the relevant services. If you do not agree, do not purchase or access the services.`,
     sections: [
       {
-        heading: "Agreement to these terms",
-        body: "By browsing this website, requesting information, or enrolling in REIB Institute programs, you agree to these Terms of Use & Conditions of Enrollment and to related policies linked from this site, including the Refund & Cancellation Policy, Privacy Policy and Student Policies.",
+        heading: "1. Acceptance of Terms",
+        body: "REIB Institute is operated by LMJ International Consulting Group LLC, DBA Real Estate & International Business Institute. By accessing our website or affirmatively accepting the applicable enrollment terms, you agree to the terms governing the relevant services. If you do not agree, do not purchase or access the services.",
       },
       {
-        heading: "Programs and services",
-        body: "REIB Institute offers Florida real estate education, specialty education, international business training and related educational services. Course pages describe formats, hours, requirements and tuition. Completing a course does not guarantee examination success, professional licensing, employment or financial results. Licensing decisions belong to DBPR and other applicable authorities.",
+        heading: "2. Scope of Services",
+        body: "Programs may include Florida real estate licensing, post-licensing, continuing education and reactivation; professional development; international business; leadership, sales and negotiation; corporate training and digital resources. Availability, approvals, eligibility and delivery formats vary. Enrollment, video access, exams, student accounts and payment may be completed through authorized educational technology providers such as Class Made Easy.",
       },
       {
-        heading: "Enrollment and partner platform",
-        body: "Enrollment, video access, exams, student accounts and payment may be completed through authorized educational technology providers such as Class Made Easy. When you enroll through a partner platform, that platform’s terms, privacy practices and checkout acknowledgments also apply.",
+        heading: "3. Tuition and No-Refund Policy",
+        body: "ALL SALES ARE FINAL. Course purchases, registration fees and educational program fees are non-refundable except where required by applicable law or expressly provided in a written enrollment agreement. Subject to law, change of mind, scheduling conflicts, incorrect selection, nonattendance, noncompletion, exam failure, missed deadlines and access expiration do not entitle students to refunds, credits or exchanges. See the Refund & Cancellation Policy.",
       },
       {
-        heading: "Tuition, fees and refunds",
-        body: "Listed tuition and fees should be confirmed at checkout. All sales are final except where required by applicable law or expressly stated in a written enrollment agreement. See the Refund & Cancellation Policy for details.",
+        heading: "4. Student Responsibility",
+        body: "Students must verify licensing status, eligibility, deadlines, prerequisites, course selection and disclosed technical requirements. General guidance does not replace confirmation with the appropriate regulatory authority.",
       },
       {
-        heading: "Student conduct and academic integrity",
-        body: "Students must complete coursework honestly, respect instructors and classmates, and follow applicable laws and school policies. Misconduct may result in removal from a course without refund where permitted by law.",
+        heading: "5. Course Access and Expiration",
+        body: "Access is limited to the disclosed enrollment period. Lifetime access is not implied. Extensions or re-enrollment may require disclosed fees and approval. Enrollment is personal and may not be transferred or shared without written authorization.",
       },
       {
-        heading: "Intellectual property",
-        body: "Course materials, branding and website content are protected by intellectual property laws. Students receive a limited license for personal educational use and may not copy, share, resell or publicly distribute materials without written permission.",
+        heading: "6. Rescheduling and Nonattendance",
+        body: "Transfers, extensions and rescheduling are subject to availability, written approval, applicable regulations and disclosed fees. Nonattendance or partial attendance does not entitle students to a refund except as required by law.",
       },
       {
-        heading: "School standing",
-        body: `${credentialsLine} ${operatingEntity}`,
+        heading: "7. Institute Changes and Cancellations",
+        body: "We may reasonably modify instructors, schedules, facilities or delivery arrangements where legally permitted. If a program is canceled, an alternative or appropriate remedy may be offered. Refunds will be provided when required by law or the enrollment agreement.",
+      },
+      {
+        heading: "8. Academic Integrity",
+        body: "Students must meet attendance, participation, identity verification and assessment requirements. Cheating, impersonation, account sharing, falsification, circumvention of timers and unauthorized automated completion are prohibited. Documented misconduct may result in suspension, invalidation of improperly completed work or regulatory reporting, subject to applicable law.",
+      },
+      {
+        heading: "9. Intellectual Property",
+        body: "Materials remain the property of the Institute or respective owners and licensors. Enrollment grants limited personal, nonexclusive, nontransferable learning access. Unauthorized recording, copying, distribution, resale, translation, adaptation, commercial exploitation, AI uploads and use of protected materials in competing courses are prohibited, subject to legally protected uses and accommodations.",
+      },
+      {
+        heading: "10. Student Conduct",
+        body: "Harassment, discrimination, threats, disruption and unauthorized solicitation are prohibited. Reasonable disciplinary procedures apply. Lawful criticism and legitimate complaints remain protected.",
+      },
+      {
+        heading: "11. No Guarantee",
+        body: "Enrollment does not guarantee examination passage, licensing, renewal, employment, income, sales, investment success or foreign credential recognition. The Institute does not offer compensation conditioned on failure to pass the Florida state real estate licensing examination.",
+      },
+      {
+        heading: "12. Certificates and Reporting",
+        body: "Certificates and credits are issued after applicable requirements are satisfied. Students must provide accurate information. The Institute will comply with required reporting timelines and is not responsible for delays solely attributable to external agencies or inaccurate student information.",
+      },
+      {
+        heading: "13. Educational Information",
+        body: "Materials are educational and do not constitute individualized legal, tax, financial, investment, immigration or other regulated advice. Verify current requirements and consult qualified professionals.",
+      },
+      {
+        heading: "14. Technology and Third Parties",
+        body: "Students must maintain disclosed technical requirements. Third-party learning, payment and video services may have separate terms. Material technical failures preventing delivery will be addressed with appropriate remedies under applicable law.",
+      },
+      {
+        heading: "15. Payments and Disputes",
+        body: "Use authorized payment methods and accurate billing information. Prices and fees are disclosed before purchase. Discounts are not retroactive unless authorized. The Institute may contest unsupported or fraudulent disputes using transaction and participation records. Lawful chargeback rights are preserved.",
+      },
+      {
+        heading: "16. Limitation of Liability",
+        body: "To the maximum extent permitted by law, the Institute and its representatives are not liable for indirect, incidental, special or consequential damages; aggregate liability for a purchase is limited to the amount paid where legally permitted. Nonwaivable liability, fraud, intentional misconduct and mandatory consumer protections are excluded from these limitations.",
+      },
+      {
+        heading: "17. Indemnification",
+        body: "To the extent permitted by law, users agree to hold the Institute harmless against third-party claims and reasonable legal expenses arising from their unlawful conduct, infringement, fraud or material misuse. This does not cover the Institute’s own unlawful conduct or nontransferable liability.",
+      },
+      {
+        heading: "18. Privacy and Records",
+        body: "Personal information and educational records are handled under our Privacy Policy and applicable law. Necessary information may be shared with regulators and authorized service providers.",
+      },
+      {
+        heading: "19. Events Beyond Reasonable Control",
+        body: "The Institute is not responsible for delays beyond its reasonable control and will make reasonable efforts to resume services or provide alternatives. Mandatory refund and consumer rights remain intact.",
+      },
+      {
+        heading: "20. Governing Law and Disputes",
+        body: "Florida law applies subject to federal law and mandatory consumer protections. Good-faith written resolution is encouraged. Where legally permitted, disputes shall be brought in a competent court in Orange County, Florida. Regulatory complaints and protected remedies remain available.",
+      },
+      {
+        heading: "21. Modifications and Severability",
+        body: "Material changes apply prospectively and do not diminish prior contractual or statutory rights. Unenforceable provisions do not invalidate remaining provisions where legally permitted. Mandatory laws and enrollment requirements control conflicts.",
+      },
+      {
+        heading: "22. Contact",
+        body: `Questions may be submitted through Contact Us. ${operatingEntity}, Orlando, Florida, USA. ${credentialsLine}`,
       },
     ],
   },
@@ -646,7 +743,7 @@ export const site = {
       },
       {
         heading: "Transfers and Rescheduling",
-        body: "Course transfers, extensions and rescheduling are subject to written approval, availability, applicable regulations and administrative fees disclosed to the student. Enrollment is personal and may not be transferred to another individual without prior written authorization.",
+        body: "Course transfers, extensions and rescheduling are subject to written approval, availability, applicable regulations and administrative fees disclosed to the student. Enrollment is personal and may not be transferred to another individual without prior written authorization. Promotional purchases follow the same policy unless otherwise stated.",
       },
       {
         heading: "Institute Cancellations",
@@ -654,7 +751,7 @@ export const site = {
       },
       {
         heading: "Consumer Rights",
-        body: "Nothing in this policy limits mandatory consumer protection, refund or cancellation rights established by applicable law.",
+        body: "Nothing in this policy limits mandatory consumer protection, refund or cancellation rights established by applicable law. Students are encouraged to contact the Institute about billing concerns. Lawful payment disputes remain preserved.",
       },
     ],
   },
@@ -664,27 +761,79 @@ export const site = {
     sections: [
       {
         heading: "Academic Integrity & Student Conduct",
-        body: "Students are expected to complete all coursework, assessments and examinations honestly and independently unless collaboration is expressly allowed. Cheating, plagiarism, unauthorized sharing of exam content, harassment and disruptive conduct are prohibited. REIB Institute may investigate suspected violations and apply remedies allowed by law and the enrollment agreement, including removal from a course.",
+        body: "Students must participate honestly and respectfully. Cheating, impersonation, falsification, account sharing, bypassing timers, unauthorized AI completion, exam copying, harassment, discrimination, threats, disruption, solicitation and unauthorized system access are prohibited. Depending on severity, documented violations may lead to warning, suspension, invalidation of improperly completed work, removal or appropriate regulatory reporting. The Institute will provide reasonable notice and opportunity to respond. Tuition forfeiture is subject to law. Legitimate complaints and lawful criticism are protected.",
       },
       {
         heading: "Attendance & Course Completion",
-        body: "Students must meet attendance, participation and completion requirements disclosed for each course and delivery format. Live sessions may have attendance rules required for credit. Certificates or completion records are issued only after disclosed requirements are met.",
+        body: "Students must satisfy disclosed attendance, participation, assessment and identity requirements. Certificates and regulatory credits are issued only when applicable requirements are met. Provide accurate license information and complete courses before regulatory deadlines.",
       },
       {
         heading: "Course Access & Expiration",
-        body: "Digital course access is available for the period disclosed at enrollment or in the course materials. Access may expire automatically. Extensions, if offered, require written approval and may involve administrative fees. Failure to complete a course before access expires does not create a refund right except where required by law.",
+        body: "Access is limited to the disclosed enrollment period. Extensions, transfers and re-enrollment require approval and may involve disclosed fees. No lifetime access is implied.",
       },
       {
         heading: "Intellectual Property & Copyright",
-        body: "All REIB Institute course content, media, assessments and branding remain the property of REIB Institute or its licensors. Students may use materials only for personal educational purposes during the access period and may not reproduce, distribute, record, upload or commercialize materials without prior written authorization.",
+        body: "Institute-owned curricula, presentations, recordings, assessments, trademarks and digital resources remain the property of LMJ International Consulting Group LLC; third-party materials remain with their owners. Personal learning access does not transfer ownership. Unauthorized copying, recording, resale, distribution, translation, commercial use, AI uploads or training, removal of copyright notices and false affiliation are prohibited subject to lawful uses and accommodations.",
       },
       {
         heading: "Student Complaints & Appeals",
-        body: "Students who have a concern about instruction, grading, access or school services should contact the school through the Contact Us page with relevant details. REIB Institute will review complaints in good faith and respond within a reasonable time. Regulatory complaints related to Florida real estate education may also be directed to the appropriate state authority where applicable.",
+        body: "Submit concerns in writing with name, contact details, course, dates, supporting documentation and requested resolution through Contact Us. The Institute will review evidence and applicable requirements. Appeals should identify grounds and supporting information; where practicable, an independent reviewer will consider them. Regulatory complaints and lawful remedies remain available. Unlawful retaliation is prohibited.",
       },
       {
         heading: "Accessibility & Accommodations",
-        body: "REIB Institute aims to provide accessible educational experiences. Students who need reasonable accommodations should contact the school before or as early as possible during enrollment, describe the requested accommodation and provide supporting documentation when appropriate. Accommodation decisions follow applicable law and the practical limits of each course format.",
+        body: "The Institute is committed to equal access. Contact us as early as possible for reasonable accommodations. Requests are evaluated individually; supporting information may be requested where lawful. Late requests are not automatically denied. Essential regulatory requirements cannot be waived. Accommodation information is handled confidentially as required by law.",
+      },
+    ],
+  },
+  enrollmentAgreement: {
+    title: "Student Enrollment Agreement",
+    lede: "These enrollment conditions apply when you register for a REIB Institute course. Course-specific disclosures appear at checkout. Affirmative acceptance is also required in the Class Made Easy payment flow.",
+    note: "My electronic acceptance constitutes agreement to these conditions to the extent permitted by law. Nothing waives mandatory statutory or regulatory protections.",
+    sections: [
+      {
+        heading: "Enrollment acknowledgments",
+        body: "By enrolling, I confirm each of the following:",
+        items: [
+          "I have reviewed the course description, format, tuition, access period and prerequisites.",
+          "I am responsible for selecting the appropriate course and verifying licensing requirements.",
+          "I understand purchases are final and non-refundable except where required by law or expressly stated in this agreement.",
+          "I understand enrollment does not guarantee examination success, licensing, employment or financial outcomes.",
+          "I agree to complete required coursework, examinations, attendance and identity verification.",
+          "I understand access is limited to the disclosed enrollment period.",
+          "I will not share credentials, transfer enrollment or allow another person to complete my work.",
+          "I acknowledge intellectual property restrictions, subject to lawful uses.",
+          "I agree to professional conduct and academic integrity standards.",
+          "I acknowledge required educational recordkeeping and regulatory reporting.",
+          "I understand documented misconduct may result in disciplinary action or invalidation of improperly completed work.",
+          "I have reviewed the Terms, Refund Policy, Privacy Policy and Student Policies.",
+        ],
+      },
+    ],
+  },
+  cookies: {
+    title: "Cookie Policy",
+    lede: "How this website uses cookies and similar technologies.",
+    note: "This policy reflects the current marketing site. It will be updated if analytics or marketing cookies are added later.",
+    sections: [
+      {
+        heading: "Essential cookies",
+        body: "This marketing site may use essential cookies or similar technologies needed for security, basic functionality and load balancing. These are necessary to operate the site.",
+      },
+      {
+        heading: "Analytics and marketing cookies",
+        body: "We do not currently load third-party advertising or analytics trackers on this marketing site. If that changes, this policy will be updated and, where required, consent controls will be provided.",
+      },
+      {
+        heading: "Third-party platforms",
+        body: "When you leave this site for student login, enrollment or payment on Class Made Easy or other authorized providers, those platforms may use their own cookies and tracking under their policies.",
+      },
+      {
+        heading: "Browser controls",
+        body: "You may manage cookies through your browser settings. Blocking essential cookies may affect site functionality. See also our Privacy Policy.",
+      },
+      {
+        heading: "Contact",
+        body: "Questions about cookies or privacy may be submitted through the Contact Us page.",
       },
     ],
   },

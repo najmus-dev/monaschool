@@ -43,7 +43,7 @@ export function HomeQuestions() {
   return (
     <section ref={rootRef} className="relative isolate overflow-hidden">
       <Image
-        src="/images/leo-cussen-footer-chat-supervisor.webp"
+        src="/images/classroom.jpg"
         alt=""
         fill
         sizes="100vw"
@@ -52,12 +52,18 @@ export function HomeQuestions() {
       <div className="absolute inset-0 bg-[#001830]/55" aria-hidden />
 
       <div className="relative mx-auto flex min-h-[18rem] max-w-[90rem] flex-col items-center justify-center px-4 py-16 text-center sm:min-h-[24rem] sm:px-6 sm:py-20 md:min-h-[26rem] md:py-24">
+        <h2
+          data-questions-copy
+          className="max-w-[18ch] font-sans text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.5rem]"
+        >
+          Not Sure Which Course You Need?
+        </h2>
         <p
           data-questions-copy
-          className="max-w-[38rem] text-[1.05rem] font-medium leading-[1.65] text-white sm:text-[1.125rem] sm:leading-[1.7]"
+          className="mt-4 max-w-[38rem] text-[1.05rem] font-medium leading-[1.65] text-white/90 sm:text-[1.125rem] sm:leading-[1.7]"
         >
-          Our team is here to help. Call the school or send a message to get the
-          answers you need.
+          Tell us where you are in your career and what you want to achieve.
+          We’ll help you find the right next step.
         </p>
         <div
           data-questions-copy

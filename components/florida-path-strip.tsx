@@ -8,7 +8,7 @@ const paths = [
   },
   {
     title: "Take The Next Step",
-    body: "Become a broker, then finish both 30-hour post-license modules.",
+    body: "Become a broker, finish post-license modules, prep for the exam, or shop materials.",
     href: "/florida-real-estate#become-broker",
   },
   {

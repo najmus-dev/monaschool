@@ -17,18 +17,48 @@ const pdImages: Record<string, string> = {
   "reo-default-real-estate": "/images/pd-reo-default.jpg",
 };
 
+/** Unique Florida / product card imagery — one image per slug. */
+const floridaImages: Record<string, string> = {
+  "sales-pre-license": "/images/contact-home.jpg",
+  "broker-pre-license": "/images/fl-card-broker.jpg",
+  "sales-post-license": "/images/fl-card-coastal.jpg",
+  "continuing-education": "/images/hero-banner.jpg",
+  "core-law": "/images/fl-card-law.jpg",
+  "ethics-business-practices": "/images/fl-card-ethics.jpg",
+  "reactivation": "/images/fl-card-reactivation.jpg",
+  "broker-post-license-management": "/images/classroom.jpg",
+  "broker-post-license-investment": "/images/pd-geopolitics-invest.jpg",
+  "ultimate-real-estate-exam-prep": "/images/hero-study.jpg",
+  "smart-pill-real-estate-exam-prep": "/images/path-renew-study.jpg",
+  "real-estate-flashcards": "/images/books.jpg",
+  "mutual-recognition-exam-prep": "/images/florida-skyline.jpg",
+  "sales-associate-pre-license-textbook": "/images/fl-card-license.jpg",
+  "sales-associate-post-license-textbook": "/images/path-earn-home.jpg",
+  "continuing-education-textbook": "/images/courses-band.jpg",
+  "mutual-recognition-textbook": "/images/keys-home.jpg",
+  "reactivation-textbook": "/images/hero-open-home.jpg",
+  "sales-associate-exam-prep-manual": "/images/license-desk.jpg",
+};
+
+function imageForSlug(course: Course) {
+  return pdImages[course.slug] ?? floridaImages[course.slug] ?? null;
+}
+
 /** Prefer real-estate relevant photography by topic / slug. */
 export function heroImageForCourse(course: Course) {
-  const pd = pdImages[course.slug];
-  if (pd) return pd;
+  const mapped = imageForSlug(course);
+  if (mapped) return mapped;
 
   const topic = course.floridaTopic;
   if (topic === "get-license") return "/images/contact-home.jpg";
   if (topic === "become-broker") return "/images/fl-card-broker.jpg";
-  if (topic === "sales-post-license") return "/images/courses-band.jpg";
+  if (topic === "sales-post-license") return "/images/fl-card-coastal.jpg";
   if (topic === "broker-post-license") return "/images/fl-card-office.jpg";
   if (topic === "continuing-education") return "/images/hero-banner.jpg";
   if (topic === "reactivation") return "/images/fl-card-reactivation.jpg";
+  if (topic === "exam-prep") return "/images/hero-study.jpg";
+  if (topic === "mutual-recognition") return "/images/florida-skyline.jpg";
+  if (topic === "bookstore") return "/images/books.jpg";
   if (course.categoryIds.includes("professional-development")) {
     return "/images/pd-category-hero.jpg";
   }
@@ -39,32 +69,8 @@ export function heroImageForCourse(course: Course) {
 }
 
 export function sideImageForCourse(course: Course) {
-  const pd = pdImages[course.slug];
-  if (pd) return pd;
-
-  switch (course.slug) {
-    case "sales-pre-license":
-      return "/images/contact-home.jpg";
-    case "broker-pre-license":
-      return "/images/fl-card-broker.jpg";
-    case "sales-post-license":
-      return "/images/fl-card-coastal.jpg";
-    case "continuing-education":
-      return "/images/hero-banner.jpg";
-    case "core-law":
-      return "/images/fl-card-law.jpg";
-    case "ethics-business-practices":
-      return "/images/fl-card-ethics.jpg";
-    case "reactivation":
-      return "/images/fl-card-reactivation.jpg";
-    case "broker-post-license-management":
-    case "broker-post-license-investment":
-      return "/images/fl-card-office.jpg";
-    case "exam-prep":
-      return "/images/courses-band.jpg";
-    default:
-      break;
-  }
+  const mapped = imageForSlug(course);
+  if (mapped) return mapped;
 
   const topic = course.floridaTopic;
   if (topic === "get-license") return "/images/contact-home.jpg";
@@ -72,7 +78,10 @@ export function sideImageForCourse(course: Course) {
   if (topic === "continuing-education") return "/images/hero-banner.jpg";
   if (topic === "sales-post-license") return "/images/fl-card-coastal.jpg";
   if (topic === "broker-post-license") return "/images/fl-card-office.jpg";
-  if (topic === "reactivation") return "/images/hero-open-home.jpg";
+  if (topic === "reactivation") return "/images/fl-card-reactivation.jpg";
+  if (topic === "exam-prep") return "/images/hero-study.jpg";
+  if (topic === "mutual-recognition") return "/images/florida-skyline.jpg";
+  if (topic === "bookstore") return "/images/notebook.jpg";
   if (course.categoryIds.includes("professional-development")) {
     return "/images/pd-category-hero.jpg";
   }

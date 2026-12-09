@@ -1,0 +1,102 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRef } from "react";
+import { site } from "@/content/site";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+
+function SectionMark() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+      <path d="M0 0H12L0 12V0Z" fill="#C08430" />
+    </svg>
+  );
+}
+
+export function AboutFounder() {
+  const copy = site.about.founder;
+  const rootRef = useRef<HTMLElement>(null);
+  useScrollReveal(rootRef, { stagger: 0.08 });
+
+  return (
+    <section ref={rootRef} id="founder" className="scroll-mt-28 bg-white">
+      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-stretch gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-x-16 lg:px-8 lg:py-24">
+        <div
+          data-reveal
+          className="relative min-h-[22rem] overflow-hidden rounded-[var(--radius-media)] sm:min-h-[26rem] lg:min-h-0 lg:h-full"
+        >
+          <Image
+            src={copy.image}
+            alt={copy.imageAlt}
+            fill
+            sizes="(min-width: 1024px) 38vw, 90vw"
+            className="object-cover object-[center_18%]"
+          />
+        </div>
+
+        <div className="flex min-w-0 max-w-[40rem] flex-col justify-center">
+          <div data-reveal className="flex items-center gap-2.5">
+            <SectionMark />
+            <p className="text-[0.8rem] font-bold uppercase tracking-[0.12em] text-black">
+              {copy.label}
+            </p>
+          </div>
+
+          <h2
+            data-reveal
+            className="mt-5 font-sans text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-black sm:text-[2.45rem]"
+          >
+            {copy.title}
+          </h2>
+
+          <div data-reveal className="mt-5 space-y-1">
+            <p className="font-sans text-[1.15rem] font-bold text-[#001830]">
+              {copy.name}
+            </p>
+            <p className="text-[0.98rem] font-semibold text-[#C08430]">
+              {copy.role}
+            </p>
+            <p className="text-[0.92rem] leading-6 text-[#5A6B7A]">
+              {copy.credentials}
+            </p>
+          </div>
+
+          <div className="mt-6 space-y-4">
+            {copy.paragraphs.map((paragraph) => (
+              <p
+                key={paragraph.slice(0, 48)}
+                data-reveal
+                className="text-[1.02rem] leading-7 text-[#445566]"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+
+          <p
+            data-reveal
+            className="mt-6 text-[1.05rem] font-medium leading-7 text-[#001830]"
+          >
+            {copy.closing}
+          </p>
+
+          <div data-reveal className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={copy.ctaHref}
+              className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
+            >
+              {copy.ctaLabel}
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex h-11 items-center rounded-[var(--radius-control)] border border-[#001830]/20 bg-white px-5 text-[0.88rem] font-bold text-[#001830] transition-colors hover:border-[#001830] hover:bg-[#F8F5F0]"
+            >
+              Talk to Our Team
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

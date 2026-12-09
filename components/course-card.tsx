@@ -54,39 +54,30 @@ export function CourseCard({
         </p>
       </div>
 
-      <div className="relative mt-auto overflow-hidden border-t border-[#e2eaf1]">
-        <div className="flex items-end justify-between gap-4 px-6 py-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full sm:px-7">
-          <p className="min-w-0 font-sans leading-none text-[#001830]">
-            {hoursValue ? (
-              <>
-                <span className="text-[1.25rem] font-extrabold tracking-[-0.02em]">
-                  {hoursValue}
-                </span>
-                <span className="ml-1.5 text-[0.86rem] font-semibold">hrs</span>
-              </>
-            ) : (
-              <span className="text-[0.92rem] font-semibold">
-                {course.hoursLabel}
+      <div className="mt-auto flex items-end justify-between gap-4 border-t border-[#e2eaf1] px-6 py-4 sm:px-7">
+        <p className="min-w-0 font-sans leading-none text-[#001830]">
+          {hoursValue ? (
+            <>
+              <span className="text-[1.25rem] font-extrabold tracking-[-0.02em]">
+                {hoursValue}
               </span>
-            )}
-          </p>
-          <p className="shrink-0 font-sans text-[0.88rem] font-semibold text-[#5A6B7A]">
-            {site.ui.chooseFormat}
-          </p>
-        </div>
-
-        <div
-          className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center bg-[#002448] px-6 py-4 text-center font-sans text-[0.92rem] font-bold text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 sm:px-7"
-          aria-hidden
-        >
-          {site.ui.chooseFormat}
-        </div>
+              <span className="ml-1.5 text-[0.86rem] font-semibold">hrs</span>
+            </>
+          ) : (
+            <span className="text-[0.92rem] font-semibold">
+              {course.hoursLabel}
+            </span>
+          )}
+        </p>
+        <p className="shrink-0 font-sans text-[0.88rem] font-semibold text-[#002448] transition-colors group-hover:text-[#C08430]">
+          {site.ui.viewCourse}
+        </p>
       </div>
 
       <Link
         href={`/courses/${course.slug}#formats`}
         className="absolute inset-0 z-20"
-        aria-label={`${site.ui.chooseFormat}: ${course.title}`}
+        aria-label={`${site.ui.viewCourse}: ${course.title}`}
       />
     </article>
   );

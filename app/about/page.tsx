@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AboutFounder } from "@/components/about-founder";
 import { AboutHero } from "@/components/about-hero";
 import { AboutIntro } from "@/components/about-intro";
 import { AboutValues } from "@/components/about-values";
@@ -23,6 +24,7 @@ export default function AboutPage() {
     <>
       <AboutHero />
       <AboutIntro />
+      <AboutFounder />
       <AboutValues />
       <HomeConnect />
       <HomeQuestions />

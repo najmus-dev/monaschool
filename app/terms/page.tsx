@@ -36,6 +36,10 @@ export default function TermsPage() {
                 { href: "/refund", label: "Refund & Cancellation" },
                 { href: "/privacy", label: "Privacy Policy" },
                 { href: "/student-policies", label: "Student Policies" },
+                {
+                  href: "/enrollment-agreement",
+                  label: "Enrollment Agreement",
+                },
                 { href: "/contact", label: "Contact Us" },
               ]}
             />
