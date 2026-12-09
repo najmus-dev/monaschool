@@ -54,8 +54,7 @@ export type Review = {
 
 const phoneDisplay = "(407) 574-5920";
 const phoneTel = "+14075745920";
-/** Empty until the school provides a public inbox. Do not show placeholder emails. */
-const email = "";
+const email = "admin@reibinstitute.com";
 const schoolName = "Real Estate & International Business Institute";
 const schoolShortName = "REIB Institute";
 const city = "Orlando";
@@ -203,12 +202,12 @@ export const site = {
       message: "Message",
       messageHint: "Say which course you are asking about.",
       messageError: "Enter a few words so the school knows what you need.",
-      submit: "Prepare message",
+      submit: "Send message",
       summary: "Check the highlighted fields.",
-      readyTitle: "Message ready",
-      readyBody: email
-        ? "Nothing is stored on this website. Open your email app to send the draft."
-        : `Nothing is stored on this website. Call the office at ${phoneDisplay} with these details.`,
+      readyTitle: "Message sent",
+      readyBody: `Thanks — your message was sent to ${schoolShortName}. We will reply to the email you provided.`,
+      readyError:
+        "We could not send your message right now. Please try again, or call the school.",
       subject: `Question for ${schoolName}`,
       interest: "I am interested in",
       interestHint: "Pick the closest option so the school can route your note.",

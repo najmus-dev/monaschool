@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowSquareOutIcon } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
@@ -43,8 +42,8 @@ export function ContactForm({
   const messageRef = useRef<HTMLTextAreaElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [summary, setSummary] = useState("");
-  const [draft, setDraft] = useState<string | null>(null);
-  const [mailto, setMailto] = useState("");
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -57,6 +56,7 @@ export function ContactForm({
   const [teachingProfile, setTeachingProfile] = useState("");
   const [message, setMessage] = useState("");
   const [agreed, setAgreed] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   useEffect(() => {
     if (lockedInterest) {
@@ -121,7 +121,7 @@ export function ContactForm({
     interest === "instructors" || interest === "teaching-partnership";
   const interestLocked = Boolean(lockedInterest);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextName = name.trim();
     const nextEmail = email.trim();
@@ -175,7 +175,6 @@ export function ContactForm({
 
     if (Object.keys(nextErrors).length > 0) {
       setSummary(copy.summary);
-      setDraft(null);
       if (nextErrors.interest) interestRef.current?.focus();
       else if (nextErrors.name) nameRef.current?.focus();
       else if (nextErrors.email) emailRef.current?.focus();
@@ -192,39 +191,49 @@ export function ContactForm({
       copy.teachingFocusOptions.find((option) => option.value === nextFocus)
         ?.label ?? nextFocus;
 
-    const body = [
-      `Name: ${nextName}`,
-      `Email: ${nextEmail}`,
-      nextPhone ? `Phone: ${nextPhone}` : "",
-      `Interest: ${interestLabel}`,
-      needsOrg ? `Organization: ${nextOrg}` : "",
-      needsOrg && groupSize.trim()
-        ? `Approximate group size: ${groupSize.trim()}`
-        : "",
-      needsTeaching ? `Teaching focus: ${focusLabel}` : "",
-      needsTeaching ? `Experience: ${nextExperience}` : "",
-      needsTeaching ? `Credentials: ${nextCredentials}` : "",
-      needsTeaching && nextProfile ? `Profile: ${nextProfile}` : "",
-      "",
-      nextMessage,
-    ]
-      .filter((line) => line !== "")
-      .join("\n");
-
     setSummary("");
-    setDraft(body);
-    setMailto(
-      site.school.email
-        ? `mailto:${site.school.email}?subject=${encodeURIComponent(
-            needsTeaching
-              ? `Instructor application — ${site.school.name}`
-              : copy.subject,
-          )}&body=${encodeURIComponent(body)}`
-        : "",
-    );
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: needsTeaching ? "instructor" : "contact",
+          name: nextName,
+          email: nextEmail,
+          phone: nextPhone,
+          interest: interestLabel,
+          organization: needsOrg ? nextOrg : undefined,
+          groupSize: needsOrg ? groupSize.trim() : undefined,
+          teachingFocus: needsTeaching ? focusLabel : undefined,
+          teachingExperience: needsTeaching ? nextExperience : undefined,
+          teachingCredentials: needsTeaching ? nextCredentials : undefined,
+          teachingProfile: needsTeaching ? nextProfile : undefined,
+          message: nextMessage,
+          consent: true,
+          companyWebsite: honeypot,
+        }),
+      });
+
+      const result = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setSummary(result.error || copy.readyError);
+        return;
+      }
+
+      setSent(true);
+    } catch {
+      setSummary(copy.readyError);
+    } finally {
+      setSending(false);
+    }
   }
 
-  if (draft) {
+  if (sent) {
     return (
       <div className="w-full text-left">
         <h2 className="font-sans text-[1.5rem] font-bold text-black">
@@ -233,40 +242,26 @@ export function ContactForm({
         <p className="mt-3 text-[0.95rem] leading-7 text-black/65">
           {copy.readyBody}
         </p>
-        <pre className="mt-5 overflow-x-auto whitespace-pre-wrap border border-[#cfc9bf] bg-white p-4 text-sm leading-6 text-black">
-          {draft}
-        </pre>
         <div className="mt-5 flex flex-wrap gap-3">
-          {mailto ? (
-            <a
-              href={mailto}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
-            >
-              {site.ui.openEmail}
-              <ArrowSquareOutIcon size={16} weight="bold" aria-hidden />
-            </a>
-          ) : (
-            <a
-              href={`tel:${site.school.phoneTel}`}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
-            >
-              Call {site.school.phoneDisplay}
-            </a>
-          )}
-          <button
-            type="button"
-            className="inline-flex h-10 items-center rounded-full border border-black px-5 text-[0.88rem] font-bold text-black transition-colors hover:bg-black hover:text-white"
-            onClick={() => setDraft(null)}
+          <a
+            href={`mailto:${site.school.email}`}
+            className="inline-flex h-10 items-center rounded-full bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
           >
-            {site.ui.editMessage}
-          </button>
+            {site.school.email}
+          </a>
+          <a
+            href={`tel:${site.school.phoneTel}`}
+            className="inline-flex h-10 items-center rounded-full border border-black px-5 text-[0.88rem] font-bold text-black transition-colors hover:bg-black hover:text-white"
+          >
+            Call {site.school.phoneDisplay}
+          </a>
         </div>
       </div>
     );
   }
 
   return (
-    <form className="grid w-full gap-4" onSubmit={onSubmit} noValidate>
+    <form className="relative grid w-full gap-4" onSubmit={onSubmit} noValidate>
       {summary ? (
         <p role="alert" className="text-sm font-semibold text-red-700">
           {summary}
@@ -548,6 +543,19 @@ export function ContactForm({
         ) : null}
       </div>
 
+      <div className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden" aria-hidden>
+        <label htmlFor="companyWebsite">Company website</label>
+        <input
+          id="companyWebsite"
+          name="companyWebsite"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </div>
+
       <div className="mt-1">
         <p className={labelClass}>Consent</p>
         <label className="flex items-start gap-2.5 text-[0.9rem] leading-6 text-[#222222]">
@@ -578,9 +586,10 @@ export function ContactForm({
       <div className="pt-2">
         <button
           type="submit"
-          className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.9rem] font-bold text-white transition-colors hover:bg-black"
+          disabled={sending}
+          className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.9rem] font-bold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Submit
+          {sending ? "Sending…" : copy.submit}
         </button>
       </div>
     </form>

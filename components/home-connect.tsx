@@ -35,8 +35,9 @@ export function HomeConnect() {
   const [interest, setInterest] = useState("");
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
-  const [draftReady, setDraftReady] = useState(false);
-  const [mailto, setMailto] = useState("");
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
 
   useGSAP(
     () => {
@@ -84,9 +85,8 @@ export function HomeConnect() {
     { scope: rootRef },
   );
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setDraftReady(false);
     setError("");
 
     if (!firstName.trim() || !lastName.trim() || !email.trim() || !interest) {
@@ -103,23 +103,37 @@ export function HomeConnect() {
       signupOptions.find((option) => option.value === interest)?.label ??
       interest;
 
-    const body = [
-      `First name: ${firstName.trim()}`,
-      `Last name: ${lastName.trim()}`,
-      `Email: ${email.trim()}`,
-      `Sign up option: ${interestLabel}`,
-      "",
-      "Please add me to school updates.",
-    ].join("\n");
+    setSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "newsletter",
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          interest: interestLabel,
+          consent: true,
+          companyWebsite: honeypot,
+        }),
+      });
 
-    const href = site.school.email
-      ? `mailto:${site.school.email}?subject=${encodeURIComponent(
-          "Stay connected signup",
-        )}&body=${encodeURIComponent(body)}`
-      : `tel:${site.school.phoneTel}`;
+      const result = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
 
-    setMailto(href);
-    setDraftReady(true);
+      if (!response.ok) {
+        setError(result.error || site.ui.form.readyError);
+        return;
+      }
+
+      setSent(true);
+    } catch {
+      setError(site.ui.form.readyError);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -175,10 +189,25 @@ export function HomeConnect() {
 
           <form
             data-connect-copy
-            className="mt-8 w-full"
+            className="relative mt-8 w-full"
             onSubmit={onSubmit}
             noValidate
           >
+            <div
+              className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden"
+              aria-hidden
+            >
+              <label htmlFor="connect-company-website">Company website</label>
+              <input
+                id="connect-company-website"
+                name="companyWebsite"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(event) => setHoneypot(event.target.value)}
+              />
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
               <div>
                 <label htmlFor="connect-first-name" className={labelClass}>
@@ -284,39 +313,20 @@ export function HomeConnect() {
               </p>
             ) : null}
 
-            {draftReady ? (
+            {sent ? (
               <p className="mt-4 text-sm leading-6 text-black/70">
-                {site.school.email ? (
-                  <>
-                    Your message is ready.{" "}
-                    <a
-                      href={mailto}
-                      className="font-semibold text-black underline underline-offset-2"
-                    >
-                      Open your email app
-                    </a>{" "}
-                    to send it to {site.school.email}.
-                  </>
-                ) : (
-                  <>
-                    Thanks — your details are ready.{" "}
-                    <a
-                      href={mailto}
-                      className="font-semibold text-black underline underline-offset-2"
-                    >
-                      Call {site.school.phoneDisplay}
-                    </a>{" "}
-                    to finish signing up for updates.
-                  </>
-                )}
+                Thanks — you are signed up for updates. We will use{" "}
+                <span className="font-semibold text-black">{email.trim()}</span>{" "}
+                for school news.
               </p>
             ) : null}
 
             <button
               type="submit"
-              className="mt-6 inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black"
+              disabled={sending || sent}
+              className="mt-6 inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.88rem] font-bold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Submit
+              {sending ? "Sending…" : sent ? "Submitted" : "Submit"}
             </button>
           </form>
         </div>
