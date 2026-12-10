@@ -33,11 +33,13 @@ const floridaImages: Record<string, string> = {
   "real-estate-flashcards": "/images/books.jpg",
   "mutual-recognition-exam-prep": "/images/florida-skyline.jpg",
   "sales-associate-pre-license-textbook": "/images/fl-card-license.jpg",
-  "sales-associate-post-license-textbook": "/images/path-earn-home.jpg",
-  "continuing-education-textbook": "/images/courses-band.jpg",
+  "sales-associate-post-license-textbook":
+    "/images/bookstore/post-license-textbook.jpg",
+  "continuing-education-textbook": "/images/bookstore/ce-textbook.jpg",
   "mutual-recognition-textbook": "/images/keys-home.jpg",
   "reactivation-textbook": "/images/hero-open-home.jpg",
-  "sales-associate-exam-prep-manual": "/images/license-desk.jpg",
+  "sales-associate-exam-prep-manual":
+    "/images/bookstore/exam-prep-manual.jpg",
 };
 
 function imageForSlug(course: Course) {

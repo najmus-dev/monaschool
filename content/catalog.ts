@@ -84,7 +84,8 @@ const priceNote = "School recommended tuition. Confirm at checkout.";
 const partnerSchool = "40";
 export const partnerShop = (slug: string) =>
   `https://classmadeeasy.com/shop/${slug}/?school=${partnerSchool}`;
-export const partnerAccount = "https://classmadeeasy.com/student-dashboard/";
+/** Partner Links → Student login (school=40 required). */
+export const partnerAccount = `https://classmadeeasy.com/student-dashboard/?school=${partnerSchool}`;
 
 const enroll63Hour = partnerShop("63-hour-sales-associate-pre-license-course");
 const enroll45Hour = partnerShop("45-hour-post-licensing-course");
@@ -95,20 +96,36 @@ const enrollReactivation = partnerShop(
 );
 const enrollCoreLaw = partnerShop("3-hour-core-law-course");
 const enrollEthics = partnerShop("3-hour-ethics-business-practices-course");
-const enrollBrokerPostMgmt = partnerShop("broker-post-licensing-course");
-/** Investment module — partner shop slug pending school confirmation. */
-const enrollBrokerPostInvest = partnerShop(
-  "broker-post-licensing-investment-course",
-);
+/** Partner Links slug: 30-Hour Post Broker Management */
+const enrollBrokerPostMgmt = partnerShop("30-hour-post-broker-management");
+/**
+ * Broker Post-License Investment — not listed under Partner Links yet.
+ * Keep contact until Mona/CME provides the live shop slug.
+ */
+const enrollBrokerPostInvest =
+  "/contact?interest=registration&course=broker-post-license-investment";
+const enrollMutualRecognition = partnerShop("mutual-recognition-course");
+const enrollUltimateExamPrep = partnerShop("ultimate-exam-prep-course");
+const enrollSmartPill = partnerShop("smart-pill-real-estate-exam-prep");
+const enrollFlashcards = partnerShop("real-estate-flashcards");
 /** PD/IB specialty courses route to contact until partner checkout is live. */
 const enrollPendingContact = "/contact?interest=registration";
-const enrollExamPrep = "/contact?interest=registration&course=exam-prep";
+/**
+ * Physical textbooks — Mixam print-on-demand buy links (from school).
+ * CME Partner Shop also lists some of these; Mixam is the direct print order path.
+ */
+const enrollBookPreLicense = "https://mixam.com/print-on-demand/6938b1326b1762677ecb0d52";
+const enrollBookPostLicense = "https://mixam.com/print-on-demand/6933a36702daa9343e71e61c";
+const enrollBookCe = "https://mixam.com/print-on-demand/695be98312e5b67729f11b2f";
+const enrollBookExamManual = "https://mixam.com/print-on-demand/693edcce3cebb12c5da80179";
+/** No Mixam / Partner book link yet — keep contact. */
 const enrollBookstore = "/contact?interest=registration&course=bookstore";
+
 
 const pdPriceNote =
   "Available on demand. Contact us to discuss goals, availability, customized options and tuition — no fixed checkout on this marketing site.";
 const productPriceNote =
-  "December 2026 school price. Shipping and applicable sales tax are additional. Confirm availability at checkout or with the school.";
+  "December 2026 school price. Print books open on Mixam for shipping and tax. Confirm the total before you pay.";
 
 function money(cents: number) {
   if (cents === 0) return "Contact for pricing";
@@ -456,7 +473,6 @@ export const courses: Course[] = [
     ],
     priceNote,
     formats: [
-      // Partner shop slug is not live yet (CME 404). Route all formats through the school.
       fmt(
         "sp",
         "self-paced",
@@ -464,7 +480,6 @@ export const courses: Course[] = [
         "0033542",
         114,
         enrollBrokerPostMgmt,
-        false,
       ),
       fmt(
         "live",
@@ -473,7 +488,6 @@ export const courses: Course[] = [
         "0033543",
         214,
         enrollBrokerPostMgmt,
-        false,
       ),
       fmt(
         "class",
@@ -482,7 +496,6 @@ export const courses: Course[] = [
         "0033544",
         214,
         enrollBrokerPostMgmt,
-        false,
       ),
     ],
     published: true,
@@ -564,7 +577,14 @@ export const courses: Course[] = [
     ],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced Online", undefined, 44, enrollExamPrep, false),
+      fmt(
+        "sp",
+        "self-paced",
+        "Self-paced Online",
+        undefined,
+        44,
+        enrollUltimateExamPrep,
+      ),
     ],
     published: true,
   },
@@ -592,7 +612,7 @@ export const courses: Course[] = [
     ],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced Online", undefined, 64, enrollExamPrep, false),
+      fmt("sp", "self-paced", "Self-paced Online", undefined, 64, enrollSmartPill),
     ],
     published: true,
   },
@@ -620,7 +640,14 @@ export const courses: Course[] = [
     ],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Self-paced Online", undefined, 28, enrollExamPrep, false),
+      fmt(
+        "sp",
+        "self-paced",
+        "Self-paced Online",
+        undefined,
+        28,
+        enrollFlashcards,
+      ),
     ],
     published: true,
   },
@@ -654,8 +681,7 @@ export const courses: Course[] = [
         "Self-paced Online",
         undefined,
         49.95,
-        "/contact?interest=registration&course=mutual-recognition",
-        false,
+        enrollMutualRecognition,
       ),
     ],
     published: true,
@@ -675,7 +701,7 @@ export const courses: Course[] = [
     included: ["Sales Associate Pre-License Textbook"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 59, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 59, enrollBookPreLicense),
     ],
     published: true,
   },
@@ -694,7 +720,7 @@ export const courses: Course[] = [
     included: ["Sales Associate Post-License Textbook"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 49, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 49, enrollBookPostLicense),
     ],
     published: true,
   },
@@ -713,7 +739,7 @@ export const courses: Course[] = [
     included: ["Continuing Education Textbook"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 25, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 25, enrollBookCe),
     ],
     published: true,
   },
@@ -770,7 +796,7 @@ export const courses: Course[] = [
     included: ["Sales Associate Exam Prep Manual"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 35, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 35, enrollBookExamManual),
     ],
     published: true,
   },
