@@ -29,12 +29,18 @@ export function CourseCard({
           alt=""
           fill
           sizes="(min-width: 1280px) 28vw, (min-width: 640px) 45vw, 90vw"
-          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className={`${
+            course.floridaTopic === "bookstore"
+              ? "object-contain object-center bg-[#F7F3EE] p-3"
+              : "object-cover object-center"
+          } transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
         />
-        <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(0,24,48,0.22)_100%)]"
-          aria-hidden
-        />
+        {course.floridaTopic === "bookstore" ? null : (
+          <div
+            className="absolute inset-0 bg-[linear-gradient(180deg,transparent_62%,rgba(0,24,48,0.22)_100%)]"
+            aria-hidden
+          />
+        )}
       </div>
 
       <div className="flex flex-1 flex-col px-6 pb-5 pt-5 sm:px-7">

@@ -758,7 +758,7 @@ export const courses: Course[] = [
     included: ["Mutual Recognition Textbook"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 45, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 45, enrollBookstore, false),
     ],
     published: true,
   },
@@ -777,7 +777,7 @@ export const courses: Course[] = [
     included: ["28-Hour Reactivation Textbook"],
     priceNote: productPriceNote,
     formats: [
-      fmt("sp", "self-paced", "Bookstore", undefined, 45, enrollBookstore, false),
+      fmt("sp", "self-paced", "Print book", undefined, 45, enrollBookstore, false),
     ],
     published: true,
   },

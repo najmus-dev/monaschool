@@ -61,6 +61,7 @@ export function CourseLanding({ course }: { course: Course }) {
   const isSpecialtyPath =
     course.categoryIds.includes("professional-development") ||
     course.categoryIds.includes("international-business");
+  const isBookstore = course.floridaTopic === "bookstore";
   const showNonFloridaCeNote =
     isSpecialtyPath && !carriesFloridaRealEstateCredit(course);
 
@@ -73,76 +74,108 @@ export function CourseLanding({ course }: { course: Course }) {
     )
     .slice(0, 3);
 
-  const infoRows: { label: string; value: string }[] = [
-    { label: "Course title", value: course.seoTitle },
-    { label: "Course description", value: course.benefit },
-    {
-      label: "Learning objectives",
-      value:
-        outcomes.length > 0
-          ? outcomes.join(" ")
-          : "Learning objectives are listed with the course materials at enrollment.",
-    },
-    {
-      label: "Intended audience",
-      value:
-        course.audience ||
-        "Review eligibility with the school before you enroll.",
-    },
-    { label: "Course duration", value: course.hoursLabel },
-    {
-      label: "Delivery format",
-      value: formatLabels || "Confirm available formats below.",
-    },
-    {
-      label: "Course access",
-      value:
-        "Access period is confirmed at enrollment on the partner platform. Complete the course before access expires.",
-    },
-    {
-      label: "Prerequisites",
-      value:
-        course.prerequisites ||
-        "No additional prerequisites are listed. Confirm eligibility against the intended audience before enrolling.",
-    },
-    {
-      label: "Tuition",
-      value: `${lowest}. ${course.priceNote}`,
-    },
-    {
-      label: "Regulatory approval",
-      value:
-        approvals.length > 0
-          ? `Course approval number(s): ${approvals.join(", ")}. Confirm the number for your selected format at checkout.`
-          : carriesFloridaRealEstateCredit(course)
-            ? "Florida hour course. Confirm the current DBPR/FREC approval number for your selected format with the school or at checkout."
-            : "No Florida real estate regulatory approval number is listed for this course.",
-    },
-    {
-      label: "Completion requirements",
-      value:
-        outcomes.length > 0
-          ? `Complete the disclosed requirements for your format, including: ${outcomes.join("; ")}.`
-          : "Complete required lessons, assessments, and any end-of-course examination disclosed for your selected format.",
-    },
-    {
-      label: "Certificate / credit",
-      value: [
-        course.creditLabel,
-        course.certificateNote,
-        showNonFloridaCeNote
-          ? "This course does not award Florida real estate continuing education (CE) credit unless expressly stated on this page."
-          : null,
+  const infoRows: { label: string; value: string }[] = isBookstore
+    ? [
+        { label: "Book title", value: course.seoTitle },
+        { label: "Description", value: course.benefit },
+        {
+          label: "Who it is for",
+          value:
+            course.audience ||
+            "Confirm with the school that this book matches your course or exam path.",
+        },
+        { label: "Format", value: formatLabels || "Print book" },
+        {
+          label: "Shipping",
+          value:
+            "Shipping cost, tax, and delivery timing are confirmed at book checkout.",
+        },
+        {
+          label: "Price",
+          value: `${lowest}. ${course.priceNote}`,
+        },
+        {
+          label: "Important note",
+          value:
+            course.certificateNote ||
+            "Textbook purchase only. This does not enroll you in a licensing course.",
+        },
+        {
+          label: "Refund policy",
+          value:
+            "All sales are final. Book purchases are non-refundable except where required by applicable law. See the Refund Policy linked under each order button.",
+        },
       ]
-        .filter(Boolean)
-        .join(" "),
-    },
-    {
-      label: "Refund policy",
-      value:
-        "All sales are final. Course purchases are non-refundable except where required by applicable law or expressly stated in the enrollment agreement. See the Refund Policy linked under each enrollment button.",
-    },
-  ];
+    : [
+        { label: "Course title", value: course.seoTitle },
+        { label: "Course description", value: course.benefit },
+        {
+          label: "Learning objectives",
+          value:
+            outcomes.length > 0
+              ? outcomes.join(" ")
+              : "Learning objectives are listed with the course materials at enrollment.",
+        },
+        {
+          label: "Intended audience",
+          value:
+            course.audience ||
+            "Review eligibility with the school before you enroll.",
+        },
+        { label: "Course duration", value: course.hoursLabel },
+        {
+          label: "Delivery format",
+          value: formatLabels || "Confirm available formats below.",
+        },
+        {
+          label: "Course access",
+          value:
+            "Access period is confirmed at enrollment on the partner platform. Complete the course before access expires.",
+        },
+        {
+          label: "Prerequisites",
+          value:
+            course.prerequisites ||
+            "No additional prerequisites are listed. Confirm eligibility against the intended audience before enrolling.",
+        },
+        {
+          label: "Tuition",
+          value: `${lowest}. ${course.priceNote}`,
+        },
+        {
+          label: "Regulatory approval",
+          value:
+            approvals.length > 0
+              ? `Course approval number(s): ${approvals.join(", ")}. Confirm the number for your selected format at checkout.`
+              : carriesFloridaRealEstateCredit(course)
+                ? "Florida hour course. Confirm the current DBPR/FREC approval number for your selected format with the school or at checkout."
+                : "No Florida real estate regulatory approval number is listed for this course.",
+        },
+        {
+          label: "Completion requirements",
+          value:
+            outcomes.length > 0
+              ? `Complete the disclosed requirements for your format, including: ${outcomes.join("; ")}.`
+              : "Complete required lessons, assessments, and any end-of-course examination disclosed for your selected format.",
+        },
+        {
+          label: "Certificate / credit",
+          value: [
+            course.creditLabel,
+            course.certificateNote,
+            showNonFloridaCeNote
+              ? "This course does not award Florida real estate continuing education (CE) credit unless expressly stated on this page."
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" "),
+        },
+        {
+          label: "Refund policy",
+          value:
+            "All sales are final. Course purchases are non-refundable except where required by applicable law or expressly stated in the enrollment agreement. See the Refund Policy linked under each enrollment button.",
+        },
+      ];
 
   return (
     <div ref={rootRef}>
@@ -219,7 +252,7 @@ export function CourseLanding({ course }: { course: Course }) {
                 href="#formats"
                 className="mt-6 inline-flex h-11 items-center gap-2 rounded-[var(--radius-control)] bg-white px-5 text-[0.9rem] font-bold text-[#002448] transition-colors hover:bg-[#C08430] hover:text-[#001830]"
               >
-                {site.ui.chooseFormat}
+                {isBookstore ? site.ui.seeBookOrder : site.ui.chooseFormat}
                 <ArrowRightIcon size={16} weight="bold" aria-hidden />
               </a>
             </div>
@@ -237,21 +270,22 @@ export function CourseLanding({ course }: { course: Course }) {
           <div data-reveal className="flex items-center gap-2.5">
             <SectionMark />
             <p className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-[#001830]">
-              Before you enroll
+              {isBookstore ? "Before you order" : "Before you enroll"}
             </p>
           </div>
           <h2
             data-reveal
             className="mt-3 font-sans text-[1.65rem] font-bold tracking-[-0.02em] text-[#001830] sm:text-[1.85rem]"
           >
-            Course information
+            {isBookstore ? "Book information" : "Course information"}
           </h2>
           <p
             data-reveal
             className="mt-3 max-w-[42rem] text-[0.98rem] leading-7 text-[#5A6B7A]"
           >
-            Review these details before you purchase. Enrollment opens by format
-            below.
+            {isBookstore
+              ? "Review these details before you order. Print checkout opens below."
+              : "Review these details before you purchase. Enrollment opens by format below."}
           </p>
 
           <dl
@@ -310,28 +344,50 @@ export function CourseLanding({ course }: { course: Course }) {
           <div data-reveal className="flex items-center gap-2.5">
             <SectionMark />
             <p className="text-[0.78rem] font-bold uppercase tracking-[0.12em] text-black">
-              Formats & tuition
+              {isBookstore ? "Order options" : "Formats & tuition"}
             </p>
           </div>
           <h2
             data-reveal
             className="mt-4 font-sans text-[2rem] font-bold tracking-[-0.02em] text-black sm:text-[2.35rem]"
           >
-            Enroll by format
+            {isBookstore ? "Order this book" : "Enroll by format"}
           </h2>
           <p
             data-reveal
             className="mt-3 max-w-[40rem] text-[1rem] leading-7 text-[#746C66]"
           >
-            Use <strong className="font-semibold text-[#2A3340]">Enroll Now</strong> for
-            self-paced options,{" "}
-            <strong className="font-semibold text-[#2A3340]">
-              View Dates &amp; Enroll
-            </strong>{" "}
-            for livestream or in person, and{" "}
-            <strong className="font-semibold text-[#2A3340]">Get Notified</strong>{" "}
-            when a format is not open yet. Each button includes the required
-            refund disclosure.
+            {isBookstore ? (
+              <>
+                Use{" "}
+                <strong className="font-semibold text-[#2A3340]">
+                  Order Book
+                </strong>{" "}
+                to open print checkout, or{" "}
+                <strong className="font-semibold text-[#2A3340]">
+                  Ask About This Book
+                </strong>{" "}
+                if a buy link is not live yet. Each button includes the refund
+                disclosure.
+              </>
+            ) : (
+              <>
+                Use{" "}
+                <strong className="font-semibold text-[#2A3340]">
+                  Enroll Now
+                </strong>{" "}
+                for self-paced options,{" "}
+                <strong className="font-semibold text-[#2A3340]">
+                  View Dates &amp; Enroll
+                </strong>{" "}
+                for livestream or in person, and{" "}
+                <strong className="font-semibold text-[#2A3340]">
+                  Get Notified
+                </strong>{" "}
+                when a format is not open yet. Each button includes the required
+                refund disclosure.
+              </>
+            )}
           </p>
 
           <div data-reveal className="mt-10">
