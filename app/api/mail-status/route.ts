@@ -13,6 +13,11 @@ export async function GET(request: Request) {
   const to = getMailTo();
   const toSet = Boolean(to);
 
+  const tlsServername =
+    process.env.SMTP_TLS_SERVERNAME?.trim() ||
+    (host.startsWith("mail.") ? host.slice("mail.".length) : host) ||
+    null;
+
   const base = {
     envOk: hostSet && userSet && passSet && toSet,
     smtpHostSet: hostSet,
@@ -24,6 +29,7 @@ export async function GET(request: Request) {
     contactTo: to || null,
     smtpPort: String(port),
     smtpSecure: String(secure),
+    tlsServername,
   };
 
   const url = new URL(request.url);

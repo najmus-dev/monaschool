@@ -33,8 +33,18 @@ export function getSmtpSettings() {
   return { host, user, pass, port, secure };
 }
 
+function resolveTlsServername(host: string) {
+  const override = process.env.SMTP_TLS_SERVERNAME?.trim();
+  if (override) return override;
+  if (host === "localhost" || host === "127.0.0.1") return undefined;
+  // SiteGround often serves the apex cert (reibinstitute.com) on mail.*
+  if (host.startsWith("mail.")) return host.slice("mail.".length);
+  return host;
+}
+
 function createTransporter() {
   const { host, user, pass, port, secure } = getSmtpSettings();
+  const servername = resolveTlsServername(host);
 
   const options: SMTPTransport.Options = {
     host,
@@ -48,9 +58,7 @@ function createTransporter() {
     greetingTimeout: 20_000,
     socketTimeout: 30_000,
     tls: {
-      // SiteGround shared hosts sometimes present a hostname mismatch on local SMTP.
-      servername:
-        host === "localhost" || host === "127.0.0.1" ? undefined : host,
+      ...(servername ? { servername } : {}),
       rejectUnauthorized: process.env.SMTP_TLS_REJECT_UNAUTHORIZED !== "false",
     },
   };
