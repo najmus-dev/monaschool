@@ -9,9 +9,9 @@ export type MailPayload = {
 
 function smtpConfigured() {
   return Boolean(
-    process.env.SMTP_HOST &&
-      process.env.SMTP_USER &&
-      process.env.SMTP_PASS,
+    process.env.SMTP_HOST?.trim() &&
+      process.env.SMTP_USER?.trim() &&
+      process.env.SMTP_PASS?.trim(),
   );
 }
 
@@ -37,21 +37,46 @@ export async function sendSchoolMail(payload: MailPayload) {
     process.env.SMTP_SECURE === "1" ||
     port === 465;
 
+  const host = process.env.SMTP_HOST!.trim();
+  const user = process.env.SMTP_USER!.trim();
+  const pass = process.env.SMTP_PASS!.trim();
+
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
+    host,
     port,
     secure,
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
+      user,
+      pass,
+    },
+    connectionTimeout: 20_000,
+    greetingTimeout: 20_000,
+    socketTimeout: 30_000,
+    tls: {
+      // SiteGround shared hosts sometimes present a hostname mismatch on local SMTP.
+      servername: host === "localhost" || host === "127.0.0.1" ? undefined : host,
+      rejectUnauthorized: process.env.SMTP_TLS_REJECT_UNAUTHORIZED !== "false",
     },
   });
 
-  await transporter.sendMail({
-    from: `"${site.school.shortName}" <${process.env.SMTP_USER}>`,
-    to,
-    replyTo: payload.replyTo || undefined,
-    subject: payload.subject,
-    text: payload.text,
-  });
+  try {
+    await transporter.sendMail({
+      from: `"${site.school.shortName}" <${user}>`,
+      to,
+      replyTo: payload.replyTo || undefined,
+      subject: payload.subject,
+      text: payload.text,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("[mail] send failed", {
+      host,
+      port,
+      secure,
+      user,
+      to,
+      message,
+    });
+    throw new Error(`SMTP send failed: ${message}`);
+  }
 }
