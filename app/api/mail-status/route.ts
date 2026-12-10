@@ -1,23 +1,44 @@
 import { NextResponse } from "next/server";
-import { getMailTo } from "@/lib/mail";
+import { getMailTo, getSmtpSettings, probeSmtp } from "@/lib/mail";
 
 /**
  * Safe diagnostics for SiteGround / hosting SMTP setup.
- * Does not expose secrets — only whether required env vars are present.
+ * Does not expose the password. With ?probe=1, tests the SMTP connection.
  */
-export async function GET() {
-  const host = Boolean(process.env.SMTP_HOST?.trim());
-  const user = Boolean(process.env.SMTP_USER?.trim());
-  const pass = Boolean(process.env.SMTP_PASS?.trim());
-  const to = Boolean(getMailTo());
+export async function GET(request: Request) {
+  const { host, user, port, secure } = getSmtpSettings();
+  const hostSet = Boolean(host);
+  const userSet = Boolean(user);
+  const passSet = Boolean(process.env.SMTP_PASS?.trim());
+  const to = getMailTo();
+  const toSet = Boolean(to);
 
+  const base = {
+    envOk: hostSet && userSet && passSet && toSet,
+    smtpHostSet: hostSet,
+    smtpHost: host || null,
+    smtpUserSet: userSet,
+    smtpUser: user || null,
+    smtpPassSet: passSet,
+    contactToSet: toSet,
+    contactTo: to || null,
+    smtpPort: String(port),
+    smtpSecure: String(secure),
+  };
+
+  const url = new URL(request.url);
+  if (url.searchParams.get("probe") !== "1") {
+    return NextResponse.json({
+      ...base,
+      ok: base.envOk,
+      hint: "Add ?probe=1 to test the live SMTP connection.",
+    });
+  }
+
+  const probe = await probeSmtp();
   return NextResponse.json({
-    ok: host && user && pass && to,
-    smtpHostSet: host,
-    smtpUserSet: user,
-    smtpPassSet: pass,
-    contactToSet: to,
-    smtpPort: process.env.SMTP_PORT || "465",
-    smtpSecure: process.env.SMTP_SECURE || "(default from port)",
+    ...base,
+    ok: probe.ok,
+    probe,
   });
 }

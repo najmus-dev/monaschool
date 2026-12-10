@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import type SMTPTransport from "nodemailer/lib/smtp-transport";
 import { site } from "@/content/site";
 
 export type MailPayload = {
@@ -19,29 +20,23 @@ export function getMailTo() {
   return process.env.CONTACT_TO?.trim() || site.school.email;
 }
 
-export async function sendSchoolMail(payload: MailPayload) {
-  const to = getMailTo();
-  if (!to) {
-    throw new Error("No school inbox configured.");
-  }
-
-  if (!smtpConfigured()) {
-    throw new Error(
-      "SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.",
-    );
-  }
-
+export function getSmtpSettings() {
+  const host = process.env.SMTP_HOST?.trim() || "";
+  const user = process.env.SMTP_USER?.trim() || "";
+  const pass = process.env.SMTP_PASS?.trim() || "";
   const port = Number(process.env.SMTP_PORT || "465");
   const secure =
     process.env.SMTP_SECURE === "true" ||
     process.env.SMTP_SECURE === "1" ||
     port === 465;
 
-  const host = process.env.SMTP_HOST!.trim();
-  const user = process.env.SMTP_USER!.trim();
-  const pass = process.env.SMTP_PASS!.trim();
+  return { host, user, pass, port, secure };
+}
 
-  const transporter = nodemailer.createTransport({
+function createTransporter() {
+  const { host, user, pass, port, secure } = getSmtpSettings();
+
+  const options: SMTPTransport.Options = {
     host,
     port,
     secure,
@@ -54,10 +49,64 @@ export async function sendSchoolMail(payload: MailPayload) {
     socketTimeout: 30_000,
     tls: {
       // SiteGround shared hosts sometimes present a hostname mismatch on local SMTP.
-      servername: host === "localhost" || host === "127.0.0.1" ? undefined : host,
+      servername:
+        host === "localhost" || host === "127.0.0.1" ? undefined : host,
       rejectUnauthorized: process.env.SMTP_TLS_REJECT_UNAUTHORIZED !== "false",
     },
-  });
+  };
+
+  return nodemailer.createTransport(options);
+}
+
+/** Probe SMTP login/connection without sending a message. */
+export async function probeSmtp() {
+  if (!smtpConfigured()) {
+    return {
+      ok: false as const,
+      error: "SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.",
+    };
+  }
+
+  const { host, user, port, secure } = getSmtpSettings();
+  const transporter = createTransporter();
+
+  try {
+    await transporter.verify();
+    return {
+      ok: true as const,
+      host,
+      port,
+      secure,
+      user,
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error("[mail] verify failed", { host, port, secure, user, message });
+    return {
+      ok: false as const,
+      host,
+      port,
+      secure,
+      user,
+      error: message,
+    };
+  }
+}
+
+export async function sendSchoolMail(payload: MailPayload) {
+  const to = getMailTo();
+  if (!to) {
+    throw new Error("No school inbox configured.");
+  }
+
+  if (!smtpConfigured()) {
+    throw new Error(
+      "SMTP is not configured. Set SMTP_HOST, SMTP_USER, and SMTP_PASS.",
+    );
+  }
+
+  const { host, user, port, secure } = getSmtpSettings();
+  const transporter = createTransporter();
 
   try {
     await transporter.sendMail({
