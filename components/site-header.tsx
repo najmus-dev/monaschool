@@ -524,7 +524,7 @@ export function SiteHeader() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="pointer-events-auto mx-auto w-full max-w-[92rem] px-3 pt-2.5 sm:px-4 sm:pt-3 lg:px-5">
         <div
-          className={`relative flex h-[5.5rem] items-center justify-between gap-3 rounded-[1.1rem] px-3 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[6rem] sm:px-5 lg:h-[6.5rem] lg:rounded-[1.25rem] lg:px-6 ${
+          className={`relative flex h-[5.5rem] items-center justify-between gap-3 rounded-[1.1rem] px-3 shadow-[0_10px_30px_rgba(0,0,0,0.14)] backdrop-blur-2xl sm:h-[6rem] sm:px-5 lg:h-[6.5rem] lg:rounded-[1.25rem] lg:px-5 xl:px-6 ${
             menuOpen ? "bg-white" : "bg-white lg:bg-white/90"
           }`}
         >
@@ -540,13 +540,13 @@ export function SiteHeader() {
               height={244}
               priority
               unoptimized
-              className="h-[4.1rem] w-auto max-w-[15.5rem] object-contain object-left sm:h-[4.55rem] sm:max-w-[17.5rem] lg:h-[5rem] lg:max-w-[20rem]"
+              className="h-[4.25rem] w-auto max-w-[16rem] object-contain object-left sm:h-[4.75rem] sm:max-w-[18.5rem] lg:h-[5.35rem] lg:max-w-[22rem] xl:h-[5.5rem] xl:max-w-[23rem] 2xl:h-[5.6rem] 2xl:max-w-[24rem]"
             />
           </Link>
 
           <nav
             aria-label="Primary"
-            className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex xl:gap-1.5"
+            className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1.5"
           >
             {desktopNav.map((item) => {
               const section = menuSections.find(
@@ -555,12 +555,14 @@ export function SiteHeader() {
                   (item.href === "/faq" && entry.key === "student-resources"),
               );
               const opensPanel = Boolean(section?.hasPanel);
+              const navItemClass =
+                "shrink-0 whitespace-nowrap rounded-full px-2.5 py-2.5 text-[1rem] font-semibold leading-none tracking-[-0.02em] transition-colors hover:bg-[#002448]/8 hover:text-[#002448] 2xl:px-3.5 2xl:text-[1.0625rem]";
               if (opensPanel && section) {
                 return (
                   <button
                     key={item.href}
                     type="button"
-                    className={`rounded-full px-3 py-2 text-[0.82rem] font-semibold transition-colors hover:bg-[#002448]/8 hover:text-[#002448] ${
+                    className={`${navItemClass} ${
                       menuOpen && activeMenu === section.key
                         ? "bg-[#002448]/10 text-[#002448]"
                         : "text-[#111111]"
@@ -584,7 +586,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-[0.82rem] font-semibold text-[#111111] transition-colors hover:bg-[#002448]/8 hover:text-[#002448]"
+                  className={`${navItemClass} text-[#111111]`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
@@ -593,7 +595,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <a
               href={site.ui.studentLoginHref}
               target="_blank"
@@ -607,7 +609,7 @@ export function SiteHeader() {
               href={site.ui.studentLoginHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-10 items-center gap-2 rounded-full px-3 text-[0.88rem] font-semibold text-[#C08430] transition-colors hover:bg-[#C08430]/12 hover:text-[#9a6a20] lg:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full px-3 text-[1rem] font-semibold whitespace-nowrap text-[#C08430] transition-colors hover:bg-[#C08430]/12 hover:text-[#9a6a20] lg:inline-flex 2xl:h-11 2xl:gap-2 2xl:px-3.5 2xl:text-[1.0625rem]"
             >
               <StudentIcon size={18} weight="bold" aria-hidden />
               <span>Student Login</span>
@@ -615,10 +617,10 @@ export function SiteHeader() {
             <Link
               href="/contact"
               aria-label="Contact Us"
-              className="hidden h-10 items-center gap-2 rounded-full bg-[#002448] px-4 text-[0.88rem] font-medium text-white transition-colors hover:bg-black lg:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-full bg-[#002448] px-3.5 text-[1rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-black lg:inline-flex 2xl:h-11 2xl:gap-2 2xl:px-4 2xl:text-[1.0625rem]"
             >
               <EnvelopeSimpleIcon size={17} weight="bold" aria-hidden />
-              <span>Contact Us</span>
+              <span>Contact</span>
             </Link>
             <button
               type="button"
