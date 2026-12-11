@@ -234,7 +234,7 @@ export function HomeHero() {
             </Link>
             <Link
               href={site.home.heroSecondaryHref}
-              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-white/55 bg-white/10 px-5 text-[0.9rem] font-bold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/20"
+              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-[#C08430] px-5 text-[0.9rem] font-bold text-[#001830] transition-colors hover:bg-[#D49A45]"
             >
               {site.home.heroSecondary}
             </Link>

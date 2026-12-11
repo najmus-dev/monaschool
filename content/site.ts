@@ -266,7 +266,7 @@ export const site = {
     heroPrimaryHref: "/florida-real-estate",
     heroSecondary: "Explore Professional Training",
     heroSecondaryHref: "/professional-development",
-    heroTertiary: "Our 3 Education Pathways",
+    heroTertiary: "Our 3 Edu Pathways",
     heroImage: "/images/hero-banner.jpg",
     heroImageAlt:
       "Adult learners in a classroom taking notes and working on laptops.",

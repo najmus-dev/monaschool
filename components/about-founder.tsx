@@ -24,14 +24,16 @@ export function AboutFounder() {
       <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-start gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-x-16 lg:px-8 lg:py-24">
         <div
           data-reveal
-          className="relative aspect-[3/4] w-full max-h-[30rem] overflow-hidden rounded-[var(--radius-media)] sm:max-h-[34rem] lg:sticky lg:top-28 lg:max-h-[min(34rem,68vh)]"
+          className="relative w-full overflow-hidden rounded-[var(--radius-media)] lg:sticky lg:top-28"
         >
           <Image
             src={copy.image}
             alt={copy.imageAlt}
-            fill
+            width={807}
+            height={702}
             sizes="(min-width: 1024px) 36vw, 90vw"
-            className="object-cover object-[center_18%]"
+            className="h-auto w-full"
+            priority
           />
         </div>
 
