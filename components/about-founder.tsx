@@ -21,16 +21,16 @@ export function AboutFounder() {
 
   return (
     <section ref={rootRef} id="founder" className="scroll-mt-28 bg-white">
-      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-stretch gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-x-16 lg:px-8 lg:py-24">
+      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-start gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)] lg:gap-x-16 lg:px-8 lg:py-24">
         <div
           data-reveal
-          className="relative min-h-[22rem] overflow-hidden rounded-[var(--radius-media)] sm:min-h-[26rem] lg:min-h-0 lg:h-full"
+          className="relative aspect-[3/4] w-full max-h-[30rem] overflow-hidden rounded-[var(--radius-media)] sm:max-h-[34rem] lg:sticky lg:top-28 lg:max-h-[min(34rem,68vh)]"
         >
           <Image
             src={copy.image}
             alt={copy.imageAlt}
             fill
-            sizes="(min-width: 1024px) 38vw, 90vw"
+            sizes="(min-width: 1024px) 36vw, 90vw"
             className="object-cover object-[center_18%]"
           />
         </div>

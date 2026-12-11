@@ -223,7 +223,7 @@ export const site = {
         { value: "technical", label: "Technical" },
         { value: "group-lectures", label: "Group lectures" },
         { value: "partnerships", label: "Partnerships" },
-        { value: "instructors", label: "Instructors" },
+        { value: "instructors", label: "Join Our Faculty" },
       ],
       consentLabel:
         "By clicking here, I am giving REIB Institute consent to contact me via email and/or telephone.",
@@ -364,9 +364,15 @@ export const site = {
       "Our goal is to help you learn with confidence, grow with purpose and recognize opportunities beyond your familiar market.",
     ],
     introLabel: "About REIB",
-    introTitle: "Education that connects knowledge with opportunity",
+    introTitle: "Our Mission & Vision",
     introBody:
-      "REIB Institute was created to help professionals build meaningful careers through education that connects knowledge with opportunity. We offer Florida real estate licensing and continuing education, alongside professional development and international business training available on demand. Our goal is to help you learn with confidence, grow with purpose and recognize opportunities beyond your familiar market.",
+      "REIB Institute was created to help professionals build meaningful careers through education that connects knowledge with opportunity.",
+    missionTitle: "Our Mission",
+    mission:
+      "To advance Florida's real estate industry through quality education, professional development and international business training. We equip individuals and organizations with the knowledge, practical skills and cultural intelligence to build successful careers, expand into new markets and compete effectively in an increasingly interconnected world.",
+    visionTitle: "Our Vision",
+    vision:
+      "To become a leading educational institution that bridges Florida's real estate industry with the global business community, developing professionals who think globally, lead confidently and create opportunities beyond borders.",
     introImage: "/images/bright-office.jpg",
     introImageAlt: "Professionals collaborating in a bright office",
     highlights: [
@@ -384,7 +390,7 @@ export const site = {
       },
       {
         value: "FL",
-        label: `DBPR licensed real estate school · ${dbprLicenseNumber}`,
+        label: "Licensed real estate school",
       },
     ],
     founder: {
@@ -414,7 +420,7 @@ export const site = {
         ctaLabel: "Order on Amazon",
         href: "https://www.amazon.com/Medina-Mainstreet-Playbook-Negotiate-Cultures-ebook/dp/B0HSMK7KRZ",
       },
-      ctaLabel: "Become an Instructor",
+      ctaLabel: "Join Our Faculty",
       ctaHref: "/instructors/apply",
     },
     whyTitle: "Why students choose REIB Institute",
@@ -592,11 +598,14 @@ export const site = {
       "Video, exams, and payment stay on the partner site. Use Enroll on the course you want. For questions, call the office number on this site.",
   },
   instructorsApply: {
-    title: "Become an instructor",
-    label: "Instructor applications",
-    heading: "Become an instructor",
-    lede: "Apply to teach Florida real estate, professional development, or international business with REIB Institute. Share your focus, experience, and credentials. The school reviews applications and follows up when there is a fit.",
-    breadcrumb: "Become an instructor",
+    title: "Join Our Faculty",
+    label: "Faculty",
+    heading: "Join Our Faculty",
+    subhead: "Share Your Expertise. Shape the Future of Business.",
+    lede: "REIB Institute welcomes qualified real estate instructors, industry experts and accomplished professionals passionate about education, professional development and international business.",
+    body: "Join a selective network of educators committed to developing talent, advancing careers and preparing professionals to compete locally and globally.",
+    breadcrumb: "Join Our Faculty",
+    submitLabel: "Apply to Join Our Faculty",
   },
   privacy: {
     title: "Privacy Policy",

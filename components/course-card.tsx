@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Course, DeliveryFormat } from "@/content/site";
-import { coursePriceLabel, site } from "@/content/site";
+import { site } from "@/content/site";
 import { cardImageForCourse } from "@/lib/course-media";
 
 export function CourseCard({
@@ -18,7 +18,6 @@ export function CourseCard({
       : course.formats.map((item) => item.formatLabel).join(" · ");
   const hoursMatch = course.hoursLabel.match(/(\d+)/);
   const hoursValue = hoursMatch?.[1] ?? null;
-  const tuition = coursePriceLabel(course);
   const image = cardImageForCourse(course);
 
   return (
@@ -54,9 +53,6 @@ export function CourseCard({
 
         <p className="mt-3 font-sans text-[0.86rem] font-normal leading-6 text-[#8FA3B8]">
           {formatSummary}
-        </p>
-        <p className="mt-2 font-sans text-[0.95rem] font-semibold tabular-nums text-[#001830]">
-          {tuition}
         </p>
       </div>
 

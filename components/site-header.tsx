@@ -275,7 +275,7 @@ const menuSections: {
         heading: "The institute",
         links: [
           { label: "About REIB", href: "/about" },
-          { label: "Become an Instructor", href: "/instructors/apply" },
+          { label: "Join Our Faculty", href: "/instructors/apply" },
           { label: "Partner With Us", href: "/contact?interest=partnerships" },
         ],
       },

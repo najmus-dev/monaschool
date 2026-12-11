@@ -1,4 +1,4 @@
-import { PhoneIcon } from "@phosphor-icons/react/ssr";
+import { EnvelopeSimpleIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
@@ -28,7 +28,7 @@ const studentLinks = [
 const aboutLinks = [
   { label: "Our Mission", href: "/about" },
   { label: "Founder", href: "/about#founder" },
-  { label: "Become an Instructor", href: "/instructors/apply" },
+  { label: "Join Our Faculty", href: "/instructors/apply" },
   { label: "Partner With Us", href: "/contact?interest=partnerships" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
@@ -130,13 +130,20 @@ export function SiteFooter() {
               <p className="mt-1 text-[0.88rem] leading-6 text-black/60">
                 {site.school.tagline}
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="mt-4 flex flex-col gap-2">
                 <a
                   href={`tel:${site.school.phoneTel}`}
                   className="inline-flex items-center gap-2 text-[0.88rem] font-medium text-black/65 transition-colors hover:text-black"
                 >
                   <PhoneIcon size={16} weight="regular" aria-hidden />
                   {site.school.phoneDisplay}
+                </a>
+                <a
+                  href={`mailto:${site.school.email}`}
+                  className="inline-flex items-center gap-2 text-[0.88rem] font-medium text-black/65 transition-colors hover:text-black"
+                >
+                  <EnvelopeSimpleIcon size={16} weight="regular" aria-hidden />
+                  {site.school.email}
                 </a>
               </div>
             </div>

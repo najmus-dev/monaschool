@@ -46,7 +46,7 @@ export default function InstructorsApplyPage() {
             </ol>
           </nav>
 
-          <div className="mx-auto mt-14 w-full max-w-[28rem] md:mt-16">
+          <div className="mx-auto mt-14 w-full max-w-[34rem] md:mt-16">
             <div className="text-center">
               <div className="flex items-center justify-center gap-2.5">
                 <SectionMark />
@@ -57,8 +57,14 @@ export default function InstructorsApplyPage() {
               <h1 className="mt-4 font-sans text-[2.2rem] font-bold uppercase leading-[1.05] tracking-[-0.02em] text-[#222222] sm:text-[2.75rem] md:text-[3.1rem]">
                 {copy.heading}
               </h1>
+              <p className="mt-4 font-sans text-[1.05rem] font-semibold leading-7 text-[#222222] sm:text-[1.15rem]">
+                {copy.subhead}
+              </p>
               <p className="mt-4 text-[0.98rem] leading-7 text-[#746C66] sm:text-[1.05rem]">
                 {copy.lede}
+              </p>
+              <p className="mt-3 text-[0.98rem] leading-7 text-[#746C66] sm:text-[1.05rem]">
+                {copy.body}
               </p>
             </div>
 

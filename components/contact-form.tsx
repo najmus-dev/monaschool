@@ -589,7 +589,11 @@ export function ContactForm({
           disabled={sending}
           className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.9rem] font-bold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {sending ? "Sending…" : copy.submit}
+          {sending
+            ? "Sending…"
+            : needsTeaching
+              ? site.instructorsApply.submitLabel
+              : copy.submit}
         </button>
       </div>
     </form>

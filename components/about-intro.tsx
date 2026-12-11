@@ -21,21 +21,21 @@ export function AboutIntro() {
 
   return (
     <section ref={rootRef} className="bg-[#F8F5F0]">
-      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-stretch gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,0.56fr)] lg:gap-x-16 lg:px-8 lg:py-24 xl:gap-x-20">
+      <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-start gap-10 px-4 py-16 sm:px-6 md:gap-14 md:py-20 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-x-16 lg:px-8 lg:py-24 xl:gap-x-20">
         <div
           data-reveal
-          className="relative order-2 min-h-[18rem] overflow-hidden rounded-[var(--radius-media)] sm:min-h-[22rem] lg:order-1 lg:min-h-full"
+          className="relative order-2 aspect-[4/5] w-full max-h-[32rem] overflow-hidden rounded-[var(--radius-media)] sm:max-h-[36rem] lg:order-1 lg:sticky lg:top-28 lg:aspect-[3/4] lg:max-h-[min(36rem,70vh)]"
         >
           <Image
             src={copy.introImage}
             alt={copy.introImageAlt}
             fill
-            sizes="(min-width: 1024px) 40vw, 90vw"
+            sizes="(min-width: 1024px) 38vw, 90vw"
             className="object-cover object-[center_22%]"
           />
         </div>
 
-        <div className="order-1 flex w-full min-w-0 max-w-[34rem] flex-col justify-center lg:order-2 lg:justify-self-end">
+        <div className="order-1 flex w-full min-w-0 max-w-[36rem] flex-col justify-center lg:order-2 lg:justify-self-end">
           <div data-reveal className="flex items-center gap-2.5">
             <SectionMark />
             <p className="text-[0.8rem] font-bold uppercase tracking-[0.12em] text-black">
@@ -50,12 +50,24 @@ export function AboutIntro() {
             {copy.introTitle}
           </h2>
 
-          <p
-            data-reveal
-            className="mt-5 text-[1.05rem] leading-[1.65] text-black/70 sm:text-[1.125rem] sm:leading-[1.7]"
-          >
-            {copy.introBody}
-          </p>
+          <div data-reveal className="mt-8 space-y-7">
+            <div>
+              <h3 className="font-sans text-[1.1rem] font-bold text-[#001830]">
+                {copy.missionTitle}
+              </h3>
+              <p className="mt-2.5 text-[1.02rem] leading-[1.65] text-black/70 sm:text-[1.06rem] sm:leading-[1.7]">
+                {copy.mission}
+              </p>
+            </div>
+            <div>
+              <h3 className="font-sans text-[1.1rem] font-bold text-[#001830]">
+                {copy.visionTitle}
+              </h3>
+              <p className="mt-2.5 text-[1.02rem] leading-[1.65] text-black/70 sm:text-[1.06rem] sm:leading-[1.7]">
+                {copy.vision}
+              </p>
+            </div>
+          </div>
 
           <ul className="mt-10 grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-x-8">
             {copy.highlights.map((item) => (

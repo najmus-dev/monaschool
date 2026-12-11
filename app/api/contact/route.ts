@@ -130,7 +130,7 @@ export async function POST(request: Request) {
 
     await sendSchoolMail({
       subject: isInstructor
-        ? `Instructor application: ${site.school.name}`
+        ? `Faculty application: ${site.school.name}`
         : site.ui.form.subject,
       replyTo: email,
       text: lines.join("\n"),
