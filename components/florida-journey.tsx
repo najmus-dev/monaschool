@@ -14,7 +14,7 @@ const steps = [
   {
     id: "pre",
     title: "Complete required hours",
-    body: "Match the published hour path — 63 for sales pre-license, 45 for sales post-license, 14 for later renewals, or broker hours when you advance.",
+    body: "Match the published hour path: 63 for sales pre-license, 45 for sales post-license, 14 for later renewals, or broker hours when you advance.",
   },
   {
     id: "format",
@@ -73,7 +73,7 @@ export function FloridaJourney() {
             From course selection to enrollment
           </h2>
           <p className="mt-3 max-w-[34rem] text-[1.02rem] leading-7 text-[#746C66]">
-            A short path through this site — interactive steps, then the catalog
+            A short path through this site: interactive steps, then the catalog
             when you are ready to compare courses.
           </p>
 

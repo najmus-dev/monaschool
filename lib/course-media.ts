@@ -17,7 +17,7 @@ const pdImages: Record<string, string> = {
   "reo-default-real-estate": "/images/pd-reo-default.jpg",
 };
 
-/** Unique Florida / product card imagery — one image per slug. */
+/** Unique Florida / product card imagery: one image per slug. */
 const floridaImages: Record<string, string> = {
   "sales-pre-license": "/images/contact-home.jpg",
   "broker-pre-license": "/images/fl-card-broker.jpg",

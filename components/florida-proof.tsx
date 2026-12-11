@@ -51,7 +51,7 @@ export function FloridaProof({ courseCount }: { courseCount: number }) {
             Licensing education with clear hours and open enrollment paths
           </h2>
           <p className="mt-4 max-w-[34rem] text-[1.02rem] leading-7 text-[#001830]/78">
-            Pre-license through broker and continuing education — listed with
+            Pre-license through broker and continuing education, listed with
             formats, tuition cues, and school contact when you need a
             recommendation.
           </p>

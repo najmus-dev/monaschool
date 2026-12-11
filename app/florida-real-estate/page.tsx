@@ -140,7 +140,7 @@ export default function FloridaRealEstatePage() {
               Florida Licensing Courses
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
-              Browse by path — licensing, renewal, broker education, exam prep,
+              Browse by path: licensing, renewal, broker education, exam prep,
               mutual recognition, and bookstore materials. Open an item for
               formats, tuition, and next steps. Exam prep is optional and does
               not replace required licensing education.

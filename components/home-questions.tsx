@@ -15,16 +15,22 @@ export function HomeQuestions() {
 
   useGSAP(
     () => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-
       const copy = gsap.utils.toArray<HTMLElement>(
         "[data-questions-copy]",
         rootRef.current,
       );
+      if (copy.length === 0) return;
+
+      const show = () => gsap.set(copy, { autoAlpha: 1, y: 0, clearProps: "transform" });
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        show();
+        return;
+      }
+
       gsap.set(copy, { autoAlpha: 0, y: 24 });
 
-      gsap.to(copy, {
+      const tween = gsap.to(copy, {
         autoAlpha: 1,
         y: 0,
         duration: 0.6,
@@ -36,6 +42,14 @@ export function HomeQuestions() {
           once: true,
         },
       });
+
+      const st = tween.scrollTrigger;
+      if (st && st.progress > 0) {
+        show();
+        tween.progress(1);
+      }
+
+      return () => show();
     },
     { scope: rootRef },
   );

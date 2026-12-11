@@ -99,7 +99,7 @@ const enrollEthics = partnerShop("3-hour-ethics-business-practices-course");
 /** Partner Links slug: 30-Hour Post Broker Management */
 const enrollBrokerPostMgmt = partnerShop("30-hour-post-broker-management");
 /**
- * Broker Post-License Investment — not listed under Partner Links yet.
+ * Broker Post-License Investment: not listed under Partner Links yet.
  * Keep contact until Mona/CME provides the live shop slug.
  */
 const enrollBrokerPostInvest =
@@ -111,19 +111,19 @@ const enrollFlashcards = partnerShop("real-estate-flashcards");
 /** PD/IB specialty courses route to contact until partner checkout is live. */
 const enrollPendingContact = "/contact?interest=registration";
 /**
- * Physical textbooks — Mixam print-on-demand buy links (from school).
+ * Physical textbooks: Mixam print-on-demand buy links (from school).
  * CME Partner Shop also lists some of these; Mixam is the direct print order path.
  */
 const enrollBookPreLicense = "https://mixam.com/print-on-demand/6938b1326b1762677ecb0d52";
 const enrollBookPostLicense = "https://mixam.com/print-on-demand/6933a36702daa9343e71e61c";
 const enrollBookCe = "https://mixam.com/print-on-demand/695be98312e5b67729f11b2f";
 const enrollBookExamManual = "https://mixam.com/print-on-demand/693edcce3cebb12c5da80179";
-/** No Mixam / Partner book link yet — keep contact. */
+/** No Mixam / Partner book link yet; keep contact. */
 const enrollBookstore = "/contact?interest=registration&course=bookstore";
 
 
 const pdPriceNote =
-  "Available on demand. Contact us to discuss goals, availability, customized options and tuition — no fixed checkout on this marketing site.";
+  "Available on demand. Contact us to discuss goals, availability, customized options and tuition. No fixed checkout on this marketing site.";
 const productPriceNote =
   "December 2026 school price. Print books open on Mixam for shipping and tax. Confirm the total before you pay.";
 
@@ -464,7 +464,7 @@ export const courses: Course[] = [
     certificateNote:
       "Priced as a standalone 30-hour Management module. DBPR requires 60 hours of broker post-license education, split into two 30-hour courses (Management and Investment). Confirm hours on the school’s approval letter.",
     audience:
-      "For brokers who need the Management post-license module — one half of the required 60-hour broker post-license path.",
+      "For brokers who need the Management post-license module, one half of the required 60-hour broker post-license path.",
     outcomes: ["Complete the standalone Management module"],
     included: [
       "Standalone 30-hour Management module",
@@ -513,7 +513,7 @@ export const courses: Course[] = [
     certificateNote:
       "Priced as a standalone 30-hour Investment module. DBPR requires 60 hours of broker post-license education, split into two 30-hour courses (Management and Investment). Confirm hours on the school’s approval letter.",
     audience:
-      "For brokers who need the Investment post-license module — one half of the required 60-hour broker post-license path.",
+      "For brokers who need the Investment post-license module, one half of the required 60-hour broker post-license path.",
     outcomes: ["Complete the standalone Investment module"],
     included: [
       "Standalone 30-hour Investment module",
@@ -803,9 +803,9 @@ export const courses: Course[] = [
   {
     slug: "the-voice-that-sells",
     title: "The Voice That Sells",
-    seoTitle: "The Voice That Sells — Real Estate Communication Specialty Course",
+    seoTitle: "The Voice That Sells: Real Estate Communication Specialty Course",
     benefit:
-      "Make sure the person listening receives the message you intended—on the phone, in meetings, and in front of a group.",
+      "Make sure the person listening receives the message you intended, on the phone, in meetings, and in front of a group.",
     hoursLabel: "3 hours",
     categoryIds: ["professional-development"],
     topicTags: ["sales-communication"],
@@ -834,7 +834,7 @@ export const courses: Course[] = [
   {
     slug: "the-5-ws-of-selling",
     title: "The 5 W's of Selling",
-    seoTitle: "The 5 W's of Selling — Real Estate Sales Consultation Specialty Course",
+    seoTitle: "The 5 W's of Selling: Real Estate Sales Consultation Specialty Course",
     benefit:
       "Run structured buyer and seller consultations with Who, What, Where, Why, and When so recommendations rest on confirmed needs.",
     hoursLabel: "2 hours",
@@ -866,7 +866,7 @@ export const courses: Course[] = [
   {
     slug: "leading-diverse-teams",
     title: "Leading Diverse Teams",
-    seoTitle: "Leading Diverse Teams — Cross-Cultural Leadership Specialty Course",
+    seoTitle: "Leading Diverse Teams: Cross-Cultural Leadership Specialty Course",
     benefit:
       "Make brokerage work more reliable with clear handoffs, responsible technology rollouts, and evidence-based coaching across a varied team.",
     hoursLabel: "3 hours",
@@ -898,9 +898,9 @@ export const courses: Course[] = [
   {
     slug: "presenting-across-cultures",
     title: "Presenting Across Cultures",
-    seoTitle: "Presenting Across Cultures — Cross-Cultural Communication Specialty Course",
+    seoTitle: "Presenting Across Cultures: Cross-Cultural Communication Specialty Course",
     benefit:
-      "Shape buyer consultations, listing presentations, and property briefings around what each audience needs to decide—without sacrificing accuracy.",
+      "Shape buyer consultations, listing presentations, and property briefings around what each audience needs to decide, without sacrificing accuracy.",
     hoursLabel: "3 hours",
     categoryIds: ["international-business"],
     teachingLanguage: "English",
@@ -916,7 +916,7 @@ export const courses: Course[] = [
       "Answer questions with bounded responses and close with a check for understanding and a voluntary next step",
     ],
     included: [
-      "Guidance on cultural expectations as a starting point for inquiry—not nationality scripts",
+      "Guidance on cultural expectations as a starting point for inquiry, not nationality scripts",
       "Demonstration scripts and original fictional cases",
       "Paired presentation activities with worksheets",
       "Observable feedback criteria (no accent, appearance, or personality scoring)",
@@ -931,7 +931,7 @@ export const courses: Course[] = [
   {
     slug: "negotiating-across-cultures",
     title: "Negotiating Across Cultures",
-    seoTitle: "Negotiating Across Cultures — International Negotiation Specialty Course",
+    seoTitle: "Negotiating Across Cultures: International Negotiation Specialty Course",
     benefit:
       "Adapt how you discuss offers, counteroffers, and deadlines to each client's decision style while keeping information accurate and the choice theirs.",
     hoursLabel: "3 hours",
@@ -963,7 +963,7 @@ export const courses: Course[] = [
   {
     slug: "introduction-to-commercial-real-estate",
     title: "Introduction to Commercial Real Estate",
-    seoTitle: "Introduction to Commercial Real Estate — Specialty Course",
+    seoTitle: "Introduction to Commercial Real Estate: Specialty Course",
     benefit:
       "Learn the questions, records, calculations, and professional coordination behind commercial property sales and leasing.",
     hoursLabel: "3 hours",
@@ -995,7 +995,7 @@ export const courses: Course[] = [
   {
     slug: "introduction-to-business-brokerage",
     title: "Introduction to Business Brokerage",
-    seoTitle: "Introduction to Business Brokerage — Specialty Course",
+    seoTitle: "Introduction to Business Brokerage: Specialty Course",
     benefit:
       "Understand what is actually being sold in a business sale, which information to request, and when specialist advice is required.",
     hoursLabel: "3 hours",
@@ -1026,9 +1026,9 @@ export const courses: Course[] = [
     slug: "from-trade-mission-to-real-estate-opportunity",
     title: "From Trade Mission to Real Estate Opportunity",
     seoTitle:
-      "From Trade Mission to Real Estate Opportunity — Global Real Estate Specialty Course",
+      "From Trade Mission to Real Estate Opportunity: Global Real Estate Specialty Course",
     benefit:
-      "Turn trade-mission conversations into qualified, permission-based real estate next steps—or a well-supported decision not to pursue them.",
+      "Turn trade-mission conversations into qualified, permission-based real estate next steps, or a well-supported decision not to pursue them.",
     hoursLabel: "3 hours",
     categoryIds: ["international-business"],
     teachingLanguage: "English",
@@ -1059,7 +1059,7 @@ export const courses: Course[] = [
     slug: "geopolitics-and-real-estate-investment",
     title: "Geopolitics and Real Estate Investment",
     seoTitle:
-      "Geopolitics and Real Estate Investment — Global Markets Specialty Course",
+      "Geopolitics and Real Estate Investment: Global Markets Specialty Course",
     benefit:
       "Translate geopolitical, currency, and strategic-geography context into the right real estate questions for a client's market-entry decision.",
     hoursLabel: "3 hours",
@@ -1092,9 +1092,9 @@ export const courses: Course[] = [
     slug: "global-clients-local-business",
     title: "Global Clients, Local Business",
     seoTitle:
-      "Global Clients, Local Business — Working With International Buyers Specialty Course",
+      "Global Clients, Local Business: Working With International Buyers Specialty Course",
     benefit:
-      "Serve international buyers with clear consultations, an understandable transaction map, and well-timed professional referrals—without cultural assumptions.",
+      "Serve international buyers with clear consultations, an understandable transaction map, and well-timed professional referrals, without cultural assumptions.",
     hoursLabel: "3 hours",
     categoryIds: ["international-business"],
     teachingLanguage: "English",
@@ -1126,9 +1126,9 @@ export const courses: Course[] = [
     slug: "when-businesses-cross-borders",
     title: "When Businesses Cross Borders",
     seoTitle:
-      "When Businesses Cross Borders — Market Entry Specialty Course",
+      "When Businesses Cross Borders: Market Entry Specialty Course",
     benefit:
-      "Identify and investigate the premises needs of companies entering or expanding in the United States—from business discovery to coordinated next steps.",
+      "Identify and investigate the premises needs of companies entering or expanding in the United States, from business discovery to coordinated next steps.",
     hoursLabel: "3 hours",
     categoryIds: ["international-business"],
     teachingLanguage: "English",
@@ -1157,9 +1157,9 @@ export const courses: Course[] = [
   {
     slug: "short-sales-distressed-properties",
     title: "Short Sales & Distressed Properties",
-    seoTitle: "Short Sales & Distressed Properties — Real Estate Specialty Course",
+    seoTitle: "Short Sales & Distressed Properties: Real Estate Specialty Course",
     benefit:
-      "Work short-sale and distressed listings with a clearer process—from lender communication and hardship documentation to realistic pricing and closing risks.",
+      "Work short-sale and distressed listings with a clearer process, from lender communication and hardship documentation to realistic pricing and closing risks.",
     hoursLabel: "3 hours",
     categoryIds: ["professional-development"],
     topicTags: ["short-sales-reo"],
@@ -1185,7 +1185,7 @@ export const courses: Course[] = [
   {
     slug: "reo-default-real-estate",
     title: "REO & Default Real Estate",
-    seoTitle: "REO & Default Real Estate — Specialty Course",
+    seoTitle: "REO & Default Real Estate: Specialty Course",
     benefit:
       "Navigate REO and default properties with a clearer view of bank-owned inventory, occupancy issues, and buyer expectations.",
     hoursLabel: "3 hours",

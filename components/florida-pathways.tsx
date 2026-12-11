@@ -13,7 +13,7 @@ const pathways = [
   {
     step: "01",
     title: "Start your license",
-    body: "63-hour sales pre-license education — classroom, livestream, or self-paced.",
+    body: "63-hour sales pre-license education: classroom, livestream, or self-paced.",
     href: "/florida-real-estate?topic=get-license#courses",
     cta: "View pre-license",
     tone: "cream" as const,
@@ -80,7 +80,7 @@ export function FloridaPathways() {
           </h2>
           <p className="mt-3 text-[1.05rem] leading-7 text-[#746C66]">
             Clear stages from first license through renewal and broker
-            advancement — then filter the catalog to match.
+            advancement, then filter the catalog to match.
           </p>
         </div>
 

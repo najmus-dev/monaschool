@@ -96,7 +96,7 @@ export default function ProfessionalDevelopmentPage() {
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
               Browse topics below, then request information. These programs are
-              available on demand — no fixed tuition or immediate checkout on
+              available on demand. No fixed tuition or immediate checkout on
               this site.
             </p>
           </div>

@@ -59,7 +59,7 @@ const schoolName = "Real Estate & International Business Institute";
 const schoolShortName = "REIB Institute";
 const city = "Orlando";
 const logoSrc = "/institute-logos/REIB_Formal_Institutional_Logo.png";
-const logoAlt = "REIB Institute — Real Estate & International Business Institute";
+const logoAlt = "REIB Institute, Real Estate & International Business Institute";
 const tagline = "Where Education Opens Markets.";
 const dbprLicenseNumber = "ZH1003211";
 const operatingEntity =
@@ -210,7 +210,7 @@ export const site = {
       submit: "Send message",
       summary: "Check the highlighted fields.",
       readyTitle: "Message sent",
-      readyBody: `Thanks — your message was sent to ${schoolShortName}. We will reply to the email you provided.`,
+      readyBody: `Thanks. Your message was sent to ${schoolShortName}. We will reply to the email you provided.`,
       readyError:
         "We could not send your message right now. Please try again, or call the school.",
       subject: `Question for ${schoolName}`,
@@ -320,7 +320,7 @@ export const site = {
     learnEyebrow: "The institute",
     learnTitle: "Learn with REIB Institute",
     learnBody:
-      "Practical education for careers and businesses — Florida licensing when you need it, and specialty business development as programs are confirmed.",
+      "Practical education for careers and businesses: Florida licensing when you need it, and specialty business development as programs are confirmed.",
     learnCta: "About the institute",
     orgEyebrow: "Groups",
     orgTitle: "Training for organizations",
@@ -355,7 +355,7 @@ export const site = {
   about: {
     title: "About REIB",
     heroTitle: "Where Education Opens Markets",
-    lede: "Education that connects knowledge with opportunity — Florida real estate licensing and continuing education, with professional development and international business training available on demand.",
+    lede: "Education that connects knowledge with opportunity. Florida real estate licensing and continuing education, with professional development and international business training available on demand.",
     heroImage: "/images/classroom.jpg",
     heroImageAlt: "Adult learners in a classroom session",
     note: "",
@@ -393,16 +393,27 @@ export const site = {
       name: "Mona L. Cherkaoui",
       role: "Founder, REIB Institute",
       credentials:
-        "Florida Licensed Real Estate Broker & Instructor · Certified Cross-Cultural Trainer & International Business Strategist",
-      image: "/images/mona.png",
+        "Florida Licensed Real Estate Broker & Instructor · Licensed Cross-Cultural Trainer & International Business Strategist · Amazon Bestselling Author",
+      image: "/images/mona.jpeg",
       imageAlt: "Mona L. Cherkaoui, Founder of REIB Institute",
       paragraphs: [
         "After more than two decades in real estate and working with clients from over 130 nationalities, I’ve learned that talent and ambition alone are not always enough. Access to the right knowledge, skills and opportunities can make all the difference.",
         "I have seen professionals obtain licenses without being adequately prepared to build a business. I’ve seen talented entrepreneurs struggle to enter new markets because they lacked cultural understanding. And I’ve seen capable individuals underestimate what they could achieve simply because no one showed them what was possible.",
-        "REIB Institute was created to help bridge those gaps — an educational institution that goes beyond teaching people what they need to know to pass an examination and prepares them for what comes afterward.",
+        "REIB Institute was created to help bridge those gaps: an educational institution that goes beyond teaching people what they need to know to pass an examination and prepares them for what comes afterward.",
       ],
       closing:
         "Whatever your next professional ambition may be, we want to help you approach it with knowledge, confidence and a broader perspective.",
+      book: {
+        label: "Her book",
+        title: "From Medina to Mainstreet",
+        subtitle:
+          "A Woman’s Playbook to Lead, Negotiate and Sell Across Cultures",
+        image: "/images/mona-book.jpg",
+        imageAlt:
+          "Book cover: From Medina to Mainstreet by Mona Loubna Cherkaoui",
+        ctaLabel: "Order on Amazon",
+        href: "https://www.amazon.com/Medina-Mainstreet-Playbook-Negotiate-Cultures-ebook/dp/B0HSMK7KRZ",
+      },
       ctaLabel: "Become an Instructor",
       ctaHref: "/instructors/apply",
     },
@@ -414,7 +425,7 @@ export const site = {
     why: [
       {
         title: "Learn Your Way",
-        body: "Choose a format that fits your schedule — self-paced, livestream, classroom, or correspondence where available.",
+        body: "Choose a format that fits your schedule: self-paced, livestream, classroom, or correspondence where available.",
       },
       {
         title: "Find Your Next Step",
@@ -584,7 +595,7 @@ export const site = {
     title: "Become an instructor",
     label: "Instructor applications",
     heading: "Become an instructor",
-    lede: "Apply to teach Florida real estate, professional development, or international business with REIB Institute. Share your focus, experience, and credentials—the school reviews applications and follows up when there is a fit.",
+    lede: "Apply to teach Florida real estate, professional development, or international business with REIB Institute. Share your focus, experience, and credentials. The school reviews applications and follows up when there is a fit.",
     breadcrumb: "Become an instructor",
   },
   privacy: {

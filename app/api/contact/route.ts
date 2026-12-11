@@ -18,7 +18,7 @@ type ContactBody = {
   teachingProfile?: string;
   message?: string;
   consent?: boolean;
-  /** Honeypot — bots fill this; humans leave it empty. */
+  /** Honeypot: bots fill this; humans leave it empty. */
   companyWebsite?: string;
 };
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       }
 
       await sendSchoolMail({
-        subject: `Newsletter signup — ${site.school.shortName}`,
+        subject: `Newsletter signup: ${site.school.shortName}`,
         replyTo: email,
         text: [
           `First name: ${firstName}`,
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
 
     await sendSchoolMail({
       subject: isInstructor
-        ? `Instructor application — ${site.school.name}`
+        ? `Instructor application: ${site.school.name}`
         : site.ui.form.subject,
       replyTo: email,
       text: lines.join("\n"),

@@ -1,11 +1,7 @@
-"use client";
-
 import { PhoneIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
 import { site } from "@/content/site";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const exploreLinks = [
   { label: "Florida Real Estate Education", href: "/florida-real-estate" },
@@ -90,7 +86,7 @@ function LinkColumn({
   }[];
 }) {
   return (
-    <div data-reveal>
+    <div>
       <h2 className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-black/40">
         {title}
       </h2>
@@ -108,15 +104,12 @@ function LinkColumn({
 }
 
 export function SiteFooter() {
-  const rootRef = useRef<HTMLElement>(null);
-  useScrollReveal(rootRef, { start: "top 92%", y: 18, stagger: 0.05 });
-
   return (
-    <footer ref={rootRef} className="relative mt-auto bg-[#001830]">
+    <footer className="relative mt-auto bg-[#001830]">
       <div className="relative mx-auto max-w-[92rem] px-3 py-3 sm:px-4 lg:px-5">
         <div className="rounded-[1.75rem] bg-white px-6 pb-8 pt-10 sm:rounded-[2rem] sm:px-10 sm:pb-9 sm:pt-11 md:px-14 md:pb-10 md:pt-12">
           <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-14">
-            <div data-reveal className="shrink-0 lg:max-w-[17rem]">
+            <div className="shrink-0 lg:max-w-[17rem]">
               <Link
                 href="/"
                 className="inline-flex"
@@ -152,7 +145,7 @@ export function SiteFooter() {
               <LinkColumn title="Explore Our Programs" links={exploreLinks} />
               <LinkColumn title="Student Resources" links={studentLinks} />
               <LinkColumn title="About REIB" links={aboutLinks} />
-              <div data-reveal>
+              <div>
                 <h2 className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-black/40">
                   Legal &amp; Policies
                 </h2>
@@ -167,10 +160,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div
-            data-reveal
-            className="mt-8 border-t border-black/10 pt-5 text-[0.78rem] leading-5 text-black/50 sm:mt-9 md:mt-10 md:pt-6"
-          >
+          <div className="mt-8 border-t border-black/10 pt-5 text-[0.78rem] leading-5 text-black/50 sm:mt-9 md:mt-10 md:pt-6">
             <p className="font-semibold text-black/65">
               Florida Licensed Real Estate School
             </p>

@@ -1,4 +1,4 @@
-/** Soft silhouette motif — Overlake uses evergreen; REIB uses coastal/skyline shapes in brand color. */
+/** Soft silhouette motif: Overlake uses evergreen; REIB uses coastal/skyline shapes in brand color. */
 export function BrandMotif({
   className = "",
   tone = "light",

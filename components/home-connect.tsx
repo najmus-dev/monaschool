@@ -41,14 +41,24 @@ export function HomeConnect() {
 
   useGSAP(
     () => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-
-      const media = rootRef.current?.querySelector("[data-connect-media]");
+      const media = rootRef.current?.querySelector<HTMLElement>(
+        "[data-connect-media]",
+      );
       const copy = gsap.utils.toArray<HTMLElement>(
         "[data-connect-copy]",
         rootRef.current,
       );
+
+      const show = () => {
+        if (media) gsap.set(media, { autoAlpha: 1, x: 0, clearProps: "transform" });
+        gsap.set(copy, { autoAlpha: 1, y: 0, clearProps: "transform" });
+      };
+
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        show();
+        return;
+      }
 
       if (media) gsap.set(media, { autoAlpha: 0, x: -36 });
       gsap.set(copy, { autoAlpha: 0, y: 28 });
@@ -81,6 +91,14 @@ export function HomeConnect() {
         },
         media ? "-=0.35" : 0,
       );
+
+      const st = tl.scrollTrigger;
+      if (st && st.progress > 0) {
+        show();
+        tl.progress(1);
+      }
+
+      return () => show();
     },
     { scope: rootRef },
   );
@@ -139,7 +157,7 @@ export function HomeConnect() {
   return (
     <section ref={rootRef} className="bg-[#F8F5F0]">
       <div className="mx-auto grid w-full max-w-[90rem] grid-cols-1 items-start gap-10 px-4 py-16 sm:px-6 md:gap-12 md:py-20 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,0.52fr)] lg:items-stretch lg:gap-x-20 lg:px-8 lg:py-24 xl:gap-x-24">
-        {/* Photo is desktop-only — on mobile it crowds the form and isn’t needed. */}
+        {/* Photo is desktop-only: on mobile it crowds the form and isn’t needed. */}
         <div
           data-connect-media
           className="relative hidden aspect-[4/5] w-full overflow-hidden rounded-[var(--radius-media)] lg:block lg:aspect-auto lg:h-full lg:min-h-0"
@@ -315,7 +333,7 @@ export function HomeConnect() {
 
             {sent ? (
               <p className="mt-4 text-sm leading-6 text-black/70">
-                Thanks — you are signed up for updates. We will use{" "}
+                Thanks. You are signed up for updates. We will use{" "}
                 <span className="font-semibold text-black">{email.trim()}</span>{" "}
                 for school news.
               </p>

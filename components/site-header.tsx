@@ -446,7 +446,7 @@ export function SiteHeader() {
   useGSAP(
     () => {
       if (!menuOpen || !panelRef.current) return;
-      // Desktop megamenu only — smaller breakpoints use MobileNavPanel.
+      // Desktop megamenu only: smaller breakpoints use MobileNavPanel.
       if (!window.matchMedia("(min-width: 1280px)").matches) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
@@ -659,7 +659,7 @@ export function SiteHeader() {
             id={`${panelId}-desktop`}
             className="mt-3 hidden xl:block"
           >
-            {/* Scroll lives here — not on the GSAP-animated node (transforms break overflow). */}
+            {/* Scroll lives here: not on the GSAP-animated node (transforms break overflow). */}
             <div
               ref={menuScrollRef}
               data-menu-scroll

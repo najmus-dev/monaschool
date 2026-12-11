@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const category = getLearningCategory("international-business");
 
-/** Mona’s International Business placement map — same course pages where shared. */
+/** Mona’s International Business placement map: same course pages where shared. */
 const ibGroups = [
   {
     id: "cross-cultural-communication",
@@ -113,7 +113,7 @@ export default function InternationalBusinessPage() {
             </h2>
             <p className="mt-3 text-[0.98rem] leading-7 text-[#5A6B7A]">
               Browse focus areas below, then request information. These programs
-              are available on demand — no fixed tuition or immediate checkout
+              are available on demand. No fixed tuition or immediate checkout
               on this site.
             </p>
           </div>

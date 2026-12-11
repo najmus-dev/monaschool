@@ -144,7 +144,7 @@ export function courseJsonLd(course: Course) {
 
   const instances = course.formats.map((format) => ({
     "@type": "CourseInstance",
-    name: `${course.title} — ${format.formatLabel}`,
+    name: `${course.title}: ${format.formatLabel}`,
     courseMode: courseModeForFormat(format.format),
     ...(format.courseNumber ? { courseCode: format.courseNumber } : {}),
   }));

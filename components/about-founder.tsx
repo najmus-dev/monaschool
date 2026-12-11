@@ -62,6 +62,40 @@ export function AboutFounder() {
             </p>
           </div>
 
+          {copy.book ? (
+            <a
+              data-reveal
+              href={copy.book.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-7 flex gap-4 rounded-[1.1rem] bg-[#F8F5F0] p-3.5 transition-colors hover:bg-[#f0ebe2] sm:gap-5 sm:p-4"
+            >
+              <div className="relative h-[7.5rem] w-[5rem] shrink-0 overflow-hidden rounded-md shadow-[0_8px_20px_rgba(0,0,0,0.12)] sm:h-[9rem] sm:w-[6rem]">
+                <Image
+                  src={copy.book.image}
+                  alt={copy.book.imageAlt}
+                  fill
+                  sizes="96px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col justify-center py-0.5">
+                <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-[#C08430]">
+                  {copy.book.label}
+                </p>
+                <p className="mt-1.5 font-sans text-[1.02rem] font-bold leading-snug text-[#001830] sm:text-[1.08rem]">
+                  {copy.book.title}
+                </p>
+                <p className="mt-1 text-[0.88rem] leading-5 text-[#5A6B7A] sm:text-[0.92rem] sm:leading-6">
+                  {copy.book.subtitle}
+                </p>
+                <span className="mt-3 inline-flex text-[0.88rem] font-bold text-[#002448] underline-offset-2 group-hover:underline">
+                  {copy.book.ctaLabel} →
+                </span>
+              </div>
+            </a>
+          ) : null}
+
           <div className="mt-6 space-y-4">
             {copy.paragraphs.map((paragraph) => (
               <p

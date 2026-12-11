@@ -260,7 +260,7 @@ export function CourseLanding({ course }: { course: Course }) {
         </div>
       </section>
 
-      {/* 2. Standard course information — before purchase */}
+      {/* 2. Standard course information: before purchase */}
       <section
         data-reveal-section
         id="course-information"
