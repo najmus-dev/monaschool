@@ -6,6 +6,7 @@ import gsap from "gsap";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { openSiteMenu } from "@/lib/menu-events";
 
 gsap.registerPlugin(useGSAP);
 
@@ -217,7 +218,7 @@ export function HomeHero() {
               Florida Real Estate Education.
             </span>
             <span className="block text-[clamp(1.2rem,4.1vw,3.15rem)]">
-              Global Business Training.
+              International Business Readiness.
             </span>
           </h1>
           <p className="mt-5 max-w-[38rem] font-sans text-[1.08rem] font-normal leading-[1.65] text-white/90 sm:mt-6 sm:text-[1.15rem] sm:leading-[1.7] lg:text-[1.2rem]">
@@ -236,6 +237,13 @@ export function HomeHero() {
             >
               {site.home.heroSecondary}
             </Link>
+            <button
+              type="button"
+              onClick={() => openSiteMenu("florida-real-estate")}
+              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[#C08430]/70 bg-[#C08430]/15 px-5 text-[0.9rem] font-bold text-[#F4F0E8] backdrop-blur-sm transition-colors hover:border-[#C08430] hover:bg-[#C08430] hover:text-[#001830]"
+            >
+              {site.home.heroTertiary}
+            </button>
           </div>
         </div>
 

@@ -13,6 +13,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { OPEN_SITE_MENU_EVENT } from "@/lib/menu-events";
 import { MobileNavPanel } from "./mobile-nav-panel";
 
 gsap.registerPlugin(useGSAP);
@@ -413,6 +414,23 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
+    const onOpenMenu = (event: Event) => {
+      const detail = (event as CustomEvent<{ key?: MenuKey }>).detail;
+      const nextKey = detail?.key;
+      if (
+        nextKey &&
+        menuSections.some((section) => section.key === nextKey && section.hasPanel)
+      ) {
+        setActiveMenu(nextKey);
+      }
+      setMenuOpen(true);
+    };
+
+    window.addEventListener(OPEN_SITE_MENU_EVENT, onOpenMenu);
+    return () => window.removeEventListener(OPEN_SITE_MENU_EVENT, onOpenMenu);
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -528,11 +546,11 @@ export function SiteHeader() {
             menuOpen ? "bg-white" : "bg-white lg:bg-white/90"
           }`}
         >
-          <Link
-            href="/"
+        <Link
+          href="/"
             className="relative z-10 shrink-0"
-            aria-label={`${site.school.name}, home`}
-          >
+          aria-label={`${site.school.name}, home`}
+        >
             <Image
               src={site.school.logoSrc}
               alt={site.school.logoAlt}
@@ -542,10 +560,10 @@ export function SiteHeader() {
               unoptimized
               className="h-[4.25rem] w-auto max-w-[16rem] object-contain object-left sm:h-[4.75rem] sm:max-w-[18.5rem] lg:h-[5.35rem] lg:max-w-[22rem] xl:h-[5.5rem] xl:max-w-[23rem] 2xl:h-[5.6rem] 2xl:max-w-[24rem]"
             />
-          </Link>
+        </Link>
 
-          <nav
-            aria-label="Primary"
+        <nav
+          aria-label="Primary"
             className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex 2xl:gap-1.5"
           >
             {desktopNav.map((item) => {
@@ -582,18 +600,18 @@ export function SiteHeader() {
                   </button>
                 );
               }
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
                   className={`${navItemClass} text-[#111111]`}
                   onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <a
@@ -622,11 +640,11 @@ export function SiteHeader() {
               <EnvelopeSimpleIcon size={17} weight="bold" aria-hidden />
               <span>Contact</span>
             </Link>
-            <button
-              type="button"
+          <button
+            type="button"
               className="inline-flex size-10 items-center justify-center rounded-full text-black xl:hidden"
               aria-expanded={menuOpen}
-              aria-controls={panelId}
+            aria-controls={panelId}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               onClick={() => setMenuOpen((value) => !value)}
             >
@@ -641,10 +659,10 @@ export function SiteHeader() {
                     menuOpen ? "w-5 -translate-y-[6px] -rotate-45" : ""
                   }`}
                 />
-              </span>
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
+      </div>
 
         <MobileNavPanel
           open={menuOpen}
@@ -675,9 +693,9 @@ export function SiteHeader() {
                     const active =
                       section.hasPanel && section.key === activeMenu;
                     if (!section.hasPanel) {
-                      return (
+              return (
                         <li key={section.key}>
-                          <Link
+                  <Link
                             href={section.href}
                             className="flex w-full items-center rounded-xl px-3 py-2.5 text-left text-[0.95rem] font-medium text-black/55 transition-colors hover:text-black sm:px-3.5 sm:py-3 sm:text-[1rem]"
                             style={{ backgroundColor: "transparent" }}
@@ -692,7 +710,7 @@ export function SiteHeader() {
                             onClick={() => setMenuOpen(false)}
                           >
                             {section.label}
-                          </Link>
+                  </Link>
                         </li>
                       );
                     }
@@ -807,10 +825,10 @@ export function SiteHeader() {
                                       {label}
                                     </Link>
                                   )}
-                                </li>
-                              );
-                            })}
-                          </ul>
+                </li>
+              );
+            })}
+          </ul>
                         </div>
                       ))}
                     </div>
@@ -837,7 +855,7 @@ export function SiteHeader() {
             </div>
             </div>
           </div>
-        ) : null}
+      ) : null}
       </div>
     </header>
   );

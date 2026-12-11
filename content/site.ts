@@ -258,13 +258,14 @@ export const site = {
     metaTitle: "Where Education Opens Markets",
     heroBadge: schoolShortName,
     heroEyebrow: "Your success is our business",
-    heroTitle: "Florida Real Estate Education. Global Business Training.",
+    heroTitle: "Florida Real Estate Education. International Business Readiness.",
     heroBody:
       "Whether you're starting a real estate career, advancing your profession or expanding into global markets, we equip you with the knowledge, skills and confidence to succeed.",
     heroPrimary: "Explore Real Estate Courses",
     heroPrimaryHref: "/florida-real-estate",
     heroSecondary: "Explore Professional Training",
     heroSecondaryHref: "/professional-development",
+    heroTertiary: "Our 3 education pathways",
     heroImage: "/images/hero-banner.jpg",
     heroImageAlt:
       "Adult learners in a classroom taking notes and working on laptops.",
