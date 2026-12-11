@@ -77,7 +77,7 @@ export function CourseCard({
       </div>
 
       <Link
-        href={`/courses/${course.slug}#formats`}
+        href={`/courses/${course.slug}`}
         className="absolute inset-0 z-20"
         aria-label={`${site.ui.viewCourse}: ${course.title}`}
       />

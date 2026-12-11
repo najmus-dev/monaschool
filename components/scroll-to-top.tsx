@@ -12,21 +12,40 @@ export function ScrollToTop() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (window.location.hash) return;
+
+    window.history.scrollRestoration = "manual";
 
     const html = document.documentElement;
     const previous = html.style.scrollBehavior;
     html.style.scrollBehavior = "auto";
 
-    window.scrollTo(0, 0);
-    // Next can restore scroll after the first paint; force again next frame.
-    const raf = window.requestAnimationFrame(() => {
-      window.scrollTo(0, 0);
+    const hash = window.location.hash;
+    if (hash) {
+      const id = decodeURIComponent(hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        const raf = window.requestAnimationFrame(() => {
+          target.scrollIntoView({ block: "start" });
+          html.style.scrollBehavior = previous;
+        });
+        return () => {
+          window.cancelAnimationFrame(raf);
+          html.style.scrollBehavior = previous;
+        };
+      }
       html.style.scrollBehavior = previous;
-    });
+      return;
+    }
+
+    const reset = () => window.scrollTo(0, 0);
+    reset();
+
+    const timers = [0, 50, 150, 300].map((ms) => window.setTimeout(reset, ms));
+    const raf = window.requestAnimationFrame(reset);
 
     return () => {
       window.cancelAnimationFrame(raf);
+      timers.forEach((id) => window.clearTimeout(id));
       html.style.scrollBehavior = previous;
     };
   }, [pathname]);
