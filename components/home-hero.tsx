@@ -214,10 +214,11 @@ export function HomeHero() {
             {site.home.heroEyebrow}
           </p>
           <h1 className="mt-3.5 font-sans font-bold uppercase leading-[1.05] tracking-[-0.035em] text-[#F4F0E8] sm:mt-4">
-            <span className="block whitespace-nowrap text-[clamp(1.2rem,4.1vw,3.15rem)]">
-              Florida Real Estate Education.
+            <span className="block whitespace-nowrap text-[clamp(1.05rem,3.6vw,3.15rem)]">
+              Florida Real Estate Education{" "}
+              <span className="text-[#C08430]">&amp;</span>
             </span>
-            <span className="block text-[clamp(1.2rem,4.1vw,3.15rem)]">
+            <span className="block whitespace-nowrap text-[clamp(1.05rem,3.6vw,3.15rem)]">
               International Business Readiness.
             </span>
           </h1>
@@ -240,7 +241,7 @@ export function HomeHero() {
             <button
               type="button"
               onClick={() => openSiteMenu("florida-real-estate")}
-              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[#C08430]/70 bg-[#C08430]/15 px-5 text-[0.9rem] font-bold text-[#F4F0E8] backdrop-blur-sm transition-colors hover:border-[#C08430] hover:bg-[#C08430] hover:text-[#001830]"
+              className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-white/55 bg-white/10 px-5 text-[0.9rem] font-bold text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white/20"
             >
               {site.home.heroTertiary}
             </button>
