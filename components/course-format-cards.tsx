@@ -105,7 +105,9 @@ export function CourseFormatCards({ course }: { course: Course }) {
             ? "Enroll now on the partner site for video, exams, and payment."
             : viewDates
               ? "View dates on the partner site, then enroll for the session that fits."
-              : "Get notified when registration opens for this format.";
+              : option.format === "livestream" || option.format === "classroom"
+                ? "Live dates for this format are not open for online enrollment yet. Contact the school to request the next session."
+                : "Get notified when registration opens for this format.";
         const beforeLabel = bookstore
           ? "Before you order"
           : "Before you register";
@@ -212,11 +214,7 @@ export function CourseFormatCards({ course }: { course: Course }) {
                   </a>
                 ) : (
                   <a
-                    href={
-                      bookstore || option.enrollUrl.startsWith("/")
-                        ? notifyHref(course, option)
-                        : option.enrollUrl
-                    }
+                    href={notifyHref(course, option)}
                     className="inline-flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] bg-[#8FA3B8] px-4 text-[0.9rem] font-bold text-black transition-colors hover:bg-black hover:text-white"
                   >
                     {primaryLabel}

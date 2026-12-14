@@ -130,16 +130,19 @@ export function courseJsonLd(course: Course) {
   const image = absoluteUrl(heroImageForCourse(course));
 
   const offers = course.formats
-    .filter((format) => format.enrollReady && format.priceCents > 0)
+    .filter(
+      (format) =>
+        format.enrollReady !== false &&
+        format.priceCents > 0 &&
+        /^https?:\/\//i.test(format.enrollUrl),
+    )
     .map((format) => ({
       "@type": "Offer",
       category: format.formatLabel,
       price: (format.priceCents / 100).toFixed(2),
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
-      url: format.enrollUrl.startsWith("http")
-        ? format.enrollUrl
-        : absoluteUrl(format.enrollUrl),
+      url: format.enrollUrl,
     }));
 
   const instances = course.formats.map((format) => ({

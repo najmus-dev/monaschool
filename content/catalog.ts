@@ -35,7 +35,11 @@ export type CourseFormatOption = {
   priceCents: number;
   priceLabel: string;
   enrollUrl: string;
-  /** When false, show Request Next Dates even for self-paced (partner product not live). */
+  /**
+   * When false, do not send buyers to a partner checkout URL for this format.
+   * Use for livestream/classroom (or any format) until CME has a real live product
+   * page. The UI shows Get Notified and routes to the contact form instead.
+   */
   enrollReady?: boolean;
 };
 
@@ -252,7 +256,7 @@ export const learningCategories: LearningCategory[] = [
   },
 ];
 
-export const courses: Course[] = [
+const catalogCourses: Course[] = [
   {
     slug: "sales-pre-license",
     title: "Sales Pre-License, 63 hours",
@@ -277,8 +281,9 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033527", 184, enroll63Hour),
-      fmt("live", "livestream", "Livestream", "0033534", 390, enroll63Hour),
-      fmt("class", "classroom", "In person", "0033539", 420, enroll63Hour),
+      // Live CME product pages not published yet; do not reuse self-paced shop URL.
+      fmt("live", "livestream", "Livestream", "0033534", 390, enroll63Hour, false),
+      fmt("class", "classroom", "In person", "0033539", 420, enroll63Hour, false),
     ],
     published: true,
     featured: true,
@@ -306,8 +311,8 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033532", 330, enrollBroker72),
-      fmt("live", "livestream", "Livestream", "0033536", 344, enrollBroker72),
-      fmt("class", "classroom", "In person", "0033541", 490, enrollBroker72),
+      fmt("live", "livestream", "Livestream", "0033536", 344, enrollBroker72, false),
+      fmt("class", "classroom", "In person", "0033541", 490, enrollBroker72, false),
     ],
     published: true,
     featured: true,
@@ -335,8 +340,8 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033528", 124.99, enroll45Hour),
-      fmt("live", "livestream", "Livestream", "0033535", 214, enroll45Hour),
-      fmt("class", "classroom", "In person", "0033540", 225, enroll45Hour),
+      fmt("live", "livestream", "Livestream", "0033535", 214, enroll45Hour, false),
+      fmt("class", "classroom", "In person", "0033540", 225, enroll45Hour, false),
     ],
     published: true,
     featured: true,
@@ -365,7 +370,7 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033533", 25, enroll14Hour),
-      fmt("live", "livestream", "Livestream", "0033533", 114, enroll14Hour),
+      fmt("live", "livestream", "Livestream", "0033533", 114, enroll14Hour, false),
       fmt(
         "corr",
         "correspondence",
@@ -373,8 +378,9 @@ export const courses: Course[] = [
         "0033537",
         29.95,
         enroll14Hour,
+        false,
       ),
-      fmt("class", "classroom", "In person", "0033538", 134, enroll14Hour),
+      fmt("class", "classroom", "In person", "0033538", 134, enroll14Hour, false),
     ],
     published: true,
     featured: true,
@@ -398,8 +404,8 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033530", 14.95, enrollCoreLaw),
-      fmt("live", "livestream", "Livestream", "0033530", 29, enrollCoreLaw),
-      fmt("class", "classroom", "In person", "0033530", 39, enrollCoreLaw),
+      fmt("live", "livestream", "Livestream", "0033530", 29, enrollCoreLaw, false),
+      fmt("class", "classroom", "In person", "0033530", 39, enrollCoreLaw, false),
     ],
     published: true,
   },
@@ -423,8 +429,8 @@ export const courses: Course[] = [
     priceNote,
     formats: [
       fmt("sp", "self-paced", "Self-paced", "0033529", 14.95, enrollEthics),
-      fmt("live", "livestream", "Livestream", "0033529", 29, enrollEthics),
-      fmt("class", "classroom", "In person", "0033529", 39, enrollEthics),
+      fmt("live", "livestream", "Livestream", "0033529", 29, enrollEthics, false),
+      fmt("class", "classroom", "In person", "0033529", 39, enrollEthics, false),
     ],
     published: true,
   },
@@ -488,6 +494,7 @@ export const courses: Course[] = [
         "0033543",
         214,
         enrollBrokerPostMgmt,
+        false,
       ),
       fmt(
         "class",
@@ -496,6 +503,7 @@ export const courses: Course[] = [
         "0033544",
         214,
         enrollBrokerPostMgmt,
+        false,
       ),
     ],
     published: true,
@@ -1211,6 +1219,45 @@ export const courses: Course[] = [
     published: true,
   },
 ];
+
+/**
+ * Safety net: livestream / classroom / correspondence must not reuse a
+ * self-paced Class Made Easy shop URL. Those formats stay listed with tuition,
+ * but enrollment goes to contact until CME publishes a real live product page.
+ */
+function guardSharedPartnerCheckouts(course: Course): Course {
+  const selfPacedPartnerUrls = new Set(
+    course.formats
+      .filter(
+        (format) =>
+          format.format === "self-paced" &&
+          format.enrollUrl.includes("classmadeeasy.com"),
+      )
+      .map((format) => format.enrollUrl),
+  );
+  if (selfPacedPartnerUrls.size === 0) return course;
+
+  return {
+    ...course,
+    formats: course.formats.map((format) => {
+      const sharesSelfPacedCheckout =
+        (format.format === "livestream" ||
+          format.format === "classroom" ||
+          format.format === "correspondence") &&
+        selfPacedPartnerUrls.has(format.enrollUrl);
+
+      if (!sharesSelfPacedCheckout) return format;
+
+      return {
+        ...format,
+        enrollReady: false,
+        enrollUrl: `/contact?interest=registration&course=${encodeURIComponent(course.slug)}&format=${encodeURIComponent(format.formatLabel)}`,
+      };
+    }),
+  };
+}
+
+export const courses: Course[] = catalogCourses.map(guardSharedPartnerCheckouts);
 
 /** Live sessions across categories. Empty until REIB supplies dates. */
 export const upcomingSessions: {

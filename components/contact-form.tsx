@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { site } from "@/content/site";
+import { getCourse, site } from "@/content/site";
 
 type Errors = {
   name?: string;
@@ -93,21 +93,23 @@ export function ContactForm({
         );
       }
     }
-    const course = searchParams.get("course");
+    const courseSlug = searchParams.get("course");
     const format = searchParams.get("format");
     const path = searchParams.get("path");
-    if (course || format || path) {
+    if (courseSlug || format || path) {
       const pathLabel = path
         ?.split("-")
         .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
         .join(" ");
+      const courseTitle =
+        (courseSlug ? getCourse(courseSlug)?.title : null) ?? courseSlug;
       setMessage(
         [
           pathLabel ? `Learning path: ${pathLabel}` : "",
-          course ? `Course: ${course}` : "",
+          courseTitle ? `Course: ${courseTitle}` : "",
           format ? `Format: ${format}` : "",
-          course || format
-            ? "Please share the next available dates."
+          courseSlug || format
+            ? "Please share the next available dates for this format."
             : "Please share what is available for this path.",
         ]
           .filter(Boolean)
