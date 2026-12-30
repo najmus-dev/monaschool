@@ -58,7 +58,6 @@ export async function signUp(
     if (await hasRegistered(classId, email)) {
       return { error: "This email is already signed up for this class." };
     }
-    if (item.seatsLeft < 1) return { error: "Sorry, this class is now full." };
 
     const now = new Date();
     await addRegistration({
@@ -116,7 +115,7 @@ export async function signUp(
         "",
         ...details,
         "",
-        "Next step: our team will contact you to arrange payment. Your seat is confirmed once payment is received.",
+        "Next step: our team will contact you to arrange payment. Your registration is confirmed once payment is received.",
         ...(item.format === "livestream" ? ["Your Zoom link appears in your student account after payment."] : []),
         ...account,
         "",

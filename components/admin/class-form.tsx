@@ -44,7 +44,6 @@ export function ClassForm({
     endTime: current?.endTime ?? "17:00",
     location: current?.location ?? "",
     zoomLink: current?.zoomLink ?? "",
-    seats: String(current?.seats ?? 20),
     price: current ? String(current.price) : "",
     notes: current?.notes ?? "",
   });
@@ -173,11 +172,7 @@ export function ClassForm({
           )}
         </Section>
 
-        <Section title="Seats and price" text="The price comes from the catalog. Change it if needed.">
-          <label className={adminLabel}>
-            Seats
-            <input type="number" required min={1} step={1} {...set("seats")} className={adminField} />
-          </label>
+        <Section title="Price" text="The price comes from the catalog. Change it if needed.">
           <label className={adminLabel}>
             Price (USD)
             <input type="number" required min={0} step="0.01" placeholder="0.00" {...set("price")} className={adminField} />
@@ -213,7 +208,6 @@ export function ClassForm({
                   : "Not set"
               }
             />
-            <Row label="Seats" value={values.seats || "Not set"} />
             <Row label="Price" value={formatMoney(Number(values.price))} />
           </dl>
 

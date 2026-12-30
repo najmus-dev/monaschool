@@ -28,7 +28,6 @@ export type ClassRow = {
   startTime: string;
   endTime: string;
   location: string;
-  seats: number;
   price: number;
   published: boolean;
   cancelled: boolean;
@@ -102,7 +101,7 @@ export function ClassList({ rows }: { rows: ClassRow[] }) {
           <p className="mt-1 max-w-sm text-sm text-muted">
             {search
               ? "Try a different course name or location."
-              : "Add a class with its date, time and seats. It stays a draft until you publish it."}
+              : "Add a class with its date and time. It stays a draft until you publish it."}
           </p>
           {search ? null : (
             <Link href="/admin/classes/new" className={`${adminButton.primary} mt-5`}>
@@ -143,7 +142,6 @@ export function ClassList({ rows }: { rows: ClassRow[] }) {
                     )}
                     {row.format === "livestream" ? "Livestream" : row.location || "Classroom"}
                   </span>
-                  <span>{row.seats} seats</span>
                   <span>{formatMoney(row.price)}</span>
                 </p>
               </div>

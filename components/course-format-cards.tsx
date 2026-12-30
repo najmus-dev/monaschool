@@ -118,10 +118,8 @@ export function CourseFormatCards({
         const enrollNow = isImmediatePurchase(option);
         const viewDates = isScheduledFormat(option);
         const getNotified = option.enrollReady === false;
-        // A published class with free seats replaces the usual button.
-        const dates = classes.filter(
-          (item) => item.format === option.format && item.seatsLeft > 0,
-        );
+        // A published class replaces the usual button.
+        const dates = classes.filter((item) => item.format === option.format);
         const scheduled =
           dates.find((item) => item.id === picked[option.id]) ?? dates[0];
         const meta = enrollMeta(course, option, getNotified, scheduled);
@@ -141,7 +139,7 @@ export function CourseFormatCards({
                 ? "Request Private Training"
                 : site.ui.getNotified;
         const helperCopy = scheduled
-          ? "Reserve your seat and our team will contact you to arrange payment."
+          ? "Register and our team will contact you to arrange payment."
           : bookstore
           ? enrollNow
             ? "Order this print book. Shipping and tax are confirmed at checkout."
@@ -226,11 +224,6 @@ export function CourseFormatCards({
                       ))}
                     </select>
                   </label>
-                ) : null}
-                {scheduled && scheduled.seatsLeft <= 5 ? (
-                  <p className="border-t border-black/10 py-3 text-[0.84rem] font-semibold text-price">
-                    {scheduled.seatsLeft} {scheduled.seatsLeft === 1 ? "seat" : "seats"} left
-                  </p>
                 ) : null}
                 {option.courseNumber ? (
                   <p className="border-t border-black/10 py-3 text-[0.84rem] text-[#888888]">

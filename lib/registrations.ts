@@ -31,24 +31,18 @@ export type RegistrationInput = {
 export type Registration = RegistrationInput & { id: string };
 
 /** What the public may see: no Zoom link and no private notes. */
-export type OpenClass = Omit<ScheduledClass, "zoomLink" | "notes" | "published"> & {
-  seatsLeft: number;
-};
+export type OpenClass = Omit<ScheduledClass, "zoomLink" | "notes" | "published">;
 
 async function collection() {
   return getCollection<RegistrationInput>("registrations");
 }
 
-const holdsSeat = { status: { $ne: "cancelled" as const } };
+const notCancelled = { status: { $ne: "cancelled" as const } };
 
-async function toOpenClass(item: ScheduledClass): Promise<OpenClass> {
-  const taken = await (await collection()).countDocuments({ classId: item.id, ...holdsSeat });
+function toOpenClass(item: ScheduledClass): OpenClass {
   // List the public fields one by one so private ones are never sent by accident.
-  const { id, courseSlug, format, startDate, endDate, startTime, endTime, location, seats, price } = item;
-  return {
-    id, courseSlug, format, startDate, endDate, startTime, endTime, location, seats, price,
-    seatsLeft: Math.max(0, seats - taken),
-  };
+  const { id, courseSlug, format, startDate, endDate, startTime, endTime, location, price } = item;
+  return { id, courseSlug, format, startDate, endDate, startTime, endTime, location, price };
 }
 
 const isOpen = (item: ScheduledClass) =>
@@ -59,7 +53,7 @@ export async function listOpenClasses(courseSlug?: string): Promise<OpenClass[]>
   const classes = (await listClasses()).filter(
     (item) => (!courseSlug || item.courseSlug === courseSlug) && isOpen(item),
   );
-  return Promise.all(classes.map(toOpenClass));
+  return classes.map(toOpenClass);
 }
 
 export async function findOpenClass(id: string): Promise<OpenClass | null> {
@@ -84,7 +78,7 @@ export async function findRegistration(id: string) {
 }
 
 export async function hasRegistered(classId: string, email: string) {
-  return Boolean(await (await collection()).findOne({ classId, email, ...holdsSeat }));
+  return Boolean(await (await collection()).findOne({ classId, email, ...notCancelled }));
 }
 
 export async function addRegistration(registration: RegistrationInput) {

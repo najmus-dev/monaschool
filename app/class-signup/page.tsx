@@ -19,7 +19,7 @@ export default function SignupPage({ searchParams }: PageProps<"/class-signup">)
       <SimplePageHero
         breadcrumb="Class Signup"
         label="Live classes"
-        title="Reserve your seat"
+        title="Register for your class"
         lede="Send your details and our team will contact you to arrange payment."
       />
       <section className="bg-white">
@@ -41,7 +41,7 @@ async function Signup({
   const item =
     typeof id === "string" ? await findOpenClass(id).catch(() => null) : null;
 
-  if (!item || item.seatsLeft < 1) {
+  if (!item) {
     return (
       <p className="text-ink">
         This class is not open for signup.{" "}

@@ -101,10 +101,6 @@ export async function submitClass(
   if (!startTime || !endTime) return fail("Enter the start and end time.");
   if (endTime <= startTime) return fail("The end time must be after the start.");
 
-  const seats = Number(values.seats);
-  if (!Number.isInteger(seats) || seats < 1) {
-    return fail("Seats must be a whole number, at least 1.");
-  }
   const price = values.price ? Number(values.price) : chosen.price;
   if (!Number.isFinite(price) || price < 0) return fail("Check the price.");
 
@@ -125,7 +121,6 @@ export async function submitClass(
     endTime,
     location: values.location ?? "",
     zoomLink,
-    seats,
     price,
     published: values.published === "on",
     cancelled: false,

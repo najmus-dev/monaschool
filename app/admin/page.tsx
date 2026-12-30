@@ -43,7 +43,6 @@ async function Classes({ searchParams }: Pick<PageProps<"/admin">, "searchParams
     startTime: item.startTime,
     endTime: item.endTime,
     location: item.location,
-    seats: item.seats,
     price: item.price,
     published: item.published,
     cancelled: Boolean(item.cancelled),
@@ -55,7 +54,6 @@ async function Classes({ searchParams }: Pick<PageProps<"/admin">, "searchParams
   const stats = [
     { label: "Upcoming classes", value: String(upcoming.length) },
     { label: "Published", value: String(upcoming.filter((r) => r.published).length) },
-    { label: "Seats scheduled", value: String(upcoming.reduce((n, r) => n + r.seats, 0)) },
     {
       label: "Next class",
       value: next ? formatDay(next.startDate, { month: "short", day: "numeric" }) : "None",
@@ -88,7 +86,7 @@ async function Classes({ searchParams }: Pick<PageProps<"/admin">, "searchParams
         </p>
       ) : (
         <>
-          <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-3">
             {stats.map((stat) => (
               <div key={stat.label} className={`${adminCard} p-4`}>
                 <dt className="text-sm text-muted">{stat.label}</dt>

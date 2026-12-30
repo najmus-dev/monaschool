@@ -103,7 +103,7 @@ export function SignupForm({
           disabled={pending}
           className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-[#002448] px-5 text-[0.9rem] font-bold text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {pending ? "Sending..." : "Reserve my seat"}
+          {pending ? "Sending..." : "Register Now"}
         </button>
       </div>
     </form>

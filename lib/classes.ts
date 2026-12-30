@@ -12,7 +12,6 @@ export type ClassInput = {
   endTime: string;
   location: string;
   zoomLink: string;
-  seats: number;
   price: number; // USD
   published: boolean;
   notes: string;

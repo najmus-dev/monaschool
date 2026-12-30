@@ -116,7 +116,7 @@ async function Dashboard() {
                 )}
                 {signup.status === "new" || signup.status === "contacted" ? (
                   <p className="mt-4 border-t border-line pt-4 text-muted">
-                    To pay and confirm your seat, call {site.school.phoneDisplay}.
+                    To pay and confirm your registration, call {site.school.phoneDisplay}.
                   </p>
                 ) : null}
               </li>
