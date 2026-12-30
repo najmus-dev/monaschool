@@ -6,6 +6,8 @@ export type MailPayload = {
   subject: string;
   text: string;
   replyTo?: string;
+  /** Defaults to the school inbox. */
+  to?: string;
 };
 
 function smtpConfigured() {
@@ -102,7 +104,7 @@ export async function probeSmtp() {
 }
 
 export async function sendSchoolMail(payload: MailPayload) {
-  const to = getMailTo();
+  const to = payload.to || getMailTo();
   if (!to) {
     throw new Error("No school inbox configured.");
   }

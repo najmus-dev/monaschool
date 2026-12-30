@@ -237,8 +237,6 @@ export function MobileNavPanel({
               <div className="mt-2 border-t border-black/10 pt-1">
                 <a
                   href={site.ui.studentLoginHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="flex items-center justify-between py-3.5 text-[1.02rem] font-semibold text-black"
                   onClick={onClose}
                 >

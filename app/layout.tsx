@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { HideOnAdmin } from "@/components/hide-on-admin";
 import { JsonLd } from "@/components/json-ld";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { SiteFooter } from "@/components/site-footer";
@@ -94,11 +95,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {site.ui.skipToContent}
         </a>
         <ScrollToTop />
-        <SiteHeader />
+        <HideOnAdmin>
+          <SiteHeader />
+        </HideOnAdmin>
         <main id="content" className="flex-1">
           {children}
         </main>
-        <SiteFooter />
+        <HideOnAdmin>
+          <SiteFooter />
+        </HideOnAdmin>
       </body>
     </html>
   );

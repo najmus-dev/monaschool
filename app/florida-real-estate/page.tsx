@@ -181,8 +181,6 @@ export default function FloridaRealEstatePage() {
             </Link>
             <a
               href={site.ui.studentLoginHref}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] border border-[#001830]/20 bg-white px-5 text-[0.9rem] font-bold text-[#001830] transition-colors hover:border-[#001830] hover:bg-[#F4F7FA]"
             >
               Student login

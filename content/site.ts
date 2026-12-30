@@ -131,7 +131,7 @@ export const site = {
     sessionsNote:
       "Live class dates appear here when the school publishes a schedule.",
     studentLogin: "Student Login",
-    studentLoginHref: partnerAccount,
+    studentLoginHref: "/login",
     formatLabel: "Format",
     chooseFormat: "See formats & enroll",
     seeBookOrder: "See order options",

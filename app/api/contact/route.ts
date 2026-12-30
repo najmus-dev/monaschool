@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
-import { sendSchoolMail } from "@/lib/mail";
+import { addInquiry, addSubscriber } from "@/lib/inbox";
+import { sendSchoolMail, type MailPayload } from "@/lib/mail";
 
 type ContactBody = {
   type?: "contact" | "newsletter" | "instructor";
@@ -24,6 +25,15 @@ type ContactBody = {
 
 function isEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+/** Saves to admin and emails the school. Fails only if both do. */
+async function deliver(save: () => Promise<void>, mail: MailPayload) {
+  const [saved, sent] = await Promise.allSettled([save(), sendSchoolMail(mail)]);
+  for (const result of [saved, sent]) {
+    if (result.status === "rejected") console.error("[contact]", result.reason);
+  }
+  if (saved.status === "rejected" && sent.status === "rejected") throw sent.reason;
 }
 
 export async function POST(request: Request) {
@@ -66,7 +76,7 @@ export async function POST(request: Request) {
         );
       }
 
-      await sendSchoolMail({
+      await deliver(() => addSubscriber({ firstName, lastName, email, interest }), {
         subject: `Newsletter signup: ${site.school.shortName}`,
         replyTo: email,
         text: [
@@ -128,7 +138,8 @@ export async function POST(request: Request) {
       message,
     ].filter((line) => line !== "");
 
-    await sendSchoolMail({
+    const extras = lines.slice(lines.findIndex((line) => line.startsWith("Interest:")) + 1);
+    await deliver(() => addInquiry({ name, email, phone, interest, details: extras.join("\n") }), {
       subject: isInstructor
         ? `Faculty application: ${site.school.name}`
         : site.ui.form.subject,

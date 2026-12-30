@@ -6,8 +6,11 @@ import { site } from "@/content/site";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { Container } from "./container";
 
-export function HomeUpcoming() {
-  const sessions = site.upcomingSessions;
+export function HomeUpcoming({
+  sessions = site.upcomingSessions,
+}: {
+  sessions?: typeof site.upcomingSessions;
+}) {
   const rootRef = useRef<HTMLElement>(null);
   useScrollReveal(rootRef);
 

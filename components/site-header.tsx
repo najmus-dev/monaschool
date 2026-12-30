@@ -616,8 +616,6 @@ export function SiteHeader() {
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <a
               href={site.ui.studentLoginHref}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-flex size-10 items-center justify-center rounded-full text-[#111111] transition-colors hover:bg-[#002448]/10 hover:text-[#002448] lg:hidden"
               aria-label={site.ui.studentLogin}
             >
@@ -625,8 +623,6 @@ export function SiteHeader() {
             </a>
             <a
               href={site.ui.studentLoginHref}
-              target="_blank"
-              rel="noopener noreferrer"
               className="hidden h-10 items-center gap-1.5 rounded-full px-3 text-[1rem] font-semibold whitespace-nowrap text-[#C08430] transition-colors hover:bg-[#C08430]/12 hover:text-[#9a6a20] lg:inline-flex 2xl:h-11 2xl:gap-2 2xl:px-3.5 2xl:text-[1.0625rem]"
             >
               <StudentIcon size={18} weight="bold" aria-hidden />

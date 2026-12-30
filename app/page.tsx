@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { HomeAdvantages } from "@/components/home-advantages";
 import { HomeConnect } from "@/components/home-connect";
 import { HomeHero } from "@/components/home-hero";
 import { HomeQuestions } from "@/components/home-questions";
-import { HomeUpcoming } from "@/components/home-upcoming";
+import { LiveUpcoming } from "@/components/live-upcoming";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -21,7 +22,9 @@ export default function HomePage() {
     <>
       <HomeHero />
       <HomeAdvantages />
-      <HomeUpcoming />
+      <Suspense fallback={null}>
+        <LiveUpcoming />
+      </Suspense>
       <HomeConnect />
       <HomeQuestions />
     </>

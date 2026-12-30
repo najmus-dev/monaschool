@@ -17,7 +17,6 @@ const studentLinks = [
   {
     label: "Student Login",
     href: site.ui.studentLoginHref,
-    external: true,
   },
   { label: "Licensing Guide", href: "/license" },
   { label: "Frequently Asked Questions", href: "/faq" },

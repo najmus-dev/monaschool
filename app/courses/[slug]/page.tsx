@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CourseFormatCards } from "@/components/course-format-cards";
 import { CourseLanding } from "@/components/course-landing";
 import { JsonLd } from "@/components/json-ld";
+import { LiveFormatCards } from "@/components/live-format-cards";
 import { courses, getCourse } from "@/content/site";
 import { heroImageForCourse } from "@/lib/course-media";
 import {
@@ -69,7 +71,19 @@ async function CourseDetail({ params }: Props) {
           { name: course.title, path: `/courses/${course.slug}` },
         ])}
       />
-      <CourseLanding course={course} />
+      <CourseLanding
+        course={course}
+        formatCards={
+          course.formats.some(
+            (f) => f.format === "livestream" || f.format === "classroom",
+          ) ? (
+            // The usual cards show until the class dates arrive.
+            <Suspense fallback={<CourseFormatCards course={course} />}>
+              <LiveFormatCards course={course} />
+            </Suspense>
+          ) : undefined
+        }
+      />
     </>
   );
 }

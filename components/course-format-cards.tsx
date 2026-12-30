@@ -8,6 +8,8 @@ import { useState } from "react";
 import type { Course, CourseFormatOption } from "@/content/site";
 import { CoursePurchaseNotice } from "@/components/course-purchase-notice";
 import { nextSessionForFormat, site } from "@/content/site";
+import { formatDays, formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import type { OpenClass } from "@/lib/registrations";
 
 function isBookstore(course: Course) {
   return course.floridaTopic === "bookstore";
@@ -28,6 +30,9 @@ function isScheduledFormat(option: CourseFormatOption) {
 }
 
 function notifyHref(course: Course, option: CourseFormatOption) {
+  if (course.categoryIds.some((id) => id !== "florida-real-estate")) {
+    return `/contact?interest=group-lectures&course=${encodeURIComponent(course.slug)}`;
+  }
   return `/contact?interest=registration&course=${encodeURIComponent(course.slug)}&format=${encodeURIComponent(option.formatLabel)}`;
 }
 
@@ -35,6 +40,7 @@ function enrollMeta(
   course: Course,
   option: CourseFormatOption,
   getNotified: boolean,
+  scheduled?: OpenClass,
 ) {
   const session = nextSessionForFormat(course.slug, option.formatLabel);
   const language = course.teachingLanguage ?? "English";
@@ -42,7 +48,9 @@ function enrollMeta(
   const selfPaced =
     option.format === "self-paced" || option.format === "correspondence";
 
-  const date = session?.when
+  const date = scheduled
+    ? formatRange(scheduled.startDate, scheduled.endDate)
+    : session?.when
     ? session.when
     : bookstore
       ? site.ui.dateBookstore
@@ -50,7 +58,9 @@ function enrollMeta(
         ? site.ui.dateSelfPaced
         : site.ui.dateTba;
 
-  const timeZone = session?.timeZone
+  const timeZone = scheduled
+    ? "Eastern Time"
+    : session?.timeZone
     ? session.timeZone
     : bookstore
       ? site.ui.timeZoneBookstore
@@ -58,8 +68,9 @@ function enrollMeta(
         ? site.ui.timeZoneSelfPaced
         : site.ui.timeZoneDefault;
 
-  const tuition =
-    getNotified && option.priceCents === 0
+  const tuition = scheduled?.price
+    ? formatMoney(scheduled.price)
+    : getNotified && option.priceCents === 0
       ? "Contact for pricing"
       : option.priceLabel;
 
@@ -67,16 +78,36 @@ function enrollMeta(
     { label: site.ui.languageLabel, value: language },
     { label: site.ui.deliveryLabel, value: option.formatLabel },
     { label: site.ui.dateLabel, value: date },
+    ...(scheduled
+      ? [
+          { label: "Days", value: formatDays(scheduled.startDate, scheduled.endDate) },
+          {
+            label: "Time",
+            value: `${formatTime(scheduled.startTime)} to ${formatTime(scheduled.endTime)}`,
+          },
+        ]
+      : []),
+    ...(scheduled?.format === "classroom" && scheduled.location
+      ? [{ label: "Location", value: scheduled.location }]
+      : []),
     { label: site.ui.timeZoneLabel, value: timeZone },
     {
       label: bookstore ? "Price (USD)" : site.ui.tuitionLabel,
       value: tuition,
     },
-  ] as const;
+  ];
 }
 
-export function CourseFormatCards({ course }: { course: Course }) {
+export function CourseFormatCards({
+  course,
+  classes = [],
+}: {
+  course: Course;
+  /** Dates the school has published in admin. */
+  classes?: OpenClass[];
+}) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Record<string, string>>({});
   const isInternational = course.categoryIds.includes("international-business");
   const bookstore = isBookstore(course);
 
@@ -87,7 +118,17 @@ export function CourseFormatCards({ course }: { course: Course }) {
         const enrollNow = isImmediatePurchase(option);
         const viewDates = isScheduledFormat(option);
         const getNotified = option.enrollReady === false;
-        const meta = enrollMeta(course, option, getNotified);
+        // A published class with free seats replaces the usual button.
+        const dates = classes.filter(
+          (item) => item.format === option.format && item.seatsLeft > 0,
+        );
+        const scheduled =
+          dates.find((item) => item.id === picked[option.id]) ?? dates[0];
+        const meta = enrollMeta(course, option, getNotified, scheduled);
+        // Specialty courses are taught privately, by request.
+        const privateTraining = course.categoryIds.some(
+          (id) => id === "professional-development" || id === "international-business",
+        );
         const primaryLabel = bookstore
           ? enrollNow
             ? site.ui.orderBook
@@ -96,8 +137,12 @@ export function CourseFormatCards({ course }: { course: Course }) {
             ? site.ui.enroll
             : viewDates
               ? site.ui.viewDatesEnroll
-              : site.ui.getNotified;
-        const helperCopy = bookstore
+              : privateTraining
+                ? "Request Private Training"
+                : site.ui.getNotified;
+        const helperCopy = scheduled
+          ? "Reserve your seat and our team will contact you to arrange payment."
+          : bookstore
           ? enrollNow
             ? "Order this print book. Shipping and tax are confirmed at checkout."
             : "Ask the school how to order this book when a buy link is available."
@@ -164,6 +209,29 @@ export function CourseFormatCards({ course }: { course: Course }) {
                     </div>
                   ))}
                 </dl>
+                {dates.length > 1 ? (
+                  <label className="block border-t border-black/10 py-3 text-[0.84rem] text-[#888888]">
+                    Choose a date
+                    <select
+                      value={scheduled.id}
+                      onChange={(event) =>
+                        setPicked((old) => ({ ...old, [option.id]: event.target.value }))
+                      }
+                      className="mt-1.5 h-11 w-full rounded-[var(--radius-control)] border border-[#d6d0c6] bg-white px-3 text-[0.92rem] font-semibold text-[#222222]"
+                    >
+                      {dates.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {formatRange(item.startDate, item.endDate)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+                {scheduled && scheduled.seatsLeft <= 5 ? (
+                  <p className="border-t border-black/10 py-3 text-[0.84rem] font-semibold text-price">
+                    {scheduled.seatsLeft} {scheduled.seatsLeft === 1 ? "seat" : "seats"} left
+                  </p>
+                ) : null}
                 {option.courseNumber ? (
                   <p className="border-t border-black/10 py-3 text-[0.84rem] text-[#888888]">
                     {site.ui.courseNumberLabel}:{" "}
@@ -197,7 +265,14 @@ export function CourseFormatCards({ course }: { course: Course }) {
               ) : null}
 
               <div className="mt-auto p-4 pt-0">
-                {enrollNow || (viewDates && !bookstore) ? (
+                {scheduled ? (
+                  <a
+                    href={`/class-signup?id=${scheduled.id}`}
+                    className="inline-flex h-11 w-full items-center justify-center rounded-[var(--radius-control)] bg-[#002448] px-4 text-[0.9rem] font-bold text-white transition-colors hover:bg-black"
+                  >
+                    Register Now
+                  </a>
+                ) : enrollNow || (viewDates && !bookstore) ? (
                   <a
                     href={option.enrollUrl}
                     target="_blank"

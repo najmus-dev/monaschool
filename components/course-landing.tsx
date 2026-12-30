@@ -3,7 +3,7 @@
 import { ArrowRightIcon, CheckIcon } from "@phosphor-icons/react/ssr";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import type { Course } from "@/content/site";
 import {
   coursePriceLabel,
@@ -46,7 +46,14 @@ function approvalNumbers(course: Course) {
   return [...new Set(numbers)];
 }
 
-export function CourseLanding({ course }: { course: Course }) {
+export function CourseLanding({
+  course,
+  formatCards,
+}: {
+  course: Course;
+  /** Format cards with live class dates, rendered by the page. */
+  formatCards?: ReactNode;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   useScrollReveal(rootRef);
 
@@ -391,7 +398,7 @@ export function CourseLanding({ course }: { course: Course }) {
           </p>
 
           <div data-reveal className="mt-10">
-            <CourseFormatCards course={course} />
+            {formatCards ?? <CourseFormatCards course={course} />}
           </div>
 
           {included.length > 0 ? (
