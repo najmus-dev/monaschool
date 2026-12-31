@@ -40,6 +40,8 @@ async function Classes({ searchParams }: Pick<PageProps<"/admin">, "searchParams
     format: item.format,
     startDate: item.startDate,
     endDate: item.endDate,
+    pauseAfter: item.pauseAfter,
+    resumeOn: item.resumeOn,
     startTime: item.startTime,
     endTime: item.endTime,
     location: item.location,

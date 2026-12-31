@@ -31,3 +31,21 @@ export const formatDays = (start: string, end: string) => {
   const day = (value: string) => formatDay(value, { weekday: "short" });
   return start === end ? day(start) : `${day(start)} to ${day(end)}`;
 };
+
+type ClassSpan = {
+  startDate: string;
+  endDate: string;
+  pauseAfter?: string;
+  resumeOn?: string;
+};
+
+/** A course with a break in the middle is shown as its two real date blocks. */
+export const classDates = (item: ClassSpan) =>
+  item.pauseAfter && item.resumeOn
+    ? `${formatRange(item.startDate, item.pauseAfter)} and ${formatRange(item.resumeOn, item.endDate)}`
+    : formatRange(item.startDate, item.endDate);
+
+export const classDays = (item: ClassSpan) =>
+  item.pauseAfter && item.resumeOn
+    ? `${formatDays(item.startDate, item.pauseAfter)} and ${formatDays(item.resumeOn, item.endDate)}`
+    : formatDays(item.startDate, item.endDate);

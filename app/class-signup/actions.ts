@@ -2,7 +2,7 @@
 
 import { site } from "@/content/site";
 import { courseTitle, formatNames } from "@/lib/class-options";
-import { formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import { classDates, formatMoney, formatTime } from "@/lib/format-date";
 import { sendSchoolMail } from "@/lib/mail";
 import { tooMany } from "@/lib/rate-limit";
 import { appUrl, createPasswordLink, hasPassword } from "@/lib/student-auth";
@@ -87,7 +87,7 @@ export async function signUp(
 
   const details = [
     `Class: ${courseTitle(item.courseSlug)} (${formatNames[item.format]})`,
-    `Dates: ${formatRange(item.startDate, item.endDate)}`,
+    `Dates: ${classDates(item)}`,
     `Time: ${formatTime(item.startTime)} to ${formatTime(item.endTime)} Eastern Time`,
     ...(item.format === "classroom" && item.location ? [`Location: ${item.location}`] : []),
     ...(item.price > 0 ? [`Price: ${formatMoney(item.price)}`] : []),

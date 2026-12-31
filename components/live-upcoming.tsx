@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { courseTitle, formatNames } from "@/lib/class-options";
-import { formatMoney, formatRange } from "@/lib/format-date";
+import { classDates, formatMoney } from "@/lib/format-date";
 import { listOpenClasses, type OpenClass } from "@/lib/registrations";
 import { HomeUpcoming } from "./home-upcoming";
 
@@ -21,7 +21,7 @@ export async function LiveUpcoming() {
         id: item.id,
         courseSlug: item.courseSlug,
         title: courseTitle(item.courseSlug),
-        when: formatRange(item.startDate, item.endDate),
+        when: classDates(item),
         timeZone: "Eastern Time",
         formatLabel: formatNames[item.format],
         priceLabel: item.price ? formatMoney(item.price) : "",

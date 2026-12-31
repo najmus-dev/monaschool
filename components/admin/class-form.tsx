@@ -11,7 +11,7 @@ import { startTransition, useActionState, useState, type ReactNode } from "react
 import { submitClass } from "@/app/admin/actions";
 import type { LiveFormat } from "@/lib/class-options";
 import type { ScheduledClass } from "@/lib/classes";
-import { formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import { classDates, formatMoney, formatTime } from "@/lib/format-date";
 import { adminButton, adminCard, adminField, adminLabel } from "./styles";
 
 export type CourseChoice = {
@@ -40,6 +40,8 @@ export function ClassForm({
     format: (current?.format ?? "classroom") as LiveFormat,
     startDate: current?.startDate ?? "",
     endDate: current?.endDate ?? "",
+    pauseAfter: current?.pauseAfter ?? "",
+    resumeOn: current?.resumeOn ?? "",
     startTime: current?.startTime ?? "09:00",
     endTime: current?.endTime ?? "17:00",
     location: current?.location ?? "",
@@ -144,6 +146,14 @@ export function ClassForm({
             <input type="date" min={values.startDate} {...set("endDate")} className={adminField} />
           </label>
           <label className={adminLabel}>
+            Break: last day before it <Optional />
+            <input type="date" min={values.startDate} max={values.endDate} {...set("pauseAfter")} className={adminField} />
+          </label>
+          <label className={adminLabel}>
+            Break: classes resume <Optional />
+            <input type="date" min={values.pauseAfter} max={values.endDate} {...set("resumeOn")} className={adminField} />
+          </label>
+          <label className={adminLabel}>
             Start time
             <input type="time" required {...set("startTime")} className={adminField} />
           </label>
@@ -196,7 +206,7 @@ export function ClassForm({
               label="Dates"
               value={
                 values.startDate
-                  ? formatRange(values.startDate, values.endDate || values.startDate)
+                  ? classDates({ ...values, endDate: values.endDate || values.startDate })
                   : "Not set"
               }
             />

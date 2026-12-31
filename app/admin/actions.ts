@@ -17,7 +17,7 @@ import {
   setPublished as updatePublished,
   type ClassInput,
 } from "@/lib/classes";
-import { formatRange } from "@/lib/format-date";
+import { classDates } from "@/lib/format-date";
 import { sendSchoolMail } from "@/lib/mail";
 import { listRegistrations } from "@/lib/registrations";
 import { site } from "@/content/site";
@@ -96,6 +96,15 @@ export async function submitClass(
     return fail("The end date is before the start date.");
   }
 
+  const pauseAfter = values.pauseAfter ?? "";
+  const resumeOn = values.resumeOn ?? "";
+  if (Boolean(pauseAfter) !== Boolean(resumeOn)) {
+    return fail("For a break, fill both the last day before it and the day classes resume.");
+  }
+  if (pauseAfter && !(startDate <= pauseAfter && pauseAfter < resumeOn && resumeOn <= endDate)) {
+    return fail("The break must fall between the start and end dates.");
+  }
+
   const startTime = values.startTime ?? "";
   const endTime = values.endTime ?? "";
   if (!startTime || !endTime) return fail("Enter the start and end time.");
@@ -117,6 +126,8 @@ export async function submitClass(
     format: chosen.format,
     startDate,
     endDate,
+    pauseAfter,
+    resumeOn,
     startTime,
     endTime,
     location: values.location ?? "",
@@ -169,7 +180,7 @@ export async function cancelClass(id: string) {
         text: [
           `Hello ${r.name},`,
           "",
-          `Your ${courseTitle(item.courseSlug)} class (${formatRange(item.startDate, item.endDate)}) has been cancelled.`,
+          `Your ${courseTitle(item.courseSlug)} class (${classDates(item)}) has been cancelled.`,
           `Please call ${site.school.phoneDisplay} or reply to this email to arrange another date or discuss your payment.`,
           "",
           site.school.name,

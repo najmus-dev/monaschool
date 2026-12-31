@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 import { courseTitle, formatNames } from "@/lib/class-options";
 import { findClass } from "@/lib/classes";
 import type { Status } from "@/lib/crm-options";
-import { formatRange, formatTime } from "@/lib/format-date";
+import { classDates, formatTime } from "@/lib/format-date";
 import { listRegistrations } from "@/lib/registrations";
 import { requireStudent } from "@/lib/student-auth";
 
@@ -90,7 +90,7 @@ async function Dashboard() {
                   </p>
                 ) : item && signup.status !== "cancelled" ? (
                   <div className="mt-4 grid gap-2 text-ink">
-                    <p className="flex items-center gap-2"><CalendarBlankIcon size={18} aria-hidden />{formatRange(item.startDate, item.endDate)}</p>
+                    <p className="flex items-center gap-2"><CalendarBlankIcon size={18} aria-hidden />{classDates(item)}</p>
                     <p className="flex items-center gap-2"><ClockIcon size={18} aria-hidden />{formatTime(item.startTime)} to {formatTime(item.endTime)} Eastern Time</p>
                     {item.format === "classroom" && item.location ? (
                       <p className="flex items-center gap-2"><MapPinIcon size={18} aria-hidden />{item.location}</p>

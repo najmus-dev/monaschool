@@ -8,7 +8,7 @@ import { useState } from "react";
 import type { Course, CourseFormatOption } from "@/content/site";
 import { CoursePurchaseNotice } from "@/components/course-purchase-notice";
 import { nextSessionForFormat, site } from "@/content/site";
-import { formatDays, formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import { classDates, classDays, formatMoney, formatTime } from "@/lib/format-date";
 import type { OpenClass } from "@/lib/registrations";
 
 function isBookstore(course: Course) {
@@ -49,7 +49,7 @@ function enrollMeta(
     option.format === "self-paced" || option.format === "correspondence";
 
   const date = scheduled
-    ? formatRange(scheduled.startDate, scheduled.endDate)
+    ? classDates(scheduled)
     : session?.when
     ? session.when
     : bookstore
@@ -80,7 +80,7 @@ function enrollMeta(
     { label: site.ui.dateLabel, value: date },
     ...(scheduled
       ? [
-          { label: "Days", value: formatDays(scheduled.startDate, scheduled.endDate) },
+          { label: "Days", value: classDays(scheduled) },
           {
             label: "Time",
             value: `${formatTime(scheduled.startTime)} to ${formatTime(scheduled.endTime)}`,
@@ -219,7 +219,7 @@ export function CourseFormatCards({
                     >
                       {dates.map((item) => (
                         <option key={item.id} value={item.id}>
-                          {formatRange(item.startDate, item.endDate)}
+                          {classDates(item)}
                         </option>
                       ))}
                     </select>

@@ -8,6 +8,9 @@ export type ClassInput = {
   format: LiveFormat;
   startDate: string; // YYYY-MM-DD
   endDate: string; // YYYY-MM-DD, same as startDate for one day
+  /** Set together for a course with a break: last day before it, first day after it. */
+  pauseAfter?: string;
+  resumeOn?: string;
   startTime: string; // HH:MM, Eastern Time
   endTime: string;
   location: string;

@@ -41,8 +41,8 @@ const notCancelled = { status: { $ne: "cancelled" as const } };
 
 function toOpenClass(item: ScheduledClass): OpenClass {
   // List the public fields one by one so private ones are never sent by accident.
-  const { id, courseSlug, format, startDate, endDate, startTime, endTime, location, price } = item;
-  return { id, courseSlug, format, startDate, endDate, startTime, endTime, location, price };
+  const { id, courseSlug, format, startDate, endDate, pauseAfter, resumeOn, startTime, endTime, location, price } = item;
+  return { id, courseSlug, format, startDate, endDate, pauseAfter, resumeOn, startTime, endTime, location, price };
 }
 
 const isOpen = (item: ScheduledClass) =>

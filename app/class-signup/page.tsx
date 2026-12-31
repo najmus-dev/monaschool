@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { SignupForm } from "@/components/signup/signup-form";
 import { SimplePageHero } from "@/components/simple-page-hero";
 import { courseTitle, formatNames } from "@/lib/class-options";
-import { formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import { classDates, formatMoney, formatTime } from "@/lib/format-date";
 import { findOpenClass } from "@/lib/registrations";
 
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ async function Signup({
           {courseTitle(item.courseSlug)}
         </h2>
         <p className="mt-3 font-semibold text-ink">
-          {formatRange(item.startDate, item.endDate)}
+          {classDates(item)}
         </p>
         <p className="text-muted">
           {formatTime(item.startTime)} to {formatTime(item.endTime)} Eastern Time

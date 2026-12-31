@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 import { useRef, useState, useTransition } from "react";
 import { cancelClass, removeClass, setPublished } from "@/app/admin/actions";
-import { formatDay, formatMoney, formatRange, formatTime } from "@/lib/format-date";
+import { classDates, formatDay, formatMoney, formatTime } from "@/lib/format-date";
 import { ConfirmButton } from "./confirm-button";
 import { adminButton, adminCard } from "./styles";
 
@@ -25,6 +25,8 @@ export type ClassRow = {
   format: "livestream" | "classroom";
   startDate: string;
   endDate: string;
+  pauseAfter?: string;
+  resumeOn?: string;
   startTime: string;
   endTime: string;
   location: string;
@@ -130,7 +132,7 @@ export function ClassList({ rows }: { rows: ClassRow[] }) {
                   {row.title}
                 </Link>
                 <p className="mt-0.5 text-sm text-muted">
-                  {formatRange(row.startDate, row.endDate)} · {formatTime(row.startTime)} to{" "}
+                  {classDates(row)} · {formatTime(row.startTime)} to{" "}
                   {formatTime(row.endTime)} ET
                 </p>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
@@ -226,7 +228,7 @@ export function ClassList({ rows }: { rows: ClassRow[] }) {
         </h2>
         <p className="mt-2 text-sm text-muted">
           {doomed
-            ? `${doomed.title}, ${formatRange(doomed.startDate, doomed.endDate)}. This cannot be undone.`
+            ? `${doomed.title}, ${classDates(doomed)}. This cannot be undone.`
             : ""}
         </p>
         <div className="mt-6 flex justify-end gap-2">
